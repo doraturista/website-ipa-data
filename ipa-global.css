@@ -25,3 +25,6 @@ html body #header #mainNav > li > a .fa-caret-down,
 html body #header #mainNav > li > a .fa { color: #5f9e3f !important; }
 html body #header #mainNav > li:hover > a .fa,
 html body #header #mainNav > li.open > a .fa { color: #fff !important; }
+html body #header #mainNav > li > a::after { border-top-color: #5f9e3f !important; }
+html body #header #mainNav > li:hover > a::after,
+html body #header #mainNav > li.open > a::after { border-top-color: #fff !important; }
