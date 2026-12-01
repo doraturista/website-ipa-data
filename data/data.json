@@ -44,7 +44,7 @@
    "venue": "Eurasia Journal of Mathematics, Science and Technology Education 22 (6), em2845, 2026",
    "tahun": 2026,
    "scholar": "https://scholar.google.com/scholar?q=+intitle:'A systematic literature review of STEM learning using games in elementary education'",
-   "sitasi_gs": 1,
+   "sitasi_gs": 2,
    "scopus": true,
    "scopus_q": "Q1",
    "scopus_url": "https://www.scopus.com/record/display.uri?eid=2-s2.0-105041541688&origin=resultslist",
@@ -90,7 +90,7 @@
    "venue": "Journal of Science Education and Technology, 1-18, 2026",
    "tahun": 2026,
    "scholar": "https://scholar.google.com/scholar?q=+intitle:'The Effectiveness of the ARAI-Land (AR-AI for Wetland Ecosystem) e-Module to Improve Students’6 C Skills in Chemistry Learning'",
-   "sitasi_gs": 0,
+   "sitasi_gs": 1,
    "scopus": true,
    "scopus_q": "Q1",
    "scopus_url": "https://www.scopus.com/record/display.uri?eid=2-s2.0-105053353945&origin=resultslist",
@@ -234,7 +234,8 @@
    "sinta": "",
    "kat": "intl",
    "label": "Jurnal/Prosiding Internasional",
-   "url": "https://doi.org/10.1007/s44217-026-02435-4"
+   "url": "https://doi.org/10.1007/s44217-026-02435-4",
+   "sitasi_gs": 0
   },
   {
    "judul": "Analisis Pengaruh Gaya Belajar Terhadap Hasil Belajar Pada Materi Ikatan Kimia",
@@ -274,7 +275,8 @@
    "sinta": "S2",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 2",
-   "url": "https://doi.org/10.20527/jmscedu.v6i1.18313"
+   "url": "https://doi.org/10.20527/jmscedu.v6i1.18313",
+   "sitasi_gs": 0
   },
   {
    "judul": "STEM Skills Self-Efficacy and Motivation: Analysis of Opportunities and Challenges in Elementary Level",
@@ -370,7 +372,7 @@
    "venue": "Jurnal Pendidikan Fisika dan Teknologi 12 (1), 131-143, 2026",
    "tahun": 2026,
    "scholar": "https://scholar.google.com/scholar?q=+intitle:'Designing Sustainable City: Feasibility of Gamification-Integrated STEM-Based Science Learning Tools'",
-   "sitasi_gs": 0,
+   "sitasi_gs": 1,
    "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6235665",
    "dosen": [
     "nurul"
@@ -440,7 +442,8 @@
    "sinta": "S3",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 3",
-   "url": "https://doi.org/10.20414/transformasi.v22i1.14491"
+   "url": "https://doi.org/10.20414/transformasi.v22i1.14491",
+   "sitasi_gs": 0
   },
   {
    "judul": "EXPLORING MATHEMATICS CONTENT THROUGH THE ANALYSIS OF PISA RELEASED ITEMS",
@@ -502,7 +505,8 @@
    "sinta": "S3",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 3",
-   "url": "https://doi.org/10.35311/jmpi.v12i1.1230"
+   "url": "https://doi.org/10.35311/jmpi.v12i1.1230",
+   "sitasi_gs": 0
   },
   {
    "judul": "In Silico Study of Phytochemical Compounds from Mekai (Albertisia papuana Becc.) Leaves as Anti-Breast Cancer Agents",
@@ -542,7 +546,8 @@
    "sinta": "S3",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 3",
-   "url": "https://doi.org/10.37905/jjec.v8i2.38676"
+   "url": "https://doi.org/10.37905/jjec.v8i2.38676",
+   "sitasi_gs": 0
   },
   {
    "judul": "Pembelajaran CPS-STEAM berbasis etnosains pengobatan batu angin untuk mengembangkan keterampilan kolaborasi murid pada materi hukum dasar kimia",
@@ -560,7 +565,8 @@
    "sinta": "S3",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 3",
-   "url": "https://doi.org/10.24246/juses.v9i2p149-161"
+   "url": "https://doi.org/10.24246/juses.v9i2p149-161",
+   "sitasi_gs": 0
   },
   {
    "judul": "The Effect of Active Learning Using Question Cards on Student’s Motivation and Learning Outcomes at SMP Negeri 29 Samarinda",
@@ -578,7 +584,8 @@
    "sinta": "S3",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 3",
-   "url": "https://doi.org/10.29100/eduproxima.v8i4.10656"
+   "url": "https://doi.org/10.29100/eduproxima.v8i4.10656",
+   "sitasi_gs": 0
   },
   {
    "judul": "The Effect of the 5E Learning Model on High School Students’ Cognitive Learning Outcomes and Renewable Energy Literacy",
@@ -639,7 +646,8 @@
    "sinta": "S4",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 4",
-   "url": "https://doi.org/10.30872/jlpf.v7i1.6278"
+   "url": "https://doi.org/10.30872/jlpf.v7i1.6278",
+   "sitasi_gs": 0
   },
   {
    "judul": "Design Interactive Coal Mining Layout Pop-up Book: An Educational Tool for Introducing Environmental Awareness to Children",
@@ -652,7 +660,8 @@
    "sinta": "S4",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 4",
-   "url": "https://scholar.google.com/scholar?q=%22Design%20Interactive%20Coal%20Mining%20Layout%20Pop-up%20Book%3A%20An%20Educational%20Tool%20for%20Introducing%20Environmental%20Awareness%20to%20Children%22"
+   "url": "https://scholar.google.com/scholar?q=%22Design%20Interactive%20Coal%20Mining%20Layout%20Pop-up%20Book%3A%20An%20Educational%20Tool%20for%20Introducing%20Environmental%20Awareness%20to%20Children%22",
+   "sitasi_gs": 0
   },
   {
    "judul": "Development of STEM–EDP-Based Student Worksheets on Energy Topics to Support Environmental Awareness among Junior High School Students",
@@ -671,7 +680,8 @@
    "sinta": "S4",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 4",
-   "url": "https://doi.org/10.30872/jlpf.v7i1.6525"
+   "url": "https://doi.org/10.30872/jlpf.v7i1.6525",
+   "sitasi_gs": 1
   },
   {
    "judul": "Efektivitas Model Numbered Head Together (NHT) dengan Pendekatan Saintifik Terhadap Hasil Belajar Kimia Siswa",
@@ -690,7 +700,8 @@
    "sinta": "S4",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 4",
-   "url": "https://doi.org/10.29303/cep.v9i1.6750"
+   "url": "https://doi.org/10.29303/cep.v9i1.6750",
+   "sitasi_gs": 0
   },
   {
    "judul": "Efektivitas Model Teams Games Tournament Berbantuan Game Monopoli dalam Meningkatkan Hasil Belajar dan Keaktifan Siswa Kelas VII di SMP Negeri 48 Samarinda",
@@ -730,7 +741,8 @@
    "sinta": "S4",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 4",
-   "url": "https://doi.org/10.31293/jakt.v4i2.9491"
+   "url": "https://doi.org/10.31293/jakt.v4i2.9491",
+   "sitasi_gs": 0
   },
   {
    "judul": "Get to Know East Borneo: An Activity to Enhance Cross-Cultural Understanding for the Filipino Host Community",
@@ -769,7 +781,8 @@
    "sinta": "S4",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 4",
-   "url": "https://doi.org/10.59025/5abmta14"
+   "url": "https://doi.org/10.59025/5abmta14",
+   "sitasi_gs": 0
   },
   {
    "judul": "Pelatihan Pembuatan Ecoprint sebagai Media Pengembangan Kreativitas dan Pemanfaatan Bahan Alam bagi Siswa SMP Muhammadiyah 1 Samarinda",
@@ -787,7 +800,8 @@
    "sinta": "S4",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 4",
-   "url": "https://doi.org/10.59837/ky986z36"
+   "url": "https://doi.org/10.59837/ky986z36",
+   "sitasi_gs": 0
   },
   {
    "judul": "Pendampingan Branding Madu Kelulut melalui Pendekatan Green Marketing sebagai Upaya Keberlanjutan Usaha di Kelurahan Lempake, Kecamatan Samarinda Utara, Kota Samarinda …",
@@ -844,7 +858,8 @@
    "sinta": "S4",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 4",
-   "url": "https://scholar.google.com/scholar?q=%22Pengaruh%20Ekstrak%20Daun%20Asian%20Ticktrefoil%20%28Desmodium%20heterocarpon%20%28L.%29%20DC.%29%20dan%20Bonggol%20Nanas%20%28Ananas%20comosus%20%28L.%29%20Merr.%29%20sebagai%20Pestisida%20Nabati%20terhadap%20Intensitas%20Serangan%20%E2%80%A6%22"
+   "url": "https://scholar.google.com/scholar?q=%22Pengaruh%20Ekstrak%20Daun%20Asian%20Ticktrefoil%20%28Desmodium%20heterocarpon%20%28L.%29%20DC.%29%20dan%20Bonggol%20Nanas%20%28Ananas%20comosus%20%28L.%29%20Merr.%29%20sebagai%20Pestisida%20Nabati%20terhadap%20Intensitas%20Serangan%20%E2%80%A6%22",
+   "sitasi_gs": 0
   },
   {
    "judul": "PENGARUH METODE STORYTELLING BERBASIS NILAI-NILAI KEBERAGAMAN TRADISI DI INDONESIA TERHADAP KETERAMPILAN BERBICARA DALAM BERCERITA SISWA KELAS III SD",
@@ -917,7 +932,7 @@
    "venue": "BIOLOVA 7 (1), 86-93, 2026",
    "tahun": 2026,
    "scholar": "https://scholar.google.com/scholar?q=+intitle:'PENGARUH MODEL PEMBELAJARAN PROBLEM BASED LEARNING (PBL) BERBANTUAN QUIZLET LIVE TERHADAP BERFIKIR KRITIS DAN HASIL BELAJAR SISWA DI SMP NEGERI 27 SAMARINDA'",
-   "sitasi_gs": 0,
+   "sitasi_gs": 1,
    "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6111172",
    "dosen": [
     "dora"
@@ -988,7 +1003,8 @@
    "sinta": "S4",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 4",
-   "url": "https://doi.org/10.36312/biocaster.v6i2.1121"
+   "url": "https://doi.org/10.36312/biocaster.v6i2.1121",
+   "sitasi_gs": 0
   },
   {
    "judul": "PISA Under the Spotlight: Science Literacy Levels of Junior High Students in Samarinda",
@@ -1007,7 +1023,8 @@
    "sinta": "S4",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 4",
-   "url": "https://doi.org/10.30872/jlpf.v7i1.6396"
+   "url": "https://doi.org/10.30872/jlpf.v7i1.6396",
+   "sitasi_gs": 0
   },
   {
    "judul": "Re-focusing school curriculum: Shaping educational vision around the new capital city of Indonesia",
@@ -1065,7 +1082,8 @@
    "sinta": "S4",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 4",
-   "url": "https://scholar.google.com/scholar?q=%22Transformasi%20Digital%20Madrasah%20melalui%20Pendampingan%20Implementasi%20Sistem%20E-Learning%20Terpadu%20dan%20Pengelolaan%20Website%20Profil%20Sekolah%20bagi%20Guru%20MIN%201%20Samarinda%22"
+   "url": "https://scholar.google.com/scholar?q=%22Transformasi%20Digital%20Madrasah%20melalui%20Pendampingan%20Implementasi%20Sistem%20E-Learning%20Terpadu%20dan%20Pengelolaan%20Website%20Profil%20Sekolah%20bagi%20Guru%20MIN%201%20Samarinda%22",
+   "sitasi_gs": 0
   },
   {
    "judul": "Validitas dan Efektivitas Media Karibu Dayak Berbasis Genially pada Materi Klasifikasi Makhluk Hidup SMP",
@@ -1120,7 +1138,8 @@
    "sinta": "S5",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 5",
-   "url": "https://doi.org/10.57255/intellect.v5i2.1916"
+   "url": "https://doi.org/10.57255/intellect.v5i2.1916",
+   "sitasi_gs": 0
   },
   {
    "judul": "Development of Three Part Cards Montessori Learning Media on Biodiversity for Grade X Students at SMAN 5 Balikpapan",
@@ -1155,7 +1174,8 @@
    "sinta": "S5",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 5",
-   "url": "https://scholar.google.com/scholar?q=%22Engineering%20in%20the%20gaps%3A%20Analyzing%20the%20coherence%20and%20representation%20of%20engineering%20elements%20in%20the%20Indonesian%20science%20curriculum%22"
+   "url": "https://scholar.google.com/scholar?q=%22Engineering%20in%20the%20gaps%3A%20Analyzing%20the%20coherence%20and%20representation%20of%20engineering%20elements%20in%20the%20Indonesian%20science%20curriculum%22",
+   "sitasi_gs": 0
   },
   {
    "judul": "Ethnoscience as a Science Phenomenon in Science Learning to Increase Student Science Competency: A Literature Review",
@@ -1174,7 +1194,8 @@
    "sinta": "S5",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 5",
-   "url": "https://doi.org/10.29303/jppipa.v12i1.10055"
+   "url": "https://doi.org/10.29303/jppipa.v12i1.10055",
+   "sitasi_gs": 9
   },
   {
    "judul": "Pendampingan Guru SMP dalam Pembuatan Buku Pop-Up sebagai Media Pembelajaran Sistem Tata Surya",
@@ -1188,7 +1209,8 @@
    "sinta": "S5",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 5",
-   "url": "https://scholar.google.com/scholar?q=%22Pendampingan%20Guru%20SMP%20dalam%20Pembuatan%20Buku%20Pop-Up%20sebagai%20Media%20Pembelajaran%20Sistem%20Tata%20Surya%22"
+   "url": "https://scholar.google.com/scholar?q=%22Pendampingan%20Guru%20SMP%20dalam%20Pembuatan%20Buku%20Pop-Up%20sebagai%20Media%20Pembelajaran%20Sistem%20Tata%20Surya%22",
+   "sitasi_gs": 0
   },
   {
    "judul": "Pre-service Physics Teachers’ Perceptions of STEM-EDP Learning in Addressing Water Turbidity Issues",
@@ -1207,7 +1229,8 @@
    "sinta": "S5",
    "kat": "sinta",
    "label": "Jurnal Nasional Terakreditasi SINTA 5",
-   "url": "https://doi.org/10.35445/alishlah.v18i1.6300"
+   "url": "https://doi.org/10.35445/alishlah.v18i1.6300",
+   "sitasi_gs": 0
   },
   {
    "judul": "Supervisi pendidikan: Memperkuat manajemen mutu sekolah di Ibu Kota Nusantara",
@@ -1231,7 +1254,7 @@
    "venue": "Jurnal Penelitian Pendidikan IPA 12 (1), 29-40, 2026",
    "tahun": 2026,
    "scholar": "https://scholar.google.com/scholar?q=+intitle:'The trend of biology learning innovation for strengthening 21st century skills to achieve sustainable development goals (sdgs)'",
-   "sitasi_gs": 4,
+   "sitasi_gs": 6,
    "dosen": [
     "dora"
    ],
@@ -1257,7 +1280,8 @@
    "sinta": "",
    "kat": "pros",
    "label": "Prosiding",
-   "url": "https://scholar.google.com/scholar?q=%22Enhancing%20Community%20Empowerment%20in%20Separi%20Village%20through%20Financial%20Education%2C%20Creative%20Economy%2C%20and%20Strengthening%20of%20Food%20Self-Sufficiency%22"
+   "url": "https://scholar.google.com/scholar?q=%22Enhancing%20Community%20Empowerment%20in%20Separi%20Village%20through%20Financial%20Education%2C%20Creative%20Economy%2C%20and%20Strengthening%20of%20Food%20Self-Sufficiency%22",
+   "sitasi_gs": 0
   },
   {
    "judul": "Improving financial literacy of SMK Negeri 1 Tenggarong Seberang students through TabunganKu product socialization in collaboration with Bank Kaltimtara",
@@ -1270,7 +1294,8 @@
    "sinta": "",
    "kat": "pros",
    "label": "Prosiding",
-   "url": "https://scholar.google.com/scholar?q=%22Improving%20financial%20literacy%20of%20SMK%20Negeri%201%20Tenggarong%20Seberang%20students%20through%20TabunganKu%20product%20socialization%20in%20collaboration%20with%20Bank%20Kaltimtara%22"
+   "url": "https://scholar.google.com/scholar?q=%22Improving%20financial%20literacy%20of%20SMK%20Negeri%201%20Tenggarong%20Seberang%20students%20through%20TabunganKu%20product%20socialization%20in%20collaboration%20with%20Bank%20Kaltimtara%22",
+   "sitasi_gs": 0
   },
   {
    "judul": "Smart Kids, Smart Saving: Financial Education Program at SDN 021 Tenggarong Seberang",
@@ -1283,7 +1308,8 @@
    "sinta": "",
    "kat": "pros",
    "label": "Prosiding",
-   "url": "https://scholar.google.com/scholar?q=%22Smart%20Kids%2C%20Smart%20Saving%3A%20Financial%20Education%20Program%20at%20SDN%20021%20Tenggarong%20Seberang%22"
+   "url": "https://scholar.google.com/scholar?q=%22Smart%20Kids%2C%20Smart%20Saving%3A%20Financial%20Education%20Program%20at%20SDN%20021%20Tenggarong%20Seberang%22",
+   "sitasi_gs": 0
   },
   {
    "judul": "Dampak Penggunaan Artificial Intelligence oleh Guru terhadap Inovasi Bahan Ajar di Sekolah Dasar Negeri 021 Sungai Kunjang",
@@ -1311,7 +1337,8 @@
    "sinta": "",
    "kat": "nas",
    "label": "Jurnal Nasional",
-   "url": "https://scholar.google.com/scholar?q=%22Hubungan%20Keaktifan%20Siswa%20dalam%20Kegiatan%20Diskusi%20Kelompok%20dengan%20Tingkat%20Toleransi%20Antar%20Suku%20pada%20Mata%20Pelajaran%20Pendidikan%20Pancasila%20di%20SDN%20009%20Sungai%20Kunjang%22"
+   "url": "https://scholar.google.com/scholar?q=%22Hubungan%20Keaktifan%20Siswa%20dalam%20Kegiatan%20Diskusi%20Kelompok%20dengan%20Tingkat%20Toleransi%20Antar%20Suku%20pada%20Mata%20Pelajaran%20Pendidikan%20Pancasila%20di%20SDN%20009%20Sungai%20Kunjang%22",
+   "sitasi_gs": 0
   },
   {
    "judul": "Karakteristik Organoleptik Wadi Ikan Gabus (Channa striata) dengan Penambahan Beras Ketan Sangrai sebagai Substrat Fermentasi",
@@ -1324,7 +1351,8 @@
    "sinta": "",
    "kat": "nas",
    "label": "Jurnal Nasional",
-   "url": "https://scholar.google.com/scholar?q=%22Karakteristik%20Organoleptik%20Wadi%20Ikan%20Gabus%20%28Channa%20striata%29%20dengan%20Penambahan%20Beras%20Ketan%20Sangrai%20sebagai%20Substrat%20Fermentasi%22"
+   "url": "https://scholar.google.com/scholar?q=%22Karakteristik%20Organoleptik%20Wadi%20Ikan%20Gabus%20%28Channa%20striata%29%20dengan%20Penambahan%20Beras%20Ketan%20Sangrai%20sebagai%20Substrat%20Fermentasi%22",
+   "sitasi_gs": 0
   },
   {
    "judul": "Metabolit Sekunder Tumbuhan dan Aktivitas Antimikroba: Studi pada Kulit Batang Melochia umbellata",
@@ -1352,7 +1380,8 @@
    "sinta": "",
    "kat": "nas",
    "label": "Jurnal Nasional",
-   "url": "https://scholar.google.com/scholar?q=%22Pembuatan%20Terasi%20Udang%20Galah%20sebagai%20Produk%20Bioteknologi%20Konvensional%22"
+   "url": "https://scholar.google.com/scholar?q=%22Pembuatan%20Terasi%20Udang%20Galah%20sebagai%20Produk%20Bioteknologi%20Konvensional%22",
+   "sitasi_gs": 0
   },
   {
    "judul": "PENGARUH CONTEXTUAL TEACHING AND LEARNING (CTL) BERBANTUAN NEARPOD TERHADAP PEMAHAMAN KONSEP DAN BERPIKIR KRITIS SISWA SEKOLAH DASAR",
@@ -1412,7 +1441,8 @@
    "sinta": "",
    "kat": "nas",
    "label": "Jurnal Nasional",
-   "url": "https://scholar.google.com/scholar?q=%22Pengolahan%20Kulit%20Cempedak%20%28Artocarpus%20integer%29%20sebagai%20Produk%20Fermentasi%20Khas%20Kalimantan%22"
+   "url": "https://scholar.google.com/scholar?q=%22Pengolahan%20Kulit%20Cempedak%20%28Artocarpus%20integer%29%20sebagai%20Produk%20Fermentasi%20Khas%20Kalimantan%22",
+   "sitasi_gs": 0
   },
   {
    "judul": "Persepsi Peserta Didik Terhadap Pelaksanaan Program Makan Bergizi Gratis Di SDN 005 Samarinda Seberang",

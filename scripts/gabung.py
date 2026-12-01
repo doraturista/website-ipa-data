@@ -21,5 +21,18 @@ for sec in ('publikasi', 'penelitian', 'pkm', 'hki'):
     for x in d[sec]:
         t = x['judul'].strip()
         if t in kor: x['judul'] = kor[t]
+# sitasi Google Scholar langsung (lebih baru dari salinan SINTA)
+k70 = lambda t: re.sub(r'[^a-z0-9]', '', t.lower())[:70]
+try:
+    sc = json.load(open(P('sitasi_scholar.json')))
+    nz = sc.get('lebih_dari_nol', {})
+    tamb = {k70(x['judul']) for x in json.load(open(P('scholar_tambahan.json'))).get('publikasi', [])}
+    for p in d['publikasi']:
+        key = k70(p['judul'])
+        if key in nz or key in tamb:
+            v = nz.get(key, 0)
+            p['sitasi_gs'] = max(v, p.get('sitasi_gs') or 0)
+except FileNotFoundError:
+    pass
 json.dump(d, open(P('data.json'), 'w'), ensure_ascii=False, indent=1)
 print('data.json:', {k: len(d[k]) for k in ('publikasi', 'penelitian', 'pkm', 'hki')})

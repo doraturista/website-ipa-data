@@ -1,0 +1,16 @@
+{
+ "_keterangan": "Jumlah sitasi Google Scholar (diambil langsung dari profil Scholar tiap dosen lewat browser). Artikel Scholar yang tidak tercantum di 'lebih_dari_nol' berarti 0 sitasi. Kunci = judul dinormalisasi (huruf kecil, hanya a-z0-9, 70 karakter pertama).",
+ "diambil": "2026-12-01",
+ "lebih_dari_nol": {
+  "strengtheningstudentcompetenciesinthedigitaleratosupportthesustainable": 1,
+  "theeffectivenessofthearailandaraiforwetlandecosystememoduletoimprovest": 1,
+  "ethnoscienceasasciencephenomenoninsciencelearningtoincreasestudentscie": 9,
+  "developmentoflearningvideosontheatomicmodelconceptsbasedonmultilevelre": 2,
+  "pengaruhmodelpembelajaranproblembasedlearningpblberbantuanquizletlivet": 1,
+  "thetrendofbiologylearninginnovationforstrengthening21stcenturyskillsto": 6,
+  "asystematicliteraturereviewofstemlearningusinggamesinelementaryeducati": 2,
+  "developmentofstemedpbasedstudentworksheetsonenergytopicstosupportenvir": 1,
+  "designingsustainablecityfeasibilityofgamificationintegratedstembasedsc": 1,
+  "stemskillsselfefficacyandmotivationanalysisofopportunitiesandchallenge": 1
+ }
+}
