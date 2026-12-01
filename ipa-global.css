@@ -14,3 +14,14 @@ html body .scroll-to-top { background: #2f7a3a !important; }
 html body .tabs .nav-tabs .nav-link.active, html body .nav-tabs li.active a { border-top-color: #2f7a3a !important; color: #2f7a3a !important; }
 html body .pagination .active a, html body .pagination .page-item.active .page-link { background: #2f7a3a !important; border-color: #2f7a3a !important; }
 html body ::selection { background: #cfe3c6; }
+
+/* v2 (1 Des 2026): teks putih saat menu disorot, garis & panah hijau (spesifisitas dinaikkan dengan #header) */
+html body #header #mainNav > li:hover > a,
+html body #header #mainNav > li.open > a,
+html body #header #mainNav > li > a:hover,
+html body #header #mainNav > li > a:focus { background: #2f7a3a !important; color: #fff !important; }
+html body #header #mainNav > li > a::before { border-bottom-color: #2f7a3a !important; }
+html body #header #mainNav > li > a .fa-caret-down,
+html body #header #mainNav > li > a .fa { color: #5f9e3f !important; }
+html body #header #mainNav > li:hover > a .fa,
+html body #header #mainNav > li.open > a .fa { color: #fff !important; }
