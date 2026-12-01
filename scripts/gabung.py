@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Gabungkan data otomatis (data/sinta.json) dengan hibah internal (data/internal.json)
+dan koreksi judul (data/koreksi.json) menjadi data/data.json yang dibaca website."""
+import json, os, re, datetime
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: os.path.join(ROOT, 'data', *a)
+d = json.load(open(P('sinta.json')))
+inter = json.load(open(P('internal.json')))
+kor = json.load(open(P('koreksi.json'))).get('judul', {})
+yrs = set(d['tahun'])
+norm = lambda t: re.sub(r'[^a-z0-9]', '', t.lower())[:70]
+for sec in ('penelitian', 'pkm'):
+    for x in d[sec]:
+        x.setdefault('sumber', 'SINTA (hibah eksternal)')
+    have = {norm(x['judul']) for x in d[sec]}
+    for x in inter.get(sec, []):
+        if x['tahun'] in yrs and norm(x['judul']) not in have:
+            y = dict(x); y['sumber'] = 'Hibah internal'; d[sec].append(y)
+    d[sec].sort(key=lambda x: (-x['tahun'], 0 if x.get('sumber', '').startswith('SINTA') else 1, -x.get('dana', 0)))
+for sec in ('publikasi', 'penelitian', 'pkm', 'hki'):
+    for x in d[sec]:
+        t = x['judul'].strip()
+        if t in kor: x['judul'] = kor[t]
+json.dump(d, open(P('data.json'), 'w'), ensure_ascii=False, indent=1)
+print('data.json:', {k: len(d[k]) for k in ('publikasi', 'penelitian', 'pkm', 'hki')})

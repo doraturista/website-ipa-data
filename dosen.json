@@ -1,0 +1,13 @@
+{
+  "tahun_minimal": 2026,
+  "dosen": [
+    {"key":"zeni","nama":"Prof. Dr. Zeni Haryanto, M.Pd.","singkat":"Zeni Haryanto","sinta":"5980231","scholar":"9w1jkGAAAAAJ"},
+    {"key":"hakim","nama":"Dr. Abdul Hakim, M.Pd.","singkat":"Abdul Hakim","sinta":"6019463","scholar":"uzmMSY0AAAAJ"},
+    {"key":"farah","nama":"Dr. Farah Erika, M.Si.","singkat":"Farah Erika","sinta":"6697463","scholar":"NLej6_wAAAAJ"},
+    {"key":"dora","nama":"Dora Dayu Rahma Turista, S.Si., M.Pd.","singkat":"Dora D. R. Turista","sinta":"6197607","scholar":"nuUEW7sAAAAJ"},
+    {"key":"nurul","nama":"Nurul Fitriyah Sulaeman, M.Pd., Ph.D.","singkat":"Nurul F. Sulaeman","sinta":"6153905","scholar":"OP5sr40AAAAJ"},
+    {"key":"ince","nama":"Ince Raudhiah Zahra, M.Pd.","singkat":"Ince R. Zahra","sinta":"6919843","scholar":"X1P66M4AAAAJ"},
+    {"key":"mannan","nama":"Muhammad Nur Mannan, M.Pd.","singkat":"M. Nur Mannan","sinta":"6919850","scholar":"BDAt92gAAAAJ"},
+    {"key":"puardmi","nama":"Puardmi Damayanti, M.Pd.","singkat":"Puardmi Damayanti","sinta":"6833627","scholar":"SxLFqQ0AAAAJ"}
+  ]
+}
