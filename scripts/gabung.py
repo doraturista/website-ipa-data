@@ -17,9 +17,14 @@ for sec in ('penelitian', 'pkm'):
         if x['tahun'] in yrs and norm(x['judul']) not in have:
             y = dict(x); y['sumber'] = 'Hibah internal'; d[sec].append(y)
     d[sec].sort(key=lambda x: (-x['tahun'], 0 if x.get('sumber', '').startswith('SINTA') else 1, -x.get('dana', 0)))
+fld = json.load(open(P('koreksi.json'))).get('field', {})
 for sec in ('publikasi', 'penelitian', 'pkm', 'hki'):
     for x in d[sec]:
         t = x['judul'].strip()
+        key50 = re.sub(r'[^a-z0-9]', '', t.lower())[:50]
+        for fk, vals in fld.items():
+            if key50.startswith(fk[:50]):
+                x.update(vals)
         if t in kor: x['judul'] = kor[t]
 # sitasi Google Scholar langsung (lebih baru dari salinan SINTA)
 k70 = lambda t: re.sub(r'[^a-z0-9]', '', t.lower())[:70]

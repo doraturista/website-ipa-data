@@ -2,5 +2,11 @@
  "_keterangan": "Koreksi judul yang diterapkan setelah data diambil dari SINTA/Scholar. Kunci = judul asli (persis), nilai = judul yang ditampilkan.",
  "judul": {
   "Anak Sehat": "Buku Saku Anak Sehat"
+ },
+ "_keterangan_field": "Tambahan/ralat kolom untuk entri SINTA. Kunci = awal judul (huruf kecil, tanpa tanda baca, 50 karakter), nilai = kolom yang ditambahkan/diganti.",
+ "field": {
+  "pemberdayaanumkmdenganpembuatanmesinpenggorengotomat": {
+   "mitra": "UMKM Amplang Deluga"
+  }
  }
 }
