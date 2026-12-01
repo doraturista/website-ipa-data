@@ -1,0 +1,1854 @@
+{
+ "diperbarui": "2026-12-01",
+ "tahun": [
+  2026
+ ],
+ "dosen": {
+  "zeni": {
+   "nama": "Prof. Dr. Zeni Haryanto, M.Pd.",
+   "singkat": "Zeni Haryanto"
+  },
+  "hakim": {
+   "nama": "Dr. Abdul Hakim, M.Pd.",
+   "singkat": "Abdul Hakim"
+  },
+  "farah": {
+   "nama": "Dr. Farah Erika, M.Si.",
+   "singkat": "Farah Erika"
+  },
+  "dora": {
+   "nama": "Dora Dayu Rahma Turista, S.Si., M.Pd.",
+   "singkat": "Dora D. R. Turista"
+  },
+  "nurul": {
+   "nama": "Nurul Fitriyah Sulaeman, M.Pd., Ph.D.",
+   "singkat": "Nurul F. Sulaeman"
+  },
+  "ince": {
+   "nama": "Ince Raudhiah Zahra, M.Pd.",
+   "singkat": "Ince R. Zahra"
+  },
+  "mannan": {
+   "nama": "Muhammad Nur Mannan, M.Pd.",
+   "singkat": "M. Nur Mannan"
+  },
+  "puardmi": {
+   "nama": "Puardmi Damayanti, M.Pd.",
+   "singkat": "Puardmi Damayanti"
+  }
+ },
+ "publikasi": [
+  {
+   "judul": "A systematic literature review of STEM learning using games in elementary education",
+   "penulis": "RPR Haerani, S Efwinda, E Suhartini, NF Sulaeman, MA Zahidsyahtya, ...",
+   "venue": "Eurasia Journal of Mathematics, Science and Technology Education 22 (6), em2845, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'A systematic literature review of STEM learning using games in elementary education'",
+   "scopus": true,
+   "scopus_q": "Q1",
+   "scopus_url": "https://www.scopus.com/record/display.uri?eid=2-s2.0-105041541688&origin=resultslist",
+   "dosen": [
+    "nurul"
+   ],
+   "doi": "10.29333/ejmste/18707",
+   "publisher": "Modestum Ltd",
+   "issn": [
+    "1305-8215",
+    "1305-8223"
+   ],
+   "kat": "scopus",
+   "label": "Jurnal Internasional Bereputasi (Scopus Q1)",
+   "url": "https://doi.org/10.29333/ejmste/18707"
+  },
+  {
+   "judul": "Optimising Non-Thermal Acid Maturation of Giant Gourami (Osphronemus gouramy) as a Novel Food Processing Technology",
+   "penulis": "",
+   "venue": "Journal of Educational Technology and Learning Creativity",
+   "tahun": 2026,
+   "scopus": true,
+   "scopus_q": "Q1",
+   "scopus_url": "https://www.scopus.com/record/display.uri?eid=2-s2.0-105046242431&origin=resultslist",
+   "dosen": [
+    "mannan"
+   ],
+   "doi": "10.37251/jetlc.v4i1.2619",
+   "publisher": "Cahaya Ilmu Cendekia",
+   "issn": [
+    "3021-7865",
+    "3025-3888"
+   ],
+   "kat": "scopus",
+   "label": "Jurnal Internasional Bereputasi (Scopus Q1)",
+   "url": "https://doi.org/10.37251/jetlc.v4i1.2619"
+  },
+  {
+   "judul": "The Effectiveness of the ARAI-Land (AR-AI for Wetland Ecosystem) e-Module to Improve Students’6 C Skills in Chemistry Learning",
+   "penulis": "Rusmansyah, Syahmani, F Erika, AE Kusuma, TT Lee, MN Aufa",
+   "venue": "Journal of Science Education and Technology, 1-18, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'The Effectiveness of the ARAI-Land (AR-AI for Wetland Ecosystem) e-Module to Improve Students’6 C Skills in Chemistry Learning'",
+   "scopus": true,
+   "scopus_q": "Q1",
+   "scopus_url": "https://www.scopus.com/record/display.uri?eid=2-s2.0-105053353945&origin=resultslist",
+   "dosen": [
+    "farah"
+   ],
+   "doi": "10.1007/s10956-026-10363-z",
+   "publisher": "Springer Science and Business Media LLC",
+   "issn": [
+    "1059-0145",
+    "1573-1839"
+   ],
+   "kat": "scopus",
+   "label": "Jurnal Internasional Bereputasi (Scopus Q1)",
+   "url": "https://doi.org/10.1007/s10956-026-10363-z"
+  },
+  {
+   "judul": "Preservation and utilization dialogue in Indonesia’s future capital city",
+   "penulis": "",
+   "venue": "International Journal of Evaluation and Research in Education",
+   "tahun": 2026,
+   "scopus": true,
+   "scopus_q": "Q2",
+   "scopus_url": "https://www.scopus.com/record/display.uri?eid=2-s2.0-105041296288&origin=resultslist",
+   "dosen": [
+    "nurul"
+   ],
+   "doi": "10.11591/ijere.v15i3.29361",
+   "publisher": "Institute of Advanced Engineering and Science",
+   "issn": [
+    "2620-5440",
+    "2252-8822"
+   ],
+   "kat": "scopus",
+   "label": "Jurnal Internasional Bereputasi (Scopus Q2)",
+   "url": "https://doi.org/10.11591/ijere.v15i3.29361"
+  },
+  {
+   "judul": "Creating the Storyline of Energy and Environmental Learning in the Indonesian Science Curriculum through Engineering Design Process",
+   "penulis": "NF Sulaeman, A Nuryadin, S Efwinda, C Dahsah",
+   "venue": "Science Essence Journal 42 (1), 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Creating the Storyline of Energy and Environmental Learning in the Indonesian Science Curriculum through Engineering Design Process'",
+   "scopus": true,
+   "scopus_q": "Q4",
+   "scopus_url": "https://www.scopus.com/record/display.uri?eid=2-s2.0-105042750353&origin=resultslist",
+   "dosen": [
+    "nurul"
+   ],
+   "doi": "10.69523/sej.2026.42.17325",
+   "publisher": "Srinakharinwirot University",
+   "issn": [
+    "2985-0290"
+   ],
+   "kat": "scopus",
+   "label": "Jurnal Internasional Bereputasi (Scopus Q4)",
+   "url": "https://doi.org/10.69523/sej.2026.42.17325"
+  },
+  {
+   "judul": "Instrument of environmental behavior (IEB) for science teachers: Integrated theory of planned behavior and value belief norm theory",
+   "penulis": "S Dinurrohmah, Z Salsabila, NF Sulaeman, A Nuryadin, L Komariyah",
+   "venue": "AIP Conference Proceedings 3423 (1), 040009, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Instrument of environmental behavior (IEB) for science teachers: Integrated theory of planned behavior and value belief norm theory'",
+   "scopus": true,
+   "scopus_q": "Q4",
+   "scopus_url": "https://www.scopus.com/record/display.uri?eid=2-s2.0-105045139745&origin=resultslist",
+   "dosen": [
+    "nurul"
+   ],
+   "kat": "scopus",
+   "label": "Jurnal Internasional Bereputasi (Scopus Q4)",
+   "url": "https://www.scopus.com/record/display.uri?eid=2-s2.0-105045139745&origin=resultslist"
+  },
+  {
+   "judul": "Need Analysis of Augmented Reality (AR) based learning media on magnetic field for high school students",
+   "penulis": "M Sholeh, S Dinurrohmah, S Efwinda, Zulkarnaen, Z Haryanto",
+   "venue": "AIP Conference Proceedings 3226 (020031), 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Need Analysis of Augmented Reality (AR) based learning media on magnetic field for high school students'",
+   "scopus": true,
+   "scopus_q": "Q4",
+   "scopus_url": "https://www.scopus.com/record/display.uri?eid=2-s2.0-105043478498&origin=resultslist",
+   "dosen": [
+    "zeni"
+   ],
+   "doi": "10.1063/5.0329434",
+   "publisher": "AIP Publishing",
+   "issn": [
+    "0094-243X"
+   ],
+   "kat": "scopus",
+   "label": "Jurnal Internasional Bereputasi (Scopus Q4)",
+   "url": "https://doi.org/10.1063/5.0329434"
+  },
+  {
+   "judul": "Online microteaching: A window into pre-service science teachers’ TPACK proficiency",
+   "penulis": "Z Haryanto, NF Sulaeman",
+   "venue": "AIP Conference Proceedings 3226 (1), 020039, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Online microteaching: A window into pre-service science teachers’ TPACK proficiency'",
+   "scopus": true,
+   "scopus_q": "Q4",
+   "scopus_url": "https://www.scopus.com/record/display.uri?eid=2-s2.0-105043508871&origin=resultslist",
+   "dosen": [
+    "zeni",
+    "nurul"
+   ],
+   "doi": "10.1063/5.0329447",
+   "publisher": "AIP Publishing",
+   "issn": [
+    "0094-243X"
+   ],
+   "kat": "scopus",
+   "label": "Jurnal Internasional Bereputasi (Scopus Q4)",
+   "url": "https://doi.org/10.1063/5.0329447"
+  },
+  {
+   "judul": "Knowledge and attitude toward energy and environmental sustainability in Islamic schools around Indonesia’s capital",
+   "penulis": "A Nuryadin, L Subagiyo, PDA Putra, MAH Bunyamin, NF Sulaeman",
+   "venue": "Discover Education 5 (1), 1334, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "nurul"
+   ],
+   "doi": "10.1007/s44217-026-02435-4",
+   "publisher": "Springer Science and Business Media LLC",
+   "issn": [
+    "2731-5525"
+   ],
+   "sinta": "",
+   "kat": "intl",
+   "label": "Jurnal/Prosiding Internasional",
+   "url": "https://doi.org/10.1007/s44217-026-02435-4"
+  },
+  {
+   "judul": "Analisis Pengaruh Gaya Belajar Terhadap Hasil Belajar Pada Materi Ikatan Kimia",
+   "penulis": "A Maulida, F Erika, Y Hartati",
+   "venue": "Lambda: Jurnal Ilmiah Pendidikan MIPA dan Aplikasinya 6 (1), 1-6, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Analisis Pengaruh Gaya Belajar Terhadap Hasil Belajar Pada Materi Ikatan Kimia'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6218102",
+   "dosen": [
+    "farah"
+   ],
+   "doi": "10.58218/lambda.v6i1.1623",
+   "publisher": "Lembaga Bale Literasi",
+   "issn": [
+    "2809-4409"
+   ],
+   "sinta": "S2",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 2",
+   "url": "https://doi.org/10.58218/lambda.v6i1.1623"
+  },
+  {
+   "judul": "Exploring Prospective Physics Teachers' Perceptions of the Scientist-Teacher-Student Partnership (STSP) Program in Earth and Space Science Courses",
+   "penulis": "S Efwinda, NF Sulaeman, A Nuryadin, DAPR Putri, T Takebayashi",
+   "venue": "Journal of Mathematics Science and Computer Education 6 (1), 200-214, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Exploring Prospective Physics Teachers' Perceptions of the Scientist-Teacher-Student Partnership (STSP) Program in Earth and Space Science Courses'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6339828",
+   "dosen": [
+    "nurul"
+   ],
+   "doi": "10.20527/jmscedu.v6i1.18313",
+   "publisher": "Center for Journal Management and Publication, Lambung Mangkurat University",
+   "issn": [
+    "2807-9167",
+    "2807-9329"
+   ],
+   "sinta": "S2",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 2",
+   "url": "https://doi.org/10.20527/jmscedu.v6i1.18313"
+  },
+  {
+   "judul": "STEM Skills Self-Efficacy and Motivation: Analysis of Opportunities and Challenges in Elementary Level",
+   "penulis": "E Suhartini, RPR Haerani, N Hasanah, AP Nur’aini, NF Sulaeman, ...",
+   "venue": "Jurnal Eduscience 13 (2), 667-684, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "nurul"
+   ],
+   "doi": "10.36987/jes.v13i2.8250",
+   "publisher": "Universitas Labuhan Batu",
+   "issn": [
+    "2685-2217",
+    "2303-355X"
+   ],
+   "sinta": "S2",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 2",
+   "url": "https://doi.org/10.36987/jes.v13i2.8250"
+  },
+  {
+   "judul": "Analisis Kebutuhan Pengembangan Bahan Ajar Kesetimbangan Kimia Berbasis Etnosains Terintegrasi Ekosistem Mangrove",
+   "penulis": "Y Kurnia, Y Hartati, M Muflihah, F Erika",
+   "venue": "SAP (Susunan Artikel Pendidikan) 11 (1), 1-9, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Analisis Kebutuhan Pengembangan Bahan Ajar Kesetimbangan Kimia Berbasis Etnosains Terintegrasi Ekosistem Mangrove'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6556376",
+   "dosen": [
+    "farah"
+   ],
+   "doi": "10.30998/sap.v11i1.1804",
+   "publisher": "Universitas Indraprasta PGRI",
+   "issn": [
+    "2549-2845",
+    "2527-967X"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://doi.org/10.30998/sap.v11i1.1804"
+  },
+  {
+   "judul": "Comparison of Science Process Skills of Students at SMAN 16 Samarinda Based on Gender",
+   "penulis": "KJ Hutauruk, F Erika, S Sukemi, M Muflihah, MC Watulingas",
+   "venue": "Jambura Journal of Educational Chemistry 8 (1), 136-143, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Comparison of Science Process Skills of Students at SMAN 16 Samarinda Based on Gender'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6092567",
+   "dosen": [
+    "farah"
+   ],
+   "doi": "10.37905/jjec.v8i1.37496",
+   "publisher": "Fakultas Hukum Universitas Negeri Gorontalo",
+   "issn": [
+    "2656-6427",
+    "2655-7606"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://doi.org/10.37905/jjec.v8i1.37496"
+  },
+  {
+   "judul": "Design and Validation of a Contextual Project-Based Organic Chemistry Practicum Module for Undergraduate Learning",
+   "penulis": "P Ramadani, MC Watulingas, F Erika, A Rahmadani, F Khoirunnisa",
+   "venue": "Integrated Science Education Journal 7 (2), 395-409, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Design and Validation of a Contextual Project-Based Organic Chemistry Practicum Module for Undergraduate Learning'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6120515",
+   "dosen": [
+    "farah"
+   ],
+   "doi": "10.37251/isej.v7i2.2603",
+   "publisher": "Cahaya Ilmu Cendekia",
+   "issn": [
+    "2716-1609",
+    "2716-3725"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://doi.org/10.37251/isej.v7i2.2603"
+  },
+  {
+   "judul": "Designing Sustainable City: Feasibility of Gamification-Integrated STEM-Based Science Learning Tools",
+   "penulis": "AP Nur'aini, S Efwinda, MA Zahidsyahtya, E Sari, A Nuryadin, ...",
+   "venue": "Jurnal Pendidikan Fisika dan Teknologi 12 (1), 131-143, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Designing Sustainable City: Feasibility of Gamification-Integrated STEM-Based Science Learning Tools'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6235665",
+   "dosen": [
+    "nurul"
+   ],
+   "doi": "10.29303/jpft.v12i1.11296",
+   "publisher": "Universitas Mataram",
+   "issn": [
+    "2407-6902",
+    "2614-5618"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://doi.org/10.29303/jpft.v12i1.11296"
+  },
+  {
+   "judul": "Development of Audiovisual Learning Media: Dyeing Spun Silk Yarn Using Ketapang Leaf Extract",
+   "penulis": "D Hartandi, S Sukemi, F Erika",
+   "venue": "Journal of Educational Sciences 10 (5), 1067-1085, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Development of Audiovisual Learning Media: Dyeing Spun Silk Yarn Using Ketapang Leaf Extract'",
+   "dosen": [
+    "farah"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://scholar.google.com/scholar?q=+intitle:'Development of Audiovisual Learning Media: Dyeing Spun Silk Yarn Using Ketapang Leaf Extract'"
+  },
+  {
+   "judul": "Development of learning videos on the atomic model concepts based on multilevel representation",
+   "penulis": "AA Islami, R Gunawan, F Erika, A Rahmadani, S Sukemi",
+   "venue": "Jambura Journal of Educational Chemistry 8 (1), 93-103, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Development of learning videos on the atomic model concepts based on multilevel representation'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6021256",
+   "dosen": [
+    "farah"
+   ],
+   "doi": "10.37905/jjec.v8i1.36535",
+   "publisher": "Fakultas Hukum Universitas Negeri Gorontalo",
+   "issn": [
+    "2656-6427",
+    "2655-7606"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://doi.org/10.37905/jjec.v8i1.36535"
+  },
+  {
+   "judul": "Empowering elementary students’ environmental awareness of the Mahakam River ecosystem through a pop-up book in Samarinda",
+   "penulis": "A Nuryadin, NF Sulaeman, A Riyadi, AR Wandira, E Sari, WA Mutin, ...",
+   "venue": "Transformasi: Jurnal Pengabdian Masyarakat 22 (1), 49-60, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Empowering elementary students’ environmental awareness of the Mahakam River ecosystem through a pop-up book in Samarinda'",
+   "dosen": [
+    "nurul"
+   ],
+   "doi": "10.20414/transformasi.v22i1.14491",
+   "publisher": "State Islamic University (UIN) Mataram",
+   "issn": [
+    "2580-9628",
+    "1858-3571"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://doi.org/10.20414/transformasi.v22i1.14491"
+  },
+  {
+   "judul": "EXPLORING MATHEMATICS CONTENT THROUGH THE ANALYSIS OF PISA RELEASED ITEMS",
+   "penulis": "S Safrudiannur, T Widyasari, N Wahdah, IR Zahra, MN Mannan",
+   "venue": "JP2M (Jurnal Pendidikan dan Pembelajaran Matematika) 12 (2), 1429-1440, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'EXPLORING MATHEMATICS CONTENT THROUGH THE ANALYSIS OF PISA RELEASED ITEMS'",
+   "dosen": [
+    "ince",
+    "mannan"
+   ],
+   "doi": "10.29100/jp2m.v12i2.9922",
+   "publisher": "STKIP PGRI Tulungagung",
+   "issn": [
+    "2580-3263",
+    "2460-7800"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://doi.org/10.29100/jp2m.v12i2.9922"
+  },
+  {
+   "judul": "IDENTIFYING SYSTEMIC BARRIERS TO SCIENTIFIC COMPETENCY DEVELOPMENT: A QUALITATIVE CASE STUDY IN INDONESIAN LOWER-SECONDARY SCIENCE CLASSROOMS",
+   "penulis": "N Mubarokah, T Fairuz, SM Pardosi, SI Putri, IR Zahra",
+   "venue": "EDUPROXIMA (JURNAL ILMIAH PENDIDIKAN IPA) 8 (3), 2091-2105, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'IDENTIFYING SYSTEMIC BARRIERS TO SCIENTIFIC COMPETENCY DEVELOPMENT: A QUALITATIVE CASE STUDY IN INDONESIAN LOWER-SECONDARY SCIENCE CLASSROOMS'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6600495",
+   "dosen": [
+    "ince"
+   ],
+   "doi": "10.29100/eduproxima.v8i3.10135",
+   "publisher": "STKIP PGRI Tulungagung",
+   "issn": [
+    "2720-9458"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://doi.org/10.29100/eduproxima.v8i3.10135"
+  },
+  {
+   "judul": "In Silico Study of Anti-Inflammatory Activity of Balangla Fruit Compounds (Litsea cubeba) as AKR1C3 Inhibitor Candidates in Osteoarthritis",
+   "penulis": "RE Ulan, DDR Turista, H Herliani, M Miningsih, R Geofani, D Bani, ...",
+   "venue": "Jurnal Mandala Pharmacon Indonesia 12 (1), 359-373, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'In Silico Study of Anti-Inflammatory Activity of Balangla Fruit Compounds (Litsea cubeba) as AKR1C3 Inhibitor Candidates in Osteoarthritis'",
+   "dosen": [
+    "dora"
+   ],
+   "doi": "10.35311/jmpi.v12i1.1230",
+   "publisher": "Program Studi Farmasi STIKES Mandala Waluya",
+   "issn": [
+    "2598-9979",
+    "2442-6032"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://doi.org/10.35311/jmpi.v12i1.1230"
+  },
+  {
+   "judul": "In Silico Study of Phytochemical Compounds from Mekai (Albertisia papuana Becc.) Leaves as Anti-Breast Cancer Agents",
+   "penulis": "M Miningsih, DDR Turista, M Masitah, RE Ulan, R Geofani, D Bani, ...",
+   "venue": "Jurnal Mandala Pharmacon Indonesia 12 (1), 168-182, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "doi": "10.35311/jmpi.v12i1.1217",
+   "publisher": "Program Studi Farmasi STIKES Mandala Waluya",
+   "issn": [
+    "2598-9979",
+    "2442-6032"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://doi.org/10.35311/jmpi.v12i1.1217"
+  },
+  {
+   "judul": "Integration of Augmented Reality in Chemistry Education to Enhance Students' Science Literacy: A Systematic Literature Review",
+   "penulis": "PY Nugraha, ND Jayanti, N Lestari, ZS Rahman, ML Ulfa, F Erika",
+   "venue": "Jambura Journal of Educational Chemistry 8 (2), 174-188, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Integration of Augmented Reality in Chemistry Education to Enhance Students' Science Literacy: A Systematic Literature Review'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6495778",
+   "dosen": [
+    "farah"
+   ],
+   "doi": "10.37905/jjec.v8i2.38676",
+   "publisher": "Fakultas Hukum Universitas Negeri Gorontalo",
+   "issn": [
+    "2656-6427",
+    "2655-7606"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://doi.org/10.37905/jjec.v8i2.38676"
+  },
+  {
+   "judul": "Pembelajaran CPS-STEAM berbasis etnosains pengobatan batu angin untuk mengembangkan keterampilan kolaborasi murid pada materi hukum dasar kimia",
+   "penulis": "K Pratama, F Erika, P Kusumaningtyas",
+   "venue": "Jurnal Sains dan Edukasi Sains 9 (2), 149-161, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Pembelajaran CPS-STEAM berbasis etnosains pengobatan batu angin untuk mengembangkan keterampilan kolaborasi murid pada materi hukum dasar kimia'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6771446",
+   "dosen": [
+    "farah"
+   ],
+   "doi": "10.24246/juses.v9i2p149-161",
+   "publisher": "Universitas Kristen Satya Wacana",
+   "issn": [
+    "2654-3206"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://doi.org/10.24246/juses.v9i2p149-161"
+  },
+  {
+   "judul": "PENGARUH MODEL PROBLEM BASED LEARNING BERBANTUAN WEBSITE INTERAKTIF TERHADAP KEMAMPUAN BERPIKIR KRITIS SISWA KELAS VIII DI SMP NEGERI 48 SAMARINDA",
+   "penulis": "A Nuryanti, DDR Turista, ET Maasawet, ZL Kurniawati",
+   "venue": "EDUPROXIMA (JURNAL ILMIAH PENDIDIKAN IPA) 8 (1), 472-481, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'PENGARUH MODEL PROBLEM BASED LEARNING BERBANTUAN WEBSITE INTERAKTIF TERHADAP KEMAMPUAN BERPIKIR KRITIS SISWA KELAS VIII DI SMP NEGERI 48 SAMARINDA'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6147008",
+   "dosen": [
+    "dora"
+   ],
+   "doi": "10.29100/.v8i1.8375",
+   "publisher": "STKIP PGRI Tulungagung",
+   "issn": [
+    "2720-9458"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://doi.org/10.29100/.v8i1.8375"
+  },
+  {
+   "judul": "The Effect of Active Learning Using Question Cards on Student’s Motivation and Learning Outcomes at SMP Negeri 29 Samarinda",
+   "penulis": "ND Septiana, VMM Rambitan, R Nasution, DDR Turista",
+   "venue": "EDUPROXIMA (Jurnal Ilmiah Pendidikan IPA) 8 (4), 4120-4132, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "doi": "10.29100/eduproxima.v8i4.10656",
+   "publisher": "STKIP PGRI Tulungagung",
+   "issn": [
+    "2720-9458"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://doi.org/10.29100/eduproxima.v8i4.10656"
+  },
+  {
+   "judul": "The Effect of the 5E Learning Model on High School Students’ Cognitive Learning Outcomes and Renewable Energy Literacy",
+   "penulis": "S Sartika, A Hakim, L Komariyah, R Qadar",
+   "venue": "Jurnal Pendidikan Fisika dan Teknologi 12 (1), 20-29, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'The Effect of the 5E Learning Model on High School Students’ Cognitive Learning Outcomes and Renewable Energy Literacy'",
+   "dosen": [
+    "hakim"
+   ],
+   "doi": "10.29303/jpft.v12i1.9952",
+   "publisher": "Universitas Mataram",
+   "issn": [
+    "2407-6902",
+    "2614-5618"
+   ],
+   "sinta": "S3",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 3",
+   "url": "https://doi.org/10.29303/jpft.v12i1.9952"
+  },
+  {
+   "judul": "Analisis Faktor Gaya Hidup Terhadap Kejadian Hipertensi Pada Kelompok Usia Produktif di Kelurahan Karang Anyar, Samarinda",
+   "penulis": "AN Jailani, DDR Turista, S Purwati",
+   "venue": "PENDIPA Journal of Science Education 10 (3), 865-874, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "doi": "10.33369/pendipa.10.3.865-874",
+   "publisher": "UNIB Press",
+   "issn": [
+    "2622-9307",
+    "2086-9363"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.33369/pendipa.10.3.865-874"
+  },
+  {
+   "judul": "Analisis Kebutuhan Pengembangan Bahan Ajar Fisika Berbasis STEM-Etnosains pada Materi Pemanasan Global di SMA",
+   "penulis": "D Apriatin, P Damayanti, HP Sastranegara",
+   "venue": "Jurnal Literasi Pendidikan Fisika (JLPF) 7 (1), 63-69, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "puardmi"
+   ],
+   "doi": "10.30872/jlpf.v7i1.6278",
+   "publisher": "Universitas Mulawarman",
+   "issn": [
+    "2721-0529",
+    "2714-5689"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.30872/jlpf.v7i1.6278"
+  },
+  {
+   "judul": "Design Interactive Coal Mining Layout Pop-up Book: An Educational Tool for Introducing Environmental Awareness to Children",
+   "penulis": "NF Sulaeman, K Khotimah, A Nuryadin, E Sari, IAAD Pramesti, ...",
+   "venue": "Bubungan Tinggi: Jurnal Pengabdian Masyarakat 8 (2), 532-543, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "nurul"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://scholar.google.com/scholar?q=%22Design%20Interactive%20Coal%20Mining%20Layout%20Pop-up%20Book%3A%20An%20Educational%20Tool%20for%20Introducing%20Environmental%20Awareness%20to%20Children%22"
+  },
+  {
+   "judul": "Development of STEM–EDP-Based Student Worksheets on Energy Topics to Support Environmental Awareness among Junior High School Students",
+   "penulis": "IAAD Pramesti, MA Zahidsyahtya, E Sari, AW Ramadani, A Nuryadin, ...",
+   "venue": "Jurnal Literasi Pendidikan Fisika (JLPF) 7 (1), 70-79, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Development of STEM–EDP-Based Student Worksheets on Energy Topics to Support Environmental Awareness among Junior High School Students'",
+   "dosen": [
+    "nurul"
+   ],
+   "doi": "10.30872/jlpf.v7i1.6525",
+   "publisher": "Universitas Mulawarman",
+   "issn": [
+    "2721-0529",
+    "2714-5689"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.30872/jlpf.v7i1.6525"
+  },
+  {
+   "judul": "Efektivitas Model Numbered Head Together (NHT) dengan Pendekatan Saintifik Terhadap Hasil Belajar Kimia Siswa",
+   "penulis": "ZAN Izzati, F Erika, S Lestari",
+   "venue": "Chemistry Education Practice 9 (1), 1-9, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Efektivitas Model Numbered Head Together (NHT) dengan Pendekatan Saintifik Terhadap Hasil Belajar Kimia Siswa'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6580014",
+   "dosen": [
+    "farah"
+   ],
+   "doi": "10.29303/cep.v9i1.6750",
+   "publisher": "Universitas Mataram",
+   "issn": [
+    "2656-3940",
+    "2654-8119"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.29303/cep.v9i1.6750"
+  },
+  {
+   "judul": "Efektivitas Model Teams Games Tournament Berbantuan Game Monopoli dalam Meningkatkan Hasil Belajar dan Keaktifan Siswa Kelas VII di SMP Negeri 48 Samarinda",
+   "penulis": "R Rosinta, VMM Rambitan, DDR Turista, SP Makkadafi, NA Serena",
+   "venue": "Biocaster: Jurnal Kajian Biologi 6 (3), 1175-1184, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Efektivitas Model Teams Games Tournament Berbantuan Game Monopoli dalam Meningkatkan Hasil Belajar dan Keaktifan Siswa Kelas VII di SMP Negeri 48 Samarinda'",
+   "dosen": [
+    "dora"
+   ],
+   "doi": "10.36312/biocaster.v6i3.1310",
+   "publisher": "Lembaga Penelitian dan Pemberdayaan Masyarakat - LITPAM",
+   "issn": [
+    "2808-277X",
+    "2808-3598"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.36312/biocaster.v6i3.1310"
+  },
+  {
+   "judul": "Efektivitas Pupuk Organik Cair (POC) Berbahan Dasar Palm Oil Mill Effluent (POME) Terhadap Total Berat Buah Tomat Mawar (Solanum lycopersicum var. Mawar L.)",
+   "penulis": "MA Auliansyah, S Purwati, DDR Turista, NA Serena",
+   "venue": "Jurnal Agroteknologi dan Kehutanan Tropika 4 (2), 169-178, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Efektivitas Pupuk Organik Cair (POC) Berbahan Dasar Palm Oil Mill Effluent (POME) Terhadap Total Berat Buah Tomat Mawar (Solanum lycopersicum var. Mawar L.)'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6320905",
+   "dosen": [
+    "dora"
+   ],
+   "doi": "10.31293/jakt.v4i2.9491",
+   "publisher": "Universitas 17 Agustus 1945 Samarinda",
+   "issn": [
+    "2986-3503",
+    "2986-6200"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.31293/jakt.v4i2.9491"
+  },
+  {
+   "judul": "Get to Know East Borneo: An Activity to Enhance Cross-Cultural Understanding for the Filipino Host Community",
+   "penulis": "TNI Panjaitan, D Amanda, MFF Ramadhan, AJR Ramadhani, ...",
+   "venue": "Bima Abdi: Jurnal Pengabdian Masyarakat 6 (4), 2358-2372, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Get to Know East Borneo: An Activity to Enhance Cross-Cultural Understanding for the Filipino Host Community'",
+   "dosen": [
+    "nurul"
+   ],
+   "doi": "10.53299/ba-jpm.v6i4.5525",
+   "publisher": "Yayasan Pendidikan Bima Berilmu",
+   "issn": [
+    "2797-9423",
+    "2797-9407"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.53299/ba-jpm.v6i4.5525"
+  },
+  {
+   "judul": "Kartala Agrifood Hub: Pemberdayaan Desa Karang Tunggal Lewat Hilirisasi, Digitalisasi UMKM, dan Ketahanan Pangan SDGs",
+   "penulis": "AY Putra, L Hidayah, DDR Turista, WJ Makkiya, J Saparani, A Fauziah, ...",
+   "venue": "Jurnal Masyarakat Madani Indonesia 5 (4), 2026",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "doi": "10.59025/5abmta14",
+   "publisher": "Alesha Media Digital",
+   "issn": [
+    "2829-6702"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.59025/5abmta14"
+  },
+  {
+   "judul": "Pelatihan Pembuatan Ecoprint sebagai Media Pengembangan Kreativitas dan Pemanfaatan Bahan Alam bagi Siswa SMP Muhammadiyah 1 Samarinda",
+   "penulis": "MNN Nabila, DDR Turista, A Sufi, BA Wijanarko, P Indriani, NA Refiyani, ...",
+   "venue": "Jurnal Pengabdian Sosial 3 (12), 1346-1357, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "doi": "10.59837/ky986z36",
+   "publisher": "PT. Amirul Bangun Bangsa",
+   "issn": [
+    "3031-0059"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.59837/ky986z36"
+  },
+  {
+   "judul": "Pendampingan Branding Madu Kelulut melalui Pendekatan Green Marketing sebagai Upaya Keberlanjutan Usaha di Kelurahan Lempake, Kecamatan Samarinda Utara, Kota Samarinda …",
+   "penulis": "KA Sary, JF Suparningtyas, DDR Turista, MN Sanjaya, FF Putra, ...",
+   "venue": "Jurnal ABDINUS: Jurnal Pengabdian Nusantara 10 (1), 293-305, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Pendampingan Branding Madu Kelulut melalui Pendekatan Green Marketing sebagai Upaya Keberlanjutan Usaha di Kelurahan Lempake, Kecamatan Samarinda Utara, Kota Samarinda …'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/5826599",
+   "dosen": [
+    "dora"
+   ],
+   "doi": "10.29407/ja.v10i1.27140",
+   "publisher": "Universitas Nusantara PGRI Kediri",
+   "issn": [
+    "2599-0764"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.29407/ja.v10i1.27140"
+  },
+  {
+   "judul": "PENGARUH AUGMENTED REALITY DENGAN PROBLEM BASED LEARNING TERHADAP HASIL BELAJAR SISWA SMA (MATERI: PEMANASAN GLOBAL)",
+   "penulis": "J Hendrawan, Z Haryanto, R Qadar, NF Sulaeman",
+   "venue": "OPTIKA: Jurnal Pendidikan Fisika 10 (1), 1-9, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'PENGARUH AUGMENTED REALITY DENGAN PROBLEM BASED LEARNING TERHADAP HASIL BELAJAR SISWA SMA (MATERI: PEMANASAN GLOBAL)'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6312733",
+   "dosen": [
+    "zeni",
+    "nurul"
+   ],
+   "doi": "10.37478/optika.v10i1.7175",
+   "publisher": "Lembaga Penelitian dan Pengabdian Masyarakat Universitas Flores",
+   "issn": [
+    "2716-2729",
+    "2715-8063"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.37478/optika.v10i1.7175"
+  },
+  {
+   "judul": "Pengaruh Ekstrak Daun Asian Ticktrefoil (Desmodium heterocarpon (L.) DC.) dan Bonggol Nanas (Ananas comosus (L.) Merr.) sebagai Pestisida Nabati terhadap Intensitas Serangan …",
+   "penulis": "AN Azizah, SVT Lumowa, DDR Turista, A Akhmad",
+   "venue": "Biocaster: Jurnal Kajian Biologi 6 (3), 1228-1240, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Pengaruh Ekstrak Daun Asian Ticktrefoil (Desmodium heterocarpon (L.) DC.) dan Bonggol Nanas (Ananas comosus (L.) Merr.) sebagai Pestisida Nabati terhadap Intensitas Serangan …'",
+   "dosen": [
+    "dora"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://scholar.google.com/scholar?q=+intitle:'Pengaruh Ekstrak Daun Asian Ticktrefoil (Desmodium heterocarpon (L.) DC.) dan Bonggol Nanas (Ananas comosus (L.) Merr.) sebagai Pestisida Nabati terhadap Intensitas Serangan …'"
+  },
+  {
+   "judul": "PENGARUH METODE STORYTELLING BERBASIS NILAI-NILAI KEBERAGAMAN TRADISI DI INDONESIA TERHADAP KETERAMPILAN BERBICARA DALAM BERCERITA SISWA KELAS III SD",
+   "penulis": "DC Febriyanti, M Mustamiroh, IR Zahra, M Makmun, A Riska",
+   "venue": "JURNAL MADINASIKA Manajemen Pendidikan dan Keguruan 8 (1), 71-79, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'PENGARUH METODE STORYTELLING BERBASIS NILAI-NILAI KEBERAGAMAN TRADISI DI INDONESIA TERHADAP KETERAMPILAN BERBICARA DALAM BERCERITA SISWA KELAS III SD'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6669232",
+   "dosen": [
+    "ince"
+   ],
+   "doi": "10.31949/madinasika.v8i1.19711",
+   "publisher": "Universitas Majalengka",
+   "issn": [
+    "2716-0343",
+    "2715-8233"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.31949/madinasika.v8i1.19711"
+  },
+  {
+   "judul": "Pengaruh Model Contextual Teaching and Learning (CTL) berbantuan Zep Quiz terhadap Hasil Belajar Siswa pada Materi Gaya di Kelas IV Sekolah Dasar",
+   "penulis": "NR Ndungnga, IR Zahra, T Hidayat, MN Mannan",
+   "venue": "QOSIM: Jurnal Pendidikan Sosial & Humaniora 4 (4), 4496-4504, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Pengaruh Model Contextual Teaching and Learning (CTL) berbantuan Zep Quiz terhadap Hasil Belajar Siswa pada Materi Gaya di Kelas IV Sekolah Dasar'",
+   "dosen": [
+    "ince",
+    "mannan"
+   ],
+   "doi": "10.61104/jq.v4i4.10415",
+   "publisher": "Yayasan Pendidikan Dzurriyatul Quran",
+   "issn": [
+    "2987-713X",
+    "3025-5163"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.61104/jq.v4i4.10415"
+  },
+  {
+   "judul": "Pengaruh Model Cooperative Learning Berbantuan Wordwall terhadap Hasil Belajar IPAS Kelas VI Materi Menyelamatkan Bumi",
+   "penulis": "A Hidayat, IR Zahra, E Suhartini, Y Supriyatna, H Wulandari, JN Purba",
+   "venue": "QOSIM: Jurnal Pendidikan Sosial & Humaniora 4 (5), 2798-2807, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Pengaruh Model Cooperative Learning Berbantuan Wordwall terhadap Hasil Belajar IPAS Kelas VI Materi Menyelamatkan Bumi'",
+   "dosen": [
+    "ince"
+   ],
+   "doi": "10.61104/jq.v4i5.12684",
+   "publisher": "Yayasan Pendidikan Dzurriyatul Quran",
+   "issn": [
+    "2987-713X",
+    "3025-5163"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.61104/jq.v4i5.12684"
+  },
+  {
+   "judul": "PENGARUH MODEL PEMBELAJARAN PROBLEM BASED LEARNING (PBL) BERBANTUAN QUIZLET LIVE TERHADAP BERFIKIR KRITIS DAN HASIL BELAJAR SISWA DI SMP NEGERI 27 SAMARINDA",
+   "penulis": "W Rahayu, ZL Kurniawati, DDR Turista",
+   "venue": "BIOLOVA 7 (1), 86-93, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'PENGARUH MODEL PEMBELAJARAN PROBLEM BASED LEARNING (PBL) BERBANTUAN QUIZLET LIVE TERHADAP BERFIKIR KRITIS DAN HASIL BELAJAR SISWA DI SMP NEGERI 27 SAMARINDA'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6111172",
+   "dosen": [
+    "dora"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://garuda.kemdiktisaintek.go.id/documents/detail/6111172"
+  },
+  {
+   "judul": "Pengaruh Model Pembelajaran Think Pair Share Berbantuan Story Card Terhadap Hasil Belajar pada Materi Pancaindra Siswa Sekolah Dasar",
+   "penulis": "YL Putri, IR Zahra, T Hidayat, MN Mannan",
+   "venue": "QOSIM: Jurnal Pendidikan Sosial & Humaniora 4 (4), 5785-5798, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Pengaruh Model Pembelajaran Think Pair Share Berbantuan Story Card Terhadap Hasil Belajar pada Materi Pancaindra Siswa Sekolah Dasar'",
+   "dosen": [
+    "ince",
+    "mannan"
+   ],
+   "doi": "10.61104/jq.v4i4.10086",
+   "publisher": "Yayasan Pendidikan Dzurriyatul Quran",
+   "issn": [
+    "2987-713X",
+    "3025-5163"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.61104/jq.v4i4.10086"
+  },
+  {
+   "judul": "Pengaruh Pemberian Kombinasi Ekstrak Tanaman Kemangi (Ocimum basilicum) dan Daun Salam (Syzygium polyanthum) sebagai Pestisida Alami untuk Mengendalikan Serangga Hama pada …",
+   "penulis": "N Ashikin, SVT Lumowa, M Tindangen, DDR Turista",
+   "venue": "Biocaster: Jurnal Kajian Biologi 6 (1), 10-21, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Pengaruh Pemberian Kombinasi Ekstrak Tanaman Kemangi (Ocimum basilicum) dan Daun Salam (Syzygium polyanthum) sebagai Pestisida Alami untuk Mengendalikan Serangga Hama pada …'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/5923591",
+   "dosen": [
+    "dora"
+   ],
+   "doi": "10.36312/biocaster.v6i1.787",
+   "publisher": "Lembaga Penelitian dan Pemberdayaan Masyarakat - LITPAM",
+   "issn": [
+    "2808-277X",
+    "2808-3598"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.36312/biocaster.v6i1.787"
+  },
+  {
+   "judul": "Persepsi Mahasiswa terhadap Model Pembelajaran Project Based Learning Berbasis Eksperimen dengan Produk Artikel Ilmiah pada Mata Kuliah Botani Tingkat Rendah",
+   "penulis": "FR Subianto, DDR Turista, M Masitah, R Nasution",
+   "venue": "Biocaster: Jurnal Kajian Biologi 6 (2), 721-738, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Persepsi Mahasiswa terhadap Model Pembelajaran Project Based Learning Berbasis Eksperimen dengan Produk Artikel Ilmiah pada Mata Kuliah Botani Tingkat Rendah'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6110918",
+   "dosen": [
+    "dora"
+   ],
+   "doi": "10.36312/biocaster.v6i2.1121",
+   "publisher": "Lembaga Penelitian dan Pemberdayaan Masyarakat - LITPAM",
+   "issn": [
+    "2808-277X",
+    "2808-3598"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.36312/biocaster.v6i2.1121"
+  },
+  {
+   "judul": "PISA Under the Spotlight: Science Literacy Levels of Junior High Students in Samarinda",
+   "penulis": "N Wahdah, NF Sulaeman, A Nuryadin",
+   "venue": "Jurnal Literasi Pendidikan Fisika (JLPF) 7 (1), 54-62, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'PISA Under the Spotlight: Science Literacy Levels of Junior High Students in Samarinda'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6272155",
+   "dosen": [
+    "nurul"
+   ],
+   "doi": "10.30872/jlpf.v7i1.6396",
+   "publisher": "Universitas Mulawarman",
+   "issn": [
+    "2721-0529",
+    "2714-5689"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.30872/jlpf.v7i1.6396"
+  },
+  {
+   "judul": "Re-focusing school curriculum: Shaping educational vision around the new capital city of Indonesia",
+   "penulis": "A Hakim, S Susilo, A Nuryadin, YU Asih, S Sudarman, K Khotimah, ...",
+   "venue": "Bubungan Tinggi: Jurnal Pengabdian Masyarakat 8 (1), 84-94, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Re-focusing school curriculum: Shaping educational vision around the new capital city of Indonesia'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6071929",
+   "dosen": [
+    "hakim",
+    "nurul"
+   ],
+   "doi": "10.20527/btjpm.v8i1.17350",
+   "publisher": "Center for Journal Management and Publication, Lambung Mangkurat University",
+   "issn": [
+    "2722-3043",
+    "2722-2934"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.20527/btjpm.v8i1.17350"
+  },
+  {
+   "judul": "Strengthening Student Competencies in the Digital Era to Support the Sustainable Development Goals (SDGs) through a Guest Lecture on Artificial Intelligence, Augmented Reality …",
+   "penulis": "H Hikmawati, IW Gunada, N Nisrina, Z Haryanto",
+   "venue": "Unram Journal of Community Service 7 (2), 181-189, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Strengthening Student Competencies in the Digital Era to Support the Sustainable Development Goals (SDGs) through a Guest Lecture on Artificial Intelligence, Augmented Reality …'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6410894",
+   "dosen": [
+    "zeni"
+   ],
+   "doi": "10.29303/ujcs.v7i2.1627",
+   "publisher": "Universitas Mataram",
+   "issn": [
+    "2774-6518",
+    "2774-6526"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.29303/ujcs.v7i2.1627"
+  },
+  {
+   "judul": "Transformasi Digital Madrasah melalui Pendampingan Implementasi Sistem E-Learning Terpadu dan Pengelolaan Website Profil Sekolah bagi Guru MIN 1 Samarinda",
+   "penulis": "DDR Turista, RM Akhyar, D Rosita, M Hermawanti, TA Salsabila, ...",
+   "venue": "Jurnal ABDINUS: Jurnal Pengabdian Nusantara 10 (3), 720-732, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://scholar.google.com/scholar?q=%22Transformasi%20Digital%20Madrasah%20melalui%20Pendampingan%20Implementasi%20Sistem%20E-Learning%20Terpadu%20dan%20Pengelolaan%20Website%20Profil%20Sekolah%20bagi%20Guru%20MIN%201%20Samarinda%22"
+  },
+  {
+   "judul": "Validitas dan Efektivitas Media Karibu Dayak Berbasis Genially pada Materi Klasifikasi Makhluk Hidup SMP",
+   "penulis": "R Ru'iyah, ET Maasawet, R Nasution, DDR Turista, S Purwati, GM Putra, ...",
+   "venue": "PENDIPA Journal of Science Education 10 (2), 576-585, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "doi": "10.33369/pendipa.10.2.576-585",
+   "publisher": "UNIB Press",
+   "issn": [
+    "2622-9307",
+    "2086-9363"
+   ],
+   "sinta": "S4",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 4",
+   "url": "https://doi.org/10.33369/pendipa.10.2.576-585"
+  },
+  {
+   "judul": "Dari Daun Menjadi Karya: Efektivitas Workshop Ecoprint terhadap Peningkatan Pemahaman Siswa dalam Pemanfaaatan Tanaman Lokal di SMP Negeri 11 Samarinda",
+   "penulis": "V Setiawan, DD Fajriana, FJ Azizahwa, ACM Lestari, AT Atmuji, L Kudimu, ...",
+   "venue": "Jurnal Pengabdian kepada Masyarakat Nusantara 7 (2), 4134-4142, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Dari Daun Menjadi Karya: Efektivitas Workshop Ecoprint terhadap Peningkatan Pemahaman Siswa dalam Pemanfaaatan Tanaman Lokal di SMP Negeri 11 Samarinda'",
+   "dosen": [
+    "nurul"
+   ],
+   "sinta": "S5",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 5",
+   "url": "https://scholar.google.com/scholar?q=+intitle:'Dari Daun Menjadi Karya: Efektivitas Workshop Ecoprint terhadap Peningkatan Pemahaman Siswa dalam Pemanfaaatan Tanaman Lokal di SMP Negeri 11 Samarinda'"
+  },
+  {
+   "judul": "Development and Expert Validation of an Ethnochemistry-Based Chemistry Magazine on Ionic and Covalent Bonding",
+   "penulis": "F Karimah, F Erika, N Nurlaili",
+   "venue": "Intellect: Indonesian Journal of Learning and Technological Innovation 5 (2), 2026",
+   "tahun": 2026,
+   "dosen": [
+    "farah"
+   ],
+   "doi": "10.57255/intellect.v5i2.1916",
+   "publisher": "Yayasan Lembaga Studi Makwa",
+   "issn": [
+    "2962-9233"
+   ],
+   "sinta": "S5",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 5",
+   "url": "https://doi.org/10.57255/intellect.v5i2.1916"
+  },
+  {
+   "judul": "Development of Three Part Cards Montessori Learning Media on Biodiversity for Grade X Students at SMAN 5 Balikpapan",
+   "penulis": "VWA Visyam, SVT Lumowa, Y Hudiyono, D Tarigan, L Subagyo, A Hakim, ...",
+   "venue": "Jurnal Penelitian Pendidikan IPA 12 (3), 32-39, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Development of Three Part Cards Montessori Learning Media on Biodiversity for Grade X Students at SMAN 5 Balikpapan'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6112132",
+   "dosen": [
+    "hakim"
+   ],
+   "doi": "10.29303/jppipa.v12i3.14377",
+   "publisher": "Universitas Mataram",
+   "issn": [
+    "2407-795X",
+    "2460-2582"
+   ],
+   "sinta": "S5",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 5",
+   "url": "https://doi.org/10.29303/jppipa.v12i3.14377"
+  },
+  {
+   "judul": "Engineering in the gaps: Analyzing the coherence and representation of engineering elements in the Indonesian science curriculum",
+   "penulis": "A Nuryadin, N Sulaeman, L Subagiyo, S Efwinda, J Marzan",
+   "venue": "Daengku: Journal of Humanities and Social Sciences Innovation 6 (6), 2026",
+   "tahun": 2026,
+   "dosen": [
+    "nurul"
+   ],
+   "sinta": "S5",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 5",
+   "url": "https://scholar.google.com/scholar?q=%22Engineering%20in%20the%20gaps%3A%20Analyzing%20the%20coherence%20and%20representation%20of%20engineering%20elements%20in%20the%20Indonesian%20science%20curriculum%22"
+  },
+  {
+   "judul": "Ethnoscience as a Science Phenomenon in Science Learning to Increase Student Science Competency: A Literature Review",
+   "penulis": "KJ Hutauruk, ND Rahayu, E Kaiye, AM Anzalna, D Rahmawati, F Erika, ...",
+   "venue": "Jurnal Penelitian Pendidikan IPA 12 (1), 78-93, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "farah"
+   ],
+   "doi": "10.29303/jppipa.v12i1.10055",
+   "publisher": "Universitas Mataram",
+   "issn": [
+    "2407-795X",
+    "2460-2582"
+   ],
+   "sinta": "S5",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 5",
+   "url": "https://doi.org/10.29303/jppipa.v12i1.10055"
+  },
+  {
+   "judul": "Pendampingan Guru SMP dalam Pembuatan Buku Pop-Up sebagai Media Pembelajaran Sistem Tata Surya",
+   "penulis": "P Damayanti, N Wahdah, Z Haryanto, H Halima, A Fadhlurrohman, ...",
+   "venue": "Madaniya 7 (4), 2857-2868, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "puardmi",
+    "zeni"
+   ],
+   "sinta": "S5",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 5",
+   "url": "https://scholar.google.com/scholar?q=%22Pendampingan%20Guru%20SMP%20dalam%20Pembuatan%20Buku%20Pop-Up%20sebagai%20Media%20Pembelajaran%20Sistem%20Tata%20Surya%22"
+  },
+  {
+   "judul": "Pre-service Physics Teachers’ Perceptions of STEM-EDP Learning in Addressing Water Turbidity Issues",
+   "penulis": "A Nuryadin, L Subagiyo, NF Sulaeman, M Syam",
+   "venue": "AL-ISHLAH: Jurnal Pendidikan 18 (1), 444-454, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Pre-service Physics Teachers’ Perceptions of STEM-EDP Learning in Addressing Water Turbidity Issues'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6144442",
+   "dosen": [
+    "nurul"
+   ],
+   "doi": "10.35445/alishlah.v18i1.6300",
+   "publisher": "STAI Hubbulwathan Duri",
+   "issn": [
+    "2597-940X",
+    "2087-9490"
+   ],
+   "sinta": "S5",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 5",
+   "url": "https://doi.org/10.35445/alishlah.v18i1.6300"
+  },
+  {
+   "judul": "Supervisi pendidikan: Memperkuat manajemen mutu sekolah di Ibu Kota Nusantara",
+   "penulis": "A Nuryadin, K Khotimah, A Azainil, M Nurhadi, NF Sulaeman, A Hakim, ...",
+   "venue": "Madaniya 7 (1), 39-51, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Supervisi pendidikan: Memperkuat manajemen mutu sekolah di Ibu Kota Nusantara'",
+   "dosen": [
+    "hakim",
+    "nurul"
+   ],
+   "sinta": "S5",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 5",
+   "url": "https://scholar.google.com/scholar?q=+intitle:'Supervisi pendidikan: Memperkuat manajemen mutu sekolah di Ibu Kota Nusantara'"
+  },
+  {
+   "judul": "The Trend of Biology Learning Innovation for Strengthening 21st Century Skills to Achieve Sustainable Development Goals (SDGs)",
+   "penulis": "I Rahmawati, DDR Turista",
+   "venue": "Jurnal Penelitian Pendidikan IPA 12 (1), 29-40, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'The Trend of Biology Learning Innovation for Strengthening 21st Century Skills to Achieve Sustainable Development Goals (SDGs)'",
+   "dosen": [
+    "dora"
+   ],
+   "doi": "10.29303/jppipa.v12i1.14485",
+   "publisher": "Universitas Mataram",
+   "issn": [
+    "2407-795X",
+    "2460-2582"
+   ],
+   "sinta": "S5",
+   "kat": "sinta",
+   "label": "Jurnal Nasional Terakreditasi SINTA 5",
+   "url": "https://doi.org/10.29303/jppipa.v12i1.14485"
+  },
+  {
+   "judul": "Enhancing Community Empowerment in Separi Village through Financial Education, Creative Economy, and Strengthening of Food Self-Sufficiency",
+   "penulis": "MI Rifkimagma, S Aisyah, S Senita, SAZ Putri, RD Prameswari, NM Atikah, ...",
+   "venue": "DESAMU: Prosiding Diseminasi KKN Universitas Mulawarman 2, 1154-1162, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "sinta": "",
+   "kat": "pros",
+   "label": "Prosiding",
+   "url": "https://scholar.google.com/scholar?q=%22Enhancing%20Community%20Empowerment%20in%20Separi%20Village%20through%20Financial%20Education%2C%20Creative%20Economy%2C%20and%20Strengthening%20of%20Food%20Self-Sufficiency%22"
+  },
+  {
+   "judul": "Improving financial literacy of SMK Negeri 1 Tenggarong Seberang students through TabunganKu product socialization in collaboration with Bank Kaltimtara",
+   "penulis": "LL Zahroh, EK Rawayan, Z Pauzi, N Alamsyah, RP Wiranti, S Khoriah, ...",
+   "venue": "DESAMU: Prosiding Diseminasi KKN Universitas Mulawarman 2, 868-875, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "sinta": "",
+   "kat": "pros",
+   "label": "Prosiding",
+   "url": "https://scholar.google.com/scholar?q=%22Improving%20financial%20literacy%20of%20SMK%20Negeri%201%20Tenggarong%20Seberang%20students%20through%20TabunganKu%20product%20socialization%20in%20collaboration%20with%20Bank%20Kaltimtara%22"
+  },
+  {
+   "judul": "Smart Kids, Smart Saving: Financial Education Program at SDN 021 Tenggarong Seberang",
+   "penulis": "AY Putra, R Amalia, MY Mansyur, AD Paembonan, E Kurnianingtyas, ...",
+   "venue": "DESAMU: Prosiding Diseminasi KKN Universitas Mulawarman 2, 146-153, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "sinta": "",
+   "kat": "pros",
+   "label": "Prosiding",
+   "url": "https://scholar.google.com/scholar?q=%22Smart%20Kids%2C%20Smart%20Saving%3A%20Financial%20Education%20Program%20at%20SDN%20021%20Tenggarong%20Seberang%22"
+  },
+  {
+   "judul": "Dampak Penggunaan Artificial Intelligence oleh Guru terhadap Inovasi Bahan Ajar di Sekolah Dasar Negeri 021 Sungai Kunjang",
+   "penulis": "N Abigail, M Muhlis, HD Septika, MN Mannan, M Sopyan",
+   "venue": "PADARINGAN (Jurnal Pendidikan Sosiologi Antropologi) 8 (03), 400-407, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Dampak Penggunaan Artificial Intelligence oleh Guru terhadap Inovasi Bahan Ajar di Sekolah Dasar Negeri 021 Sungai Kunjang'",
+   "dosen": [
+    "mannan"
+   ],
+   "sinta": "",
+   "kat": "nas",
+   "label": "Jurnal Nasional",
+   "url": "https://scholar.google.com/scholar?q=+intitle:'Dampak Penggunaan Artificial Intelligence oleh Guru terhadap Inovasi Bahan Ajar di Sekolah Dasar Negeri 021 Sungai Kunjang'"
+  },
+  {
+   "judul": "Hubungan Keaktifan Siswa dalam Kegiatan Diskusi Kelompok dengan Tingkat Toleransi Antar Suku pada Mata Pelajaran Pendidikan Pancasila di SDN 009 Sungai Kunjang",
+   "penulis": "WH Putri, M Muhlis, MN Mannan, M Mustamiroh, HM Astuti",
+   "venue": "Jurnal Madinasika Manajemen Pendidikan dan Keguruan 8 (1), 180-190, 2026",
+   "tahun": 2026,
+   "dosen": [
+    "mannan"
+   ],
+   "sinta": "",
+   "kat": "nas",
+   "label": "Jurnal Nasional",
+   "url": "https://scholar.google.com/scholar?q=%22Hubungan%20Keaktifan%20Siswa%20dalam%20Kegiatan%20Diskusi%20Kelompok%20dengan%20Tingkat%20Toleransi%20Antar%20Suku%20pada%20Mata%20Pelajaran%20Pendidikan%20Pancasila%20di%20SDN%20009%20Sungai%20Kunjang%22"
+  },
+  {
+   "judul": "KARAKTERISTIK ORGANOLEPTIK WADI IKAN GABUS (Channa striata) DENGAN PENAMBAHAN BERAS KETAN SANGRAI SEBAGAI SUBSTRAT FERMENTASI",
+   "penulis": "SM Putri, RM Najwa, KP Nababan, H Zuhdi, SEK Lumbanraja, A Nuraini, ...",
+   "venue": "JOURNAL SAINS STUDENT RESEARCH 4 (3), 897-908, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'KARAKTERISTIK ORGANOLEPTIK WADI IKAN GABUS (Channa striata) DENGAN PENAMBAHAN BERAS KETAN SANGRAI SEBAGAI SUBSTRAT FERMENTASI'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6388094",
+   "dosen": [
+    "dora"
+   ],
+   "sinta": "",
+   "kat": "nas",
+   "label": "Jurnal Nasional",
+   "url": "https://garuda.kemdiktisaintek.go.id/documents/detail/6388094"
+  },
+  {
+   "judul": "Metabolit Sekunder Tumbuhan dan Aktivitas Antimikroba: Studi pada Kulit Batang Melochia umbellata",
+   "penulis": "U Usman, NH Soekamto, A Ahmad, E Erwin, F Erika",
+   "venue": "",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Metabolit Sekunder Tumbuhan dan Aktivitas Antimikroba: Studi pada Kulit Batang Melochia umbellata'",
+   "dosen": [
+    "farah"
+   ],
+   "sinta": "",
+   "kat": "nas",
+   "label": "Jurnal Nasional",
+   "url": "https://scholar.google.com/scholar?q=+intitle:'Metabolit Sekunder Tumbuhan dan Aktivitas Antimikroba: Studi pada Kulit Batang Melochia umbellata'"
+  },
+  {
+   "judul": "PEMBUATAN TERASI UDANG GALAH SEBAGAI PRODUK BIOTEKNOLOGI KONVENSIONAL",
+   "penulis": "NH Safitri, MN Azahra, EN Fadhilah, FE Safitrah, AS Savitri, ...",
+   "venue": "JOURNAL SAINS STUDENT RESEARCH 4 (4), 313-320, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'PEMBUATAN TERASI UDANG GALAH SEBAGAI PRODUK BIOTEKNOLOGI KONVENSIONAL'",
+   "garuda": "https://garuda.kemdiktisaintek.go.id/documents/detail/6388226",
+   "dosen": [
+    "dora"
+   ],
+   "sinta": "",
+   "kat": "nas",
+   "label": "Jurnal Nasional",
+   "url": "https://garuda.kemdiktisaintek.go.id/documents/detail/6388226"
+  },
+  {
+   "judul": "PENGARUH CONTEXTUAL TEACHING AND LEARNING (CTL) BERBANTUAN NEARPOD TERHADAP PEMAHAMAN KONSEP DAN BERPIKIR KRITIS SISWA SEKOLAH DASAR",
+   "penulis": "A Rachmania, MN Mannan, E Suhartini, IR Zahra, WB Smith",
+   "venue": "JURNAL MADINASIKA Manajemen Pendidikan dan Keguruan 8 (1), 213-221, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'PENGARUH CONTEXTUAL TEACHING AND LEARNING (CTL) BERBANTUAN NEARPOD TERHADAP PEMAHAMAN KONSEP DAN BERPIKIR KRITIS SISWA SEKOLAH DASAR'",
+   "dosen": [
+    "ince",
+    "mannan"
+   ],
+   "sinta": "",
+   "kat": "nas",
+   "label": "Jurnal Nasional",
+   "url": "https://scholar.google.com/scholar?q=+intitle:'PENGARUH CONTEXTUAL TEACHING AND LEARNING (CTL) BERBANTUAN NEARPOD TERHADAP PEMAHAMAN KONSEP DAN BERPIKIR KRITIS SISWA SEKOLAH DASAR'"
+  },
+  {
+   "judul": "PENGARUH MEDIA GIMKIT TERHADAP PEMAHAMAN KONSEP DAN KEMAMPUAN BERPIKIR KRITIS PESERTA DIDIK PADA MATERI PERKALIAN KELAS III SEKOLAH DASAR",
+   "penulis": "S Rizkillah, MN Mannan, E Suhartini, IR Zahra, WB Smith",
+   "venue": "JURNAL MADINASIKA Manajemen Pendidikan dan Keguruan 8 (1), 202-212, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'PENGARUH MEDIA GIMKIT TERHADAP PEMAHAMAN KONSEP DAN KEMAMPUAN BERPIKIR KRITIS PESERTA DIDIK PADA MATERI PERKALIAN KELAS III SEKOLAH DASAR'",
+   "dosen": [
+    "ince",
+    "mannan"
+   ],
+   "sinta": "",
+   "kat": "nas",
+   "label": "Jurnal Nasional",
+   "url": "https://scholar.google.com/scholar?q=+intitle:'PENGARUH MEDIA GIMKIT TERHADAP PEMAHAMAN KONSEP DAN KEMAMPUAN BERPIKIR KRITIS PESERTA DIDIK PADA MATERI PERKALIAN KELAS III SEKOLAH DASAR'"
+  },
+  {
+   "judul": "Pengembangan Board Game P-STAR sebagai Media Pembelajaran Berdiferensiasi pada Materi Sistem Tata Surya di Sekolah Dasar",
+   "penulis": "EJ Trivinisa, IR Zahra, E Suhartini, Y Supriyatna",
+   "venue": "Jurnal QOSIM: Jurnal Pendidikan Sosial & Humaniora 4 (4), 3997-3961, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Pengembangan Board Game P-STAR sebagai Media Pembelajaran Berdiferensiasi pada Materi Sistem Tata Surya di Sekolah Dasar'",
+   "dosen": [
+    "ince"
+   ],
+   "sinta": "",
+   "kat": "nas",
+   "label": "Jurnal Nasional",
+   "url": "https://scholar.google.com/scholar?q=+intitle:'Pengembangan Board Game P-STAR sebagai Media Pembelajaran Berdiferensiasi pada Materi Sistem Tata Surya di Sekolah Dasar'"
+  },
+  {
+   "judul": "PENGOLAHAN KULIT CEMPEDAK (Artocarpus integer) SEBAGAI PRODUK FERMENTASI KHAS KALIMANTAN",
+   "penulis": "R Hartini, I Rahmadani, SJ Chelcya, NA Cilciana, MIA Mubarak, ...",
+   "venue": "JOURNAL SAINS STUDENT RESEARCH 4 (5), 313-322, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'PENGOLAHAN KULIT CEMPEDAK (Artocarpus integer) SEBAGAI PRODUK FERMENTASI KHAS KALIMANTAN'",
+   "dosen": [
+    "dora"
+   ],
+   "sinta": "",
+   "kat": "nas",
+   "label": "Jurnal Nasional",
+   "url": "https://scholar.google.com/scholar?q=+intitle:'PENGOLAHAN KULIT CEMPEDAK (Artocarpus integer) SEBAGAI PRODUK FERMENTASI KHAS KALIMANTAN'"
+  },
+  {
+   "judul": "Persepsi Peserta Didik Terhadap Pelaksanaan Program Makan Bergizi Gratis Di SDN 005 Samarinda Seberang",
+   "penulis": "L Pratiwi, M Muhlis, HD Septika, MN Mannan",
+   "venue": "PADARINGAN (Jurnal Pendidikan Sosiologi Antropologi) 8 (03), 273-283, 2026",
+   "tahun": 2026,
+   "scholar": "https://scholar.google.com/scholar?q=+intitle:'Persepsi Peserta Didik Terhadap Pelaksanaan Program Makan Bergizi Gratis Di SDN 005 Samarinda Seberang'",
+   "dosen": [
+    "mannan"
+   ],
+   "sinta": "",
+   "kat": "nas",
+   "label": "Jurnal Nasional",
+   "url": "https://scholar.google.com/scholar?q=+intitle:'Persepsi Peserta Didik Terhadap Pelaksanaan Program Makan Bergizi Gratis Di SDN 005 Samarinda Seberang'"
+  }
+ ],
+ "penelitian": [
+  {
+   "judul": "Inovasi Pembelajaran Lingkungan: Animasi Environmental Storylines Science-Technology-Engineering-Mathematics (STEM) Project untuk Membentuk Kesadaran Energi dan Lingkungan Tropis",
+   "ketua": "Nurul Fitriyah Sulaeman",
+   "anggota": [
+    "Atin Nuryadin",
+    "Lambang Subagiyo"
+   ],
+   "skema": "Penelitian Kompetitif Nasional ( PFR )",
+   "dana": 135270000,
+   "tahun": 2026,
+   "dosen": [
+    "nurul"
+   ],
+   "sumber": "SINTA (hibah eksternal)"
+  },
+  {
+   "judul": "Perangkat Pembelajaran Science-Technology-Engineering-Mathematics (STEM) Inklusif melalui Gamification untuk mengembangkan Motivasi dan STEM Skills Siswa SD",
+   "ketua": "Shelly Efwinda",
+   "anggota": [
+    "Rosita Putri Rahmi Haerani",
+    "Atin Nuryadin",
+    "Sukriadi",
+    "Nurul Fitriyah Sulaeman",
+    "Dora Dayu Rahma Turista",
+    "Erna Suhartini"
+   ],
+   "skema": "Penelitian Kompetitif Nasional ( PFR )",
+   "dana": 132030000,
+   "tahun": 2026,
+   "dosen": [
+    "dora",
+    "nurul"
+   ],
+   "sumber": "SINTA (hibah eksternal)"
+  },
+  {
+   "judul": "Model Literasi Sains Lokal Berbasis Etnokimia dan Biodiversitas untuk Mendukung Pendidikan Berkelanjutan: Kajian Teoretis dan Empiris di Kalimantan Timur",
+   "ketua": "Farah Erika",
+   "anggota": [
+    "Yuli Hartati",
+    "Agung Rahmadani"
+   ],
+   "skema": "Penelitian Kompetitif Nasional ( PFR )",
+   "dana": 129230000,
+   "tahun": 2026,
+   "dosen": [
+    "farah"
+   ],
+   "sumber": "SINTA (hibah eksternal)"
+  },
+  {
+   "judul": "PROBLEM SOLVING DALAM KURIKULUM MIPA DAN KAITANNYA DENGAN FRAMEWORK DARI TIMSS DAN PISA",
+   "ketua": "Abdul Hakim",
+   "anggota": [
+    "Ince Raudhiah Zahra",
+    "Muhammad Nur Mannan",
+    "Safrudiannur"
+   ],
+   "skema": "Penelitian Kompetitif Nasional ( PFR )",
+   "dana": 109370000,
+   "tahun": 2026,
+   "dosen": [
+    "hakim",
+    "ince",
+    "mannan"
+   ],
+   "sumber": "SINTA (hibah eksternal)"
+  },
+  {
+   "judul": "Pengembangan Modul Kimia Organik Terintegrasi Augmented Reality untuk Meningkatkan Kemampuan Spasial dan Keterampilan Berpikir Kritis Mahasiswa",
+   "ketua": "Farah Erika",
+   "anggota": [
+    "Agung Rahmadani"
+   ],
+   "skema": "Penelitian Kompetitif Nasional ( PPS-PTM )",
+   "dana": 35490000,
+   "tahun": 2026,
+   "dosen": [
+    "farah"
+   ],
+   "sumber": "SINTA (hibah eksternal)"
+  },
+  {
+   "judul": "Eksplorasi Turunan Metilendioksikalkon sebagai Kandidat Antikanker Payudara: Sintesis, In Silico, dan Evaluasi In Vitro Pada Sel MCF-7",
+   "ketua": "Dr. Agung Rahmadani, S.Pd., M.Sc",
+   "anggota": [
+    "Dr. Farah Erika, S.Si., M.Si",
+    "Sukemi, S.Pd., M.Sc",
+    "Dr. Hanggara Arifian, M.Si., Apt"
+   ],
+   "skema": "Hibah Internal FKIP - Penelitian Fundamental Reguler",
+   "dana": 30000000,
+   "tahun": 2026,
+   "dosen": [
+    "farah"
+   ],
+   "sk": "SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026",
+   "sumber": "Hibah internal"
+  },
+  {
+   "judul": "Inovasi Pembelajaran STEM-EDP Berbasis Socio-Scientific Issues Untuk Meningkatkan Kemampuan Berpikir Kritis Siswa Pada Isu Perubahan Iklim",
+   "ketua": "Muliati Syam, S.Pd., M.Pd.",
+   "anggota": [
+    "Atin Nuryadin, S.Pd., M.Si., Ph.D.",
+    "Nurul Fitriyah Sulaeman, S.Pd., M.Pd., Ph.D."
+   ],
+   "skema": "Hibah Internal FKIP - Penelitian Fundamental Reguler",
+   "dana": 25000000,
+   "tahun": 2026,
+   "dosen": [
+    "nurul"
+   ],
+   "sk": "SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026",
+   "sumber": "Hibah internal"
+  },
+  {
+   "judul": "Pengembangan Website BiotropicaDB sebagai Bahan Ajar Digital Pada Materi Keanekaragaman Hayati Hutan Tropika Basah dan Lingkungannya Untuk Mendukung SDGs",
+   "ketua": "Dewi Rosita, S.Kom., M.Kom",
+   "anggota": [
+    "Dora Dayu Rahma Turista, S.Si., M.Pd",
+    "Ramaulvi Muhammad Akhyar, S.Kom., M.Kom"
+   ],
+   "skema": "Hibah Internal FKIP - Penelitian Fundamental Reguler",
+   "dana": 22500000,
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "sk": "SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026",
+   "sumber": "Hibah internal"
+  },
+  {
+   "judul": "Profil Metabolit dan Autentikasi DNA Barcoding Daun Kelakai (Stenochlaena palustris) Paku Lokal Khas Kalimantan Timur",
+   "ketua": "Dora Dayu Rahma Turista, S.Si., M.Pd",
+   "anggota": [
+    "Nelda Anasthasia Serena, S.Pd., M.Pd",
+    "Ruqoyyah Nasution, S.Pd., M.Pd",
+    "Zenia Lutfi Kurniawati, S.Pd., M.Pd",
+    "Juniza Firdha Suparningtyas, S.Si., M.Si."
+   ],
+   "skema": "Hibah Internal FKIP - Penelitian Fundamental Reguler",
+   "dana": 22500000,
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "sk": "SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026",
+   "sumber": "Hibah internal"
+  },
+  {
+   "judul": "Transformasi Pemahaman Mahasiswa Melalui Penilaian Berbasis Tugas Dalam Pembelajaran Etnokimia",
+   "ketua": "Sukemi, S.Pd., M.Sc",
+   "anggota": [
+    "Dr. Farah Erika, S.Si., M.Si",
+    "Dr. Sri Lestari, S.Si., M.Si",
+    "Dra. Maasje Chaterine Watulingas, M.Pd",
+    "Wirhanuddin, S.Pd., M.Pd"
+   ],
+   "skema": "Hibah Internal FKIP - Penelitian Fundamental Reguler",
+   "dana": 20000000,
+   "tahun": 2026,
+   "dosen": [
+    "farah"
+   ],
+   "sk": "SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026",
+   "sumber": "Hibah internal"
+  },
+  {
+   "judul": "PjBL-RV: Integrasi Model Project-Based Learning dan Representasi Visual Melalui Proyek Buku Pop-Up Untuk Mengembangkan Literasi Sains Mahasiswa",
+   "ketua": "Puardmi Damayanti, S.Pd., M.Pd",
+   "anggota": [
+    "Nurul Wahdah, S.Pd., M.Pd",
+    "Muliati Syam, S.Pd., M.Pd"
+   ],
+   "skema": "Hibah Internal FKIP - Penelitian Fundamental Reguler",
+   "dana": 20000000,
+   "tahun": 2026,
+   "dosen": [
+    "puardmi"
+   ],
+   "sk": "SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026",
+   "sumber": "Hibah internal"
+  },
+  {
+   "judul": "Kecerdasan Buatan Sebagai Alat Kognitif Bermata Dua dalam Pemecahan Masalah Fisika: Dampaknya Terhadap Bantuan Kognitif dan Kemandirian Mahasiswa",
+   "ketua": "Dr. Riskan Qadar, M.Si",
+   "anggota": [
+    "Prof. Dr. Zeni Haryanto, S.Pd., M.Pd",
+    "Nurul Wahdah, S.Pd., M.Pd"
+   ],
+   "skema": "Hibah Internal FKIP - Penelitian Fundamental Reguler",
+   "dana": 15000000,
+   "tahun": 2026,
+   "dosen": [
+    "zeni"
+   ],
+   "sk": "SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026",
+   "sumber": "Hibah internal"
+  }
+ ],
+ "pkm": [
+  {
+   "judul": "Pemberdayaan UMKM dengan Pembuatan Mesin Penggoreng Otomatis dan Manajemen Risiko Bahan Baku serta Meningkatkan Higienitas dalam Produksi Amplang",
+   "ketua": "Dutho Suh Utomo",
+   "anggota": [
+    "Ridzky Zul Asdi",
+    "Dora Dayu Rahma Turista"
+   ],
+   "skema": "Pengabdian Kepada Masyarakat Kompetitif Nasional ( PKM )",
+   "dana": 48250000,
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "sumber": "SINTA (hibah eksternal)"
+  },
+  {
+   "judul": "Memperkuat Keterampilan Pemecahan Masalah Siswa SMA dengan Dukungan AI Melalui Pelatihan dan Pendampingan Penulisan Ilmiah",
+   "ketua": "Ince Raudhiah Zahra, S.Pd., M.Pd.",
+   "anggota": [
+    "Arif Sugianto, S.Pd., M.Pd.",
+    "Atin Nuryadin, S.Pd., M.Si., Ph.D",
+    "Nurul Fitriyah Sulaeman, S.Pd., M.Pd., Ph.D",
+    "Myreen Althea A. Rabaca (Mariano Marcos State University, Filipina)"
+   ],
+   "mitra": "SMAK W.R. Soepratman Samarinda",
+   "skema": "Hibah Internal FKIP - Pengabdian kepada Masyarakat",
+   "dana": 0,
+   "tahun": 2026,
+   "dosen": [
+    "ince",
+    "nurul"
+   ],
+   "sk": "SK Rektor Unmul No. 1694/DST/UN17/HK.02.03/2026",
+   "sumber": "Hibah internal"
+  },
+  {
+   "judul": "Pendampingan Guru SMP Dalam Pemanfaatan Buku Pop-Up Sebagai Media Pembelajaran Sistem Tata Surya Untuk Meningkatkan Literasi Sains Siswa",
+   "ketua": "Prof. Dr. Zeni Haryanto, S.Pd., M.Pd",
+   "anggota": [
+    "Puardmi Damayanti, S.Pd., M.Pd",
+    "Nurul Wahdah, S.Pd., M.Pd",
+    "Muliati Syam, S.Pd., M.Pd"
+   ],
+   "mitra": "SMP Negeri 27 dan SMP Negeri 29 Samarinda",
+   "skema": "Hibah Internal FKIP - Pengabdian kepada Masyarakat",
+   "dana": 0,
+   "tahun": 2026,
+   "dosen": [
+    "zeni",
+    "puardmi"
+   ],
+   "sk": "SK Rektor Unmul No. 1694/DST/UN17/HK.02.03/2026",
+   "sumber": "Hibah internal"
+  },
+  {
+   "judul": "Peningkatan Kompetensi Guru IPA melalui Implementasi Saintek Berdampak dalam Perancangan Eksperimen Kontekstual",
+   "ketua": "Prof. Dr. Mukhamad Nurhadi, M.Si.",
+   "anggota": [
+    "Dr. Sri Lestari, S.Si., M.Si",
+    "Dr. Farah Erika, S.Si., M.Si",
+    "Wirhanuddin, S.Pd., M.Pd"
+   ],
+   "mitra": "SMA Negeri 2 Muara Badak",
+   "skema": "Hibah Internal FKIP - Pengabdian kepada Masyarakat",
+   "dana": 0,
+   "tahun": 2026,
+   "dosen": [
+    "farah"
+   ],
+   "sk": "SK Rektor Unmul No. 1694/DST/UN17/HK.02.03/2026",
+   "sumber": "Hibah internal"
+  },
+  {
+   "judul": "Transformasi Digital Madrasah Melalui Pendampingan Implementasi Sistem E-Learning Terpadu dan Pengelolaan Website Profil Sekolah Bagi Guru MIN 1 Samarinda",
+   "ketua": "Dora Dayu Rahma Turista, S.Si., M.Pd",
+   "anggota": [
+    "Ramaulvi Muhammad Akhyar, S.Kom., M.Kom",
+    "Dewi Rosita, S.Kom., M.Kom"
+   ],
+   "mitra": "Madrasah Ibtidaiyah Negeri 1 Samarinda",
+   "skema": "Hibah Internal FKIP - Pengabdian kepada Masyarakat",
+   "dana": 0,
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "sk": "SK Rektor Unmul No. 1694/DST/UN17/HK.02.03/2026",
+   "sumber": "Hibah internal"
+  },
+  {
+   "judul": "Pelatihan Pengembangan Pembelajaran Aktif dan Asesmen Berkualitas Bagi Guru SMP di Sekolah Mitra",
+   "ketua": "Dr. Riskan Qadar, M.Si",
+   "anggota": [
+    "Prof. Dr. Zeni Haryanto, S.Pd., M.Pd",
+    "Muliati Syam, S.Pd., M.Pd"
+   ],
+   "mitra": "SMP Negeri 27 Samarinda",
+   "skema": "Hibah Internal FKIP - Pengabdian kepada Masyarakat",
+   "dana": 0,
+   "tahun": 2026,
+   "dosen": [
+    "zeni"
+   ],
+   "sk": "SK Rektor Unmul No. 1694/DST/UN17/HK.02.03/2026",
+   "sumber": "Hibah internal"
+  }
+ ],
+ "hki": [
+  {
+   "judul": "Buku Saku Anak Sehat",
+   "nomor": "EC002026152455",
+   "jenis": "Hak Cipta",
+   "status": "Publish",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ]
+  },
+  {
+   "judul": "Buku Panduan Incinerator Sederhana",
+   "nomor": "EC002026204238",
+   "jenis": "Hak Cipta",
+   "status": "Publish",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ]
+  },
+  {
+   "judul": "Cerdas Mengelola Uang Sejak Dini",
+   "nomor": "EC002026149642",
+   "jenis": "Hak Cipta",
+   "status": "Publish",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ]
+  },
+  {
+   "judul": "Kemandirian Pangan (Penyediaan Lahan dan Penanaman TOGA)",
+   "nomor": "EC002026169030",
+   "jenis": "Hak Cipta",
+   "status": "Publish",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ]
+  },
+  {
+   "judul": "Media Pembelajaran P-STAR (Papan Sistem Tata Surya)",
+   "nomor": "EC002026084055",
+   "jenis": "Hak Cipta",
+   "status": "Diterima",
+   "tahun": 2026,
+   "dosen": [
+    "mannan"
+   ]
+  },
+  {
+   "judul": "Modul Aktivitas Dan Eksperimen Kimia Berbasis Indigenous Knowledge Nutuk Beham Masyarakat Kutai Adat Lawas",
+   "nomor": "EC002026173704",
+   "jenis": "Hak Cipta",
+   "status": "Diterima",
+   "tahun": 2026,
+   "dosen": [
+    "farah"
+   ]
+  },
+  {
+   "judul": "Modul Desa Pangan Aman",
+   "nomor": "EC002026161170",
+   "jenis": "Hak Cipta",
+   "status": "Publish",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ]
+  },
+  {
+   "judul": "MODUL PEMBELAJARAN KIMIA BERBASIS INDIGENOUSKNOWLEDGE NUTUK BEHAM MASYARAKAT KUTAI ADATLAWAS Integrasi Pengetahuan Lokal, Konsep Kimia, danPembangunan Berkelanjutan",
+   "nomor": "EC002026173617",
+   "jenis": "Hak Cipta",
+   "status": "Diterima",
+   "tahun": 2026,
+   "dosen": [
+    "farah"
+   ]
+  },
+  {
+   "judul": "Pembuatan Ekstrak Daun Ketapang serta Treatment Ekstrak Daun Ketapang dan Benang Spunsilk",
+   "nomor": "EC002026220162",
+   "jenis": "Hak Cipta",
+   "status": "Diterima",
+   "tahun": 2026,
+   "dosen": [
+    "farah"
+   ]
+  },
+  {
+   "judul": "Petualangan Tiga Sahabat Belajar Iklim dan Perubahannya dari Lingkungan Sekitar",
+   "nomor": "EC002026193813",
+   "jenis": "Hak Cipta",
+   "status": "",
+   "tahun": 2026,
+   "dosen": [
+    "ince"
+   ]
+  },
+  {
+   "judul": "Pewarnaan Benang Spunsilk Menggunakan Ekstrak Daun Ketapang",
+   "nomor": "EC002026220166",
+   "jenis": "Hak Cipta",
+   "status": "Diterima",
+   "tahun": 2026,
+   "dosen": [
+    "farah"
+   ]
+  },
+  {
+   "judul": "Resep Olahan Produk Desa Karang Tunggal",
+   "nomor": "EC002026148038",
+   "jenis": "Hak Cipta",
+   "status": "Publish",
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ]
+  }
+ ],
+ "catatan": []
+}

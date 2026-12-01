@@ -3,7 +3,7 @@
 dari SINTA (termasuk tab Google Scholar & Scopus), lengkapi DOI lewat Crossref dan
 akreditasi jurnal lewat pencarian jurnal SINTA. Hasil: data/data.json.
 Jika suatu sumber gagal diambil, data lama untuk dosen/bagian itu dipertahankan."""
-import json, re, time, html, datetime, difflib, urllib.request, urllib.parse, os, sys
+import json, re, time, html, datetime, difflib, urllib.request, urllib.parse, os, sys, ssl
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, 'dosen.json')))
@@ -14,12 +14,14 @@ SINTA = 'https://sinta.kemdiktisaintek.go.id'
 NOW = datetime.date.today()
 Y_MIN = max(int(CFG.get('tahun_minimal', 2026)), NOW.year - 1)
 YEARS = list(range(NOW.year, Y_MIN - 1, -1))
+# macOS python.org tidak memakai sertifikat sistem; di Linux (GitHub Actions) pakai bawaan.
+CTX = ssl.create_default_context(cafile='/etc/ssl/cert.pem') if os.path.exists('/etc/ssl/cert.pem') else ssl.create_default_context()
 
 def get(url, tries=3, js=False):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'id,en;q=0.8'})
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=40, context=CTX) as r:
                 t = r.read().decode('utf-8', 'replace')
                 return json.loads(t) if js else t
         except Exception as e:
@@ -106,6 +108,34 @@ def akreditasi(issns):
         time.sleep(0.7)
         if val: return val
     return ''
+
+def akreditasi_nama(venue):
+    nm = re.sub(r'\s+\d+\s*(\(|,).*$', '', venue or '').strip(' ,.')
+    nm = re.sub(r',?\s*(19|20)\d\d$', '', nm).strip()
+    if len(nm) < 4: return ''
+    key = 'N:' + norm(nm)
+    if key in cache['jurnal']: return cache['jurnal'][key]
+    val = ''
+    qs = [nm] + ([nm.split(':')[0].strip()] if ':' in nm and len(nm.split(':')[0].strip()) >= 4 else [])
+    for qq in qs:
+        h = get(f'{SINTA}/journals?q=' + urllib.parse.quote(qq))
+        if h is None: return ''
+        val = _cocok(h, nm)
+        if val: break
+        time.sleep(0.7)
+    cache['jurnal'][key] = val
+    return val
+
+def _cocok(h, nm):
+    val = ''
+    for b in h.split('affil-name')[1:6]:
+        n = re.search(r'<a[^>]*>\s*(.*?)\s*<i', b, re.S)
+        lv = re.search(r'el-certificate"></i>\s*S(\d)', b)
+        if not n or not lv: continue
+        a, q = norm(txt(n.group(1))), norm(nm)
+        if a.startswith(q) or q.startswith(a) or difflib.SequenceMatcher(None, a, q).ratio() >= 0.8:
+            val = 'S' + lv.group(1); break
+    return val
 
 INTL_PUB = re.compile(r'springer|elsevier|wiley|taylor|francis|aip publishing|iop publishing|mdpi|sage|emerald|frontiers|modestum|igi global|atlantis|routledge|oxford|cambridge|acm|ieee', re.I)
 
@@ -208,6 +238,15 @@ for d in CFG['dosen']:
             add(hki, norm(t)[:70], {'judul': t, 'nomor': no.group(1) if no else '', 'jenis': txt(jn.group(1)) if jn else '',
                                     'status': txt(st.group(1)) if st else '', 'tahun': year_of(it)}, k)
 
+# ---------- tambahan publikasi manual / Scholar langsung ----------
+TAMB = os.path.join(ROOT, 'data', 'scholar_tambahan.json')
+if os.path.exists(TAMB):
+    for x in json.load(open(TAMB)).get('publikasi', []):
+        if x.get('tahun', 0) < Y_MIN: continue
+        nk = norm(x['judul'])[:70]
+        rec = {k: v for k, v in x.items() if k != 'dosen'}
+        add(pubs, nk, rec, x['dosen'])
+
 # ---------- lengkapi publikasi: DOI, akreditasi, kategori, tautan ----------
 print('>> Crossref & akreditasi untuk', len(pubs), 'publikasi')
 for p in pubs.values():
@@ -216,8 +255,8 @@ for p in pubs.values():
         if cr:
             p['doi'] = cr['doi']; p['publisher'] = cr['publisher']; p['issn'] = cr['issn']
             if not p.get('venue'): p['venue'] = cr['journal']
-    if not p.get('scopus') and p.get('issn'):
-        p['sinta'] = akreditasi(p['issn'])
+    if not p.get('scopus'):
+        p['sinta'] = (akreditasi(p['issn']) if p.get('issn') else '') or akreditasi_nama(p.get('venue', ''))
     p['kat'], p['label'] = kategori(p)
     p['url'] = ('https://doi.org/' + p['doi']) if p.get('doi') else (p.get('garuda') or p.get('scopus_url') or p.get('scholar')
                or 'https://scholar.google.com/scholar?q=' + urllib.parse.quote('"%s"' % p['judul']))
@@ -225,6 +264,9 @@ for p in pubs.values():
 order = {'scopus': 0, 'intl': 1, 'sinta': 2, 'pros': 3, 'nas': 4}
 def sk(p):
     return (-p.get('tahun', 0), order.get(p['kat'], 9), p.get('scopus_q') or 'Q9', p.get('sinta') or 'S9', p['judul'].lower())
+
+if not pubs and not pen and not hki:
+    sys.exit('GAGAL: tidak ada data yang berhasil diambil; data lama tidak diubah.')
 
 data = {
     'diperbarui': NOW.isoformat(), 'tahun': YEARS,
