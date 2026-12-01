@@ -65,13 +65,20 @@
     if (KIND === 'pub') {
       var P = J.publikasi, c = function (k) { return P.filter(function (p) { return p.kat === k; }).length; };
       h += '<div class="hd"><h2>' + T('Publikasi Ilmiah ', 'Scientific Publications ') + yl + '</h2><p>' + T('Artikel ilmiah dosen Program Studi Pendidikan IPA. Klik judul untuk membuka teks lengkap (full text).', 'Articles by lecturers of the Science Education Study Program. Click a title to open the full text.') + '</p></div>';
-      h += stat([[P.length, T('total artikel', 'articles')], [c('scopus'), T('Internasional bereputasi (Scopus)', 'Scopus-indexed')], [c('intl'), T('Internasional lainnya', 'Other international')], [c('sinta'), T('Nasional terakreditasi SINTA', 'SINTA-accredited')], [c('nas') + c('pros'), T('Nasional / prosiding', 'National / proceedings')]]);
+      var KS = [['', P.length, T('total artikel', 'all articles')], ['scopus', c('scopus'), T('Internasional bereputasi (Scopus)', 'Scopus-indexed')], ['intl', c('intl'), T('Internasional lainnya', 'Other international')], ['sinta', c('sinta'), T('Nasional terakreditasi SINTA', 'SINTA-accredited')], ['nas', c('nas') + c('pros'), T('Nasional / prosiding', 'National / proceedings')]];
+      h += '<div class="st sk">' + KS.map(function (x) { return '<button type="button" class="' + (x[0] ? '' : 'on') + '" data-kat="' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></button>'; }).join('') + '</div>';
       h += '<h3>' + T('Publikasi per Dosen', 'Publications by Lecturer') + '</h3><div class="fd"><button type="button" class="on" data-k="">' + T('Semua', 'All') + '</button>' +
         Object.keys(D).filter(function (k) { return P.some(function (p) { return (p.dosen || []).indexOf(k) >= 0; }); }).map(function (k) { return '<button type="button" data-k="' + esc(k) + '">' + esc(D[k].singkat) + '</button>'; }).join('') + '</div>';
       h += '<h3 id="ipa-pl-h">' + T('Daftar Publikasi', 'List of Publications') + '</h3><div id="ipa-pl"></div>';
-      window.__ipaPubList = function (k) {
-        var L0 = k ? P.filter(function (p) { return (p.dosen || []).indexOf(k) >= 0; }) : P;
-        document.getElementById('ipa-pl-h').innerHTML = T('Daftar Publikasi', 'List of Publications') + (k ? ' &middot; ' + esc(D[k].nama) : '');
+      var KN = {scopus: KS[1][2], intl: KS[2][2], sinta: KS[3][2], nas: KS[4][2]};
+      window.__ipaF = {k: '', kat: ''};
+      window.__ipaPubList = function () {
+        var k = window.__ipaF.k, kat = window.__ipaF.kat;
+        var L0 = P.filter(function (p) {
+          return (!k || (p.dosen || []).indexOf(k) >= 0) && (!kat || p.kat === kat || (kat === 'nas' && p.kat === 'pros'));
+        });
+        document.getElementById('ipa-pl-h').innerHTML = T('Daftar Publikasi', 'List of Publications') + (kat ? ' &middot; ' + KN[kat] : '') + (k ? ' &middot; ' + esc(D[k].nama) : '') + ' <small>(' + L0.length + ')</small>';
+        if (!L0.length) { document.getElementById('ipa-pl').innerHTML = '<p class="mt">' + T('Belum ada artikel pada pilihan ini.', 'No articles for this selection.') + '</p>'; return; }
         document.getElementById('ipa-pl').innerHTML = byYear(L0, Y, function (L) { return table(['No', T('Kategori, Judul (tautan full text), Penulis, Jurnal & Dosen Prodi', 'Category, Title (full-text link), Authors, Journal & Lecturer')], L.map(function (p) { return pubRow(p, D); })); });
       };
       src = T('Sumber: Google Scholar & Scopus (melalui SINTA), DOI dari Crossref, akreditasi jurnal dari SINTA. Artikel tulisan bersama dicantumkan satu kali. ', 'Sources: Google Scholar & Scopus (via SINTA), DOI from Crossref, journal accreditation from SINTA. Co-authored articles are listed once. ') + upd;
@@ -102,12 +109,16 @@
     }
     BOX.innerHTML = '<div class="d26">' + h + '<div class="src"><i class="fa fa-info-circle"></i> ' + src + '</div></div>';
     if (KIND === 'pub') {
-      window.__ipaPubList('');
+      window.__ipaPubList();
       BOX.addEventListener('click', function (e) {
-        var b = e.target.closest ? e.target.closest('.fd button') : null;
+        var b = e.target.closest ? e.target.closest('.fd button, .sk button') : null;
         if (!b) return;
-        [].forEach.call(BOX.querySelectorAll('.fd button'), function (x) { x.classList.toggle('on', x === b); });
-        window.__ipaPubList(b.getAttribute('data-k'));      });
+        var grp = b.parentNode;
+        [].forEach.call(grp.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
+        if (b.hasAttribute('data-kat')) window.__ipaF.kat = b.getAttribute('data-kat'); else window.__ipaF.k = b.getAttribute('data-k');
+        window.__ipaPubList();
+        if (grp.classList.contains('sk')) { var hh = document.getElementById('ipa-pl-h'); if (hh && hh.scrollIntoView) hh.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+      });
     }
   }
   fetch(URL + '?v=' + Math.floor(Date.now() / 3.6e6), {cache: 'no-cache'}).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(render).catch(function () { /* tetap tampilkan tabel cadangan */ });
