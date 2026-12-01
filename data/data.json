@@ -1172,8 +1172,8 @@
    "venue": "Madaniya 7 (4), 2857-2868, 2026",
    "tahun": 2026,
    "dosen": [
-    "puardmi",
-    "zeni"
+    "zeni",
+    "puardmi"
    ],
    "sinta": "S5",
    "kat": "sinta",
@@ -1850,5 +1850,38 @@
    ]
   }
  ],
- "catatan": []
+ "catatan": [
+  "zeni: publikasi gagal, pakai data lama",
+  "zeni: penelitian gagal, pakai data lama",
+  "zeni: pkm gagal, pakai data lama",
+  "zeni: hki gagal, pakai data lama",
+  "hakim: publikasi gagal, pakai data lama",
+  "hakim: penelitian gagal, pakai data lama",
+  "hakim: pkm gagal, pakai data lama",
+  "hakim: hki gagal, pakai data lama",
+  "farah: publikasi gagal, pakai data lama",
+  "farah: penelitian gagal, pakai data lama",
+  "farah: pkm gagal, pakai data lama",
+  "farah: hki gagal, pakai data lama",
+  "dora: publikasi gagal, pakai data lama",
+  "dora: penelitian gagal, pakai data lama",
+  "dora: pkm gagal, pakai data lama",
+  "dora: hki gagal, pakai data lama",
+  "nurul: publikasi gagal, pakai data lama",
+  "nurul: penelitian gagal, pakai data lama",
+  "nurul: pkm gagal, pakai data lama",
+  "nurul: hki gagal, pakai data lama",
+  "ince: publikasi gagal, pakai data lama",
+  "ince: penelitian gagal, pakai data lama",
+  "ince: pkm gagal, pakai data lama",
+  "ince: hki gagal, pakai data lama",
+  "mannan: publikasi gagal, pakai data lama",
+  "mannan: penelitian gagal, pakai data lama",
+  "mannan: pkm gagal, pakai data lama",
+  "mannan: hki gagal, pakai data lama",
+  "puardmi: publikasi gagal, pakai data lama",
+  "puardmi: penelitian gagal, pakai data lama",
+  "puardmi: pkm gagal, pakai data lama",
+  "puardmi: hki gagal, pakai data lama"
+ ]
 }
