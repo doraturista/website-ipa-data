@@ -37,7 +37,13 @@
     var title = u ? '<a class="tl" href="' + u + '" target="_blank" rel="noopener">' + t + ' <i class="fa fa-external-link"></i></a>' : '<span class="tl">' + t + '</span>';
     return ['<div>' + label(p) + '</div><div class="tt">' + title + '</div>' +
       (p.penulis ? '<div class="mt">' + esc(p.penulis) + '</div>' : '') +
-      '<div class="mt"><i class="fa fa-book"></i> ' + esc(p.venue) + (p.doi ? ' &middot; DOI: ' + esc(p.doi) : '') + '</div><div>' + tags(p.dosen, D) + '</div>'];
+      '<div class="mt"><i class="fa fa-book"></i> ' + esc(p.venue) + (p.doi ? ' &middot; DOI: ' + esc(p.doi) : '') + '</div>' + cit(p) + '<div>' + tags(p.dosen, D) + '</div>'];
+  }
+  function cit(p) {
+    var gs = p.sitasi_gs, sc = p.sitasi_scopus, parts = [];
+    if (gs != null) parts.push('<b>' + gs + '</b> ' + T('kali', 'times') + ' (Google Scholar)');
+    if (sc != null) parts.push('<b>' + sc + '</b> ' + T('kali', 'times') + ' (Scopus)');
+    return parts.length ? '<div class="ct"><i class="fa fa-quote-right"></i> ' + T('Dikutip ', 'Cited ') + parts.join(' &middot; ') + '</div>' : '';
   }
   function grantRow(x, D) {
     var mem = (x.anggota || []).join(', ');

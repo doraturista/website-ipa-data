@@ -69,6 +69,10 @@ def sinta_list(sid, view, maxpage=15):
         time.sleep(1)
     return [x for x in out if year_of(x) >= Y_MIN]
 
+def cited_of(it):
+    m = re.search(r'(\d+)\s*cited', it)
+    return int(m.group(1)) if m else None
+
 def meta_links(it):
     return [txt(a) for a in re.findall(r'<a[^>]*>(.*?)</a>', it, re.S)]
 
@@ -178,7 +182,7 @@ for d in CFG['dosen']:
     for it in sc:
         t, href = title_of(it)
         q = re.search(r'\b(Q[1-4])\b', it)
-        scmap[norm(t)[:70]] = {'q': q.group(1) if q else '', 'url': href}
+        scmap[norm(t)[:70]] = {'q': q.group(1) if q else '', 'url': href, 'cit': cited_of(it)}
     # --- Garuda (tautan cadangan) ---
     ga = sinta_list(sid, 'garuda') or []
     gamap = {norm(title_of(it)[0])[:70]: title_of(it)[1] for it in ga}
@@ -195,9 +199,9 @@ for d in CFG['dosen']:
             au = next((m.split(':', 1)[1].strip() for m in ml if m.startswith('Authors')), '')
             vm = re.search(r'class="ar-pub"[^>]*>(.*?)</a>', it, re.S)
             nk = norm(t)[:70]
-            rec = {'judul': t, 'penulis': au, 'venue': txt(vm.group(1)) if vm else '', 'tahun': year_of(it), 'scholar': href}
+            rec = {'judul': t, 'penulis': au, 'venue': txt(vm.group(1)) if vm else '', 'tahun': year_of(it), 'scholar': href, 'sitasi_gs': cited_of(it)}
             if nk in scmap:
-                rec['scopus'] = True; rec['scopus_q'] = scmap[nk]['q']; rec['scopus_url'] = scmap[nk]['url']
+                rec['scopus'] = True; rec['scopus_q'] = scmap[nk]['q']; rec['scopus_url'] = scmap[nk]['url']; rec['sitasi_scopus'] = scmap[nk]['cit']
             if nk in gamap: rec['garuda'] = gamap[nk]
             add(pubs, nk, rec, k)
         # artikel Scopus yang belum ada di daftar Scholar
@@ -206,7 +210,7 @@ for d in CFG['dosen']:
             if nk not in pubs:
                 vm = re.search(r'class="ar-pub"[^>]*>(.*?)</a>', it, re.S)
                 add(pubs, nk, {'judul': t, 'penulis': '', 'venue': txt(vm.group(1)) if vm else '', 'tahun': year_of(it),
-                               'scopus': True, 'scopus_q': scmap[nk]['q'], 'scopus_url': href}, k)
+                               'scopus': True, 'scopus_q': scmap[nk]['q'], 'scopus_url': href, 'sitasi_scopus': scmap[nk]['cit']}, k)
             elif k not in pubs[nk]['dosen']:
                 pubs[nk]['dosen'].append(k)
     # --- Penelitian & PkM ---
