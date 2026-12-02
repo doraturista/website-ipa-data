@@ -1,19 +1,203 @@
 {
  "_keterangan": "Data hibah internal yang tidak ada di SINTA, diisi manual dari SK. Hanya nama dosen (tanpa mahasiswa/NIM). Kolom dosen = key dosen Prodi IPA yang terlibat.",
  "penelitian": [
-  {"judul":"Eksplorasi Turunan Metilendioksikalkon sebagai Kandidat Antikanker Payudara: Sintesis, In Silico, dan Evaluasi In Vitro Pada Sel MCF-7","ketua":"Dr. Agung Rahmadani, S.Pd., M.Sc","anggota":["Dr. Farah Erika, S.Si., M.Si","Sukemi, S.Pd., M.Sc","Dr. Hanggara Arifian, M.Si., Apt"],"skema":"Hibah Internal FKIP - Penelitian Fundamental Reguler","dana":30000000,"tahun":2026,"dosen":["farah"],"sk":"SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026"},
-  {"judul":"Inovasi Pembelajaran STEM-EDP Berbasis Socio-Scientific Issues Untuk Meningkatkan Kemampuan Berpikir Kritis Siswa Pada Isu Perubahan Iklim","ketua":"Muliati Syam, S.Pd., M.Pd.","anggota":["Atin Nuryadin, S.Pd., M.Si., Ph.D.","Nurul Fitriyah Sulaeman, S.Pd., M.Pd., Ph.D."],"skema":"Hibah Internal FKIP - Penelitian Fundamental Reguler","dana":25000000,"tahun":2026,"dosen":["nurul"],"sk":"SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026"},
-  {"judul":"Pengembangan Website BiotropicaDB sebagai Bahan Ajar Digital Pada Materi Keanekaragaman Hayati Hutan Tropika Basah dan Lingkungannya Untuk Mendukung SDGs","ketua":"Dewi Rosita, S.Kom., M.Kom","anggota":["Dora Dayu Rahma Turista, S.Si., M.Pd","Ramaulvi Muhammad Akhyar, S.Kom., M.Kom"],"skema":"Hibah Internal FKIP - Penelitian Fundamental Reguler","dana":22500000,"tahun":2026,"dosen":["dora"],"sk":"SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026"},
-  {"judul":"Profil Metabolit dan Autentikasi DNA Barcoding Daun Kelakai (Stenochlaena palustris) Paku Lokal Khas Kalimantan Timur","ketua":"Dora Dayu Rahma Turista, S.Si., M.Pd","anggota":["Nelda Anasthasia Serena, S.Pd., M.Pd","Ruqoyyah Nasution, S.Pd., M.Pd","Zenia Lutfi Kurniawati, S.Pd., M.Pd","Juniza Firdha Suparningtyas, S.Si., M.Si."],"skema":"Hibah Internal FKIP - Penelitian Fundamental Reguler","dana":22500000,"tahun":2026,"dosen":["dora"],"sk":"SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026"},
-  {"judul":"Transformasi Pemahaman Mahasiswa Melalui Penilaian Berbasis Tugas Dalam Pembelajaran Etnokimia","ketua":"Sukemi, S.Pd., M.Sc","anggota":["Dr. Farah Erika, S.Si., M.Si","Dr. Sri Lestari, S.Si., M.Si","Dra. Maasje Chaterine Watulingas, M.Pd","Wirhanuddin, S.Pd., M.Pd"],"skema":"Hibah Internal FKIP - Penelitian Fundamental Reguler","dana":20000000,"tahun":2026,"dosen":["farah"],"sk":"SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026"},
-  {"judul":"PjBL-RV: Integrasi Model Project-Based Learning dan Representasi Visual Melalui Proyek Buku Pop-Up Untuk Mengembangkan Literasi Sains Mahasiswa","ketua":"Puardmi Damayanti, S.Pd., M.Pd","anggota":["Nurul Wahdah, S.Pd., M.Pd","Muliati Syam, S.Pd., M.Pd"],"skema":"Hibah Internal FKIP - Penelitian Fundamental Reguler","dana":20000000,"tahun":2026,"dosen":["puardmi"],"sk":"SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026"},
-  {"judul":"Kecerdasan Buatan Sebagai Alat Kognitif Bermata Dua dalam Pemecahan Masalah Fisika: Dampaknya Terhadap Bantuan Kognitif dan Kemandirian Mahasiswa","ketua":"Dr. Riskan Qadar, M.Si","anggota":["Prof. Dr. Zeni Haryanto, S.Pd., M.Pd","Nurul Wahdah, S.Pd., M.Pd"],"skema":"Hibah Internal FKIP - Penelitian Fundamental Reguler","dana":15000000,"tahun":2026,"dosen":["zeni"],"sk":"SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026"}
+  {
+   "judul": "Eksplorasi Turunan Metilendioksikalkon sebagai Kandidat Antikanker Payudara: Sintesis, In Silico, dan Evaluasi In Vitro Pada Sel MCF-7",
+   "ketua": "Dr. Agung Rahmadani, S.Pd., M.Sc",
+   "anggota": [
+    "Dr. Farah Erika, S.Si., M.Si",
+    "Sukemi, S.Pd., M.Sc",
+    "Dr. Hanggara Arifian, M.Si., Apt"
+   ],
+   "skema": "Hibah Internal FKIP - Penelitian Fundamental Reguler",
+   "dana": 30000000,
+   "tahun": 2026,
+   "dosen": [
+    "farah"
+   ],
+   "sk": "SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026"
+  },
+  {
+   "judul": "Inovasi Pembelajaran STEM-EDP Berbasis Socio-Scientific Issues Untuk Meningkatkan Kemampuan Berpikir Kritis Siswa Pada Isu Perubahan Iklim",
+   "ketua": "Muliati Syam, S.Pd., M.Pd.",
+   "anggota": [
+    "Atin Nuryadin, S.Pd., M.Si., Ph.D.",
+    "Nurul Fitriyah Sulaeman, S.Pd., M.Pd., Ph.D."
+   ],
+   "skema": "Hibah Internal FKIP - Penelitian Fundamental Reguler",
+   "dana": 25000000,
+   "tahun": 2026,
+   "dosen": [
+    "nurul"
+   ],
+   "sk": "SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026"
+  },
+  {
+   "judul": "Pengembangan Website BiotropicaDB sebagai Bahan Ajar Digital Pada Materi Keanekaragaman Hayati Hutan Tropika Basah dan Lingkungannya Untuk Mendukung SDGs",
+   "ketua": "Dewi Rosita, S.Kom., M.Kom",
+   "anggota": [
+    "Dora Dayu Rahma Turista, S.Si., M.Pd",
+    "Ramaulvi Muhammad Akhyar, S.Kom., M.Kom"
+   ],
+   "skema": "Hibah Internal FKIP - Penelitian Fundamental Reguler",
+   "dana": 22500000,
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "sk": "SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026"
+  },
+  {
+   "judul": "Profil Metabolit dan Autentikasi DNA Barcoding Daun Kelakai (Stenochlaena palustris) Paku Lokal Khas Kalimantan Timur",
+   "ketua": "Dora Dayu Rahma Turista, S.Si., M.Pd",
+   "anggota": [
+    "Nelda Anasthasia Serena, S.Pd., M.Pd",
+    "Ruqoyyah Nasution, S.Pd., M.Pd",
+    "Zenia Lutfi Kurniawati, S.Pd., M.Pd",
+    "Juniza Firdha Suparningtyas, S.Si., M.Si."
+   ],
+   "skema": "Hibah Internal FKIP - Penelitian Fundamental Reguler",
+   "dana": 22500000,
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "sk": "SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026"
+  },
+  {
+   "judul": "Transformasi Pemahaman Mahasiswa Melalui Penilaian Berbasis Tugas Dalam Pembelajaran Etnokimia",
+   "ketua": "Sukemi, S.Pd., M.Sc",
+   "anggota": [
+    "Dr. Farah Erika, S.Si., M.Si",
+    "Dr. Sri Lestari, S.Si., M.Si",
+    "Dra. Maasje Chaterine Watulingas, M.Pd",
+    "Wirhanuddin, S.Pd., M.Pd"
+   ],
+   "skema": "Hibah Internal FKIP - Penelitian Fundamental Reguler",
+   "dana": 20000000,
+   "tahun": 2026,
+   "dosen": [
+    "farah"
+   ],
+   "sk": "SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026"
+  },
+  {
+   "judul": "PjBL-RV: Integrasi Model Project-Based Learning dan Representasi Visual Melalui Proyek Buku Pop-Up Untuk Mengembangkan Literasi Sains Mahasiswa",
+   "ketua": "Puardmi Damayanti, S.Pd., M.Pd",
+   "anggota": [
+    "Nurul Wahdah, S.Pd., M.Pd",
+    "Muliati Syam, S.Pd., M.Pd"
+   ],
+   "skema": "Hibah Internal FKIP - Penelitian Fundamental Reguler",
+   "dana": 20000000,
+   "tahun": 2026,
+   "dosen": [
+    "puardmi"
+   ],
+   "sk": "SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026"
+  },
+  {
+   "judul": "Kecerdasan Buatan Sebagai Alat Kognitif Bermata Dua dalam Pemecahan Masalah Fisika: Dampaknya Terhadap Bantuan Kognitif dan Kemandirian Mahasiswa",
+   "ketua": "Dr. Riskan Qadar, M.Si",
+   "anggota": [
+    "Prof. Dr. Zeni Haryanto, S.Pd., M.Pd",
+    "Nurul Wahdah, S.Pd., M.Pd"
+   ],
+   "skema": "Hibah Internal FKIP - Penelitian Fundamental Reguler",
+   "dana": 15000000,
+   "tahun": 2026,
+   "dosen": [
+    "zeni"
+   ],
+   "sk": "SK Rektor Unmul No. 1693/DST/UN17/HK.02.03/2026"
+  }
  ],
  "pkm": [
-  {"judul":"Memperkuat Keterampilan Pemecahan Masalah Siswa SMA dengan Dukungan AI Melalui Pelatihan dan Pendampingan Penulisan Ilmiah","ketua":"Ince Raudhiah Zahra, S.Pd., M.Pd.","anggota":["Arif Sugianto, S.Pd., M.Pd.","Atin Nuryadin, S.Pd., M.Si., Ph.D","Nurul Fitriyah Sulaeman, S.Pd., M.Pd., Ph.D","Myreen Althea A. Rabaca (Mariano Marcos State University, Filipina)"],"mitra":"SMAK W.R. Soepratman Samarinda","skema":"Hibah Internal FKIP - Pengabdian kepada Masyarakat","dana":0,"tahun":2026,"dosen":["ince","nurul"],"sk":"SK Rektor Unmul No. 1694/DST/UN17/HK.02.03/2026"},
-  {"judul":"Pendampingan Guru SMP Dalam Pemanfaatan Buku Pop-Up Sebagai Media Pembelajaran Sistem Tata Surya Untuk Meningkatkan Literasi Sains Siswa","ketua":"Prof. Dr. Zeni Haryanto, S.Pd., M.Pd","anggota":["Puardmi Damayanti, S.Pd., M.Pd","Nurul Wahdah, S.Pd., M.Pd","Muliati Syam, S.Pd., M.Pd"],"mitra":"SMP Negeri 27 dan SMP Negeri 29 Samarinda","skema":"Hibah Internal FKIP - Pengabdian kepada Masyarakat","dana":0,"tahun":2026,"dosen":["zeni","puardmi"],"sk":"SK Rektor Unmul No. 1694/DST/UN17/HK.02.03/2026"},
-  {"judul":"Peningkatan Kompetensi Guru IPA melalui Implementasi Saintek Berdampak dalam Perancangan Eksperimen Kontekstual","ketua":"Prof. Dr. Mukhamad Nurhadi, M.Si.","anggota":["Dr. Sri Lestari, S.Si., M.Si","Dr. Farah Erika, S.Si., M.Si","Wirhanuddin, S.Pd., M.Pd"],"mitra":"SMA Negeri 2 Muara Badak","skema":"Hibah Internal FKIP - Pengabdian kepada Masyarakat","dana":0,"tahun":2026,"dosen":["farah"],"sk":"SK Rektor Unmul No. 1694/DST/UN17/HK.02.03/2026"},
-  {"judul":"Transformasi Digital Madrasah Melalui Pendampingan Implementasi Sistem E-Learning Terpadu dan Pengelolaan Website Profil Sekolah Bagi Guru MIN 1 Samarinda","ketua":"Dora Dayu Rahma Turista, S.Si., M.Pd","anggota":["Ramaulvi Muhammad Akhyar, S.Kom., M.Kom","Dewi Rosita, S.Kom., M.Kom"],"mitra":"Madrasah Ibtidaiyah Negeri 1 Samarinda","skema":"Hibah Internal FKIP - Pengabdian kepada Masyarakat","dana":0,"tahun":2026,"dosen":["dora"],"sk":"SK Rektor Unmul No. 1694/DST/UN17/HK.02.03/2026"},
-  {"judul":"Pelatihan Pengembangan Pembelajaran Aktif dan Asesmen Berkualitas Bagi Guru SMP di Sekolah Mitra","ketua":"Dr. Riskan Qadar, M.Si","anggota":["Prof. Dr. Zeni Haryanto, S.Pd., M.Pd","Muliati Syam, S.Pd., M.Pd"],"mitra":"SMP Negeri 27 Samarinda","skema":"Hibah Internal FKIP - Pengabdian kepada Masyarakat","dana":0,"tahun":2026,"dosen":["zeni"],"sk":"SK Rektor Unmul No. 1694/DST/UN17/HK.02.03/2026"}
+  {
+   "judul": "Memperkuat Keterampilan Pemecahan Masalah Siswa SMA dengan Dukungan AI Melalui Pelatihan dan Pendampingan Penulisan Ilmiah",
+   "ketua": "Ince Raudhiah Zahra, S.Pd., M.Pd.",
+   "anggota": [
+    "Arif Sugianto, S.Pd., M.Pd.",
+    "Atin Nuryadin, S.Pd., M.Si., Ph.D",
+    "Nurul Fitriyah Sulaeman, S.Pd., M.Pd., Ph.D",
+    "Myreen Althea A. Rabaca (Mariano Marcos State University, Filipina)"
+   ],
+   "mitra": "SMAK W.R. Soepratman Samarinda",
+   "skema": "Hibah Internal FKIP - Pengabdian kepada Masyarakat",
+   "dana": 10000000,
+   "tahun": 2026,
+   "dosen": [
+    "ince",
+    "nurul"
+   ],
+   "sk": "SK Rektor Unmul No. 1694/DST/UN17/HK.02.03/2026"
+  },
+  {
+   "judul": "Pendampingan Guru SMP Dalam Pemanfaatan Buku Pop-Up Sebagai Media Pembelajaran Sistem Tata Surya Untuk Meningkatkan Literasi Sains Siswa",
+   "ketua": "Prof. Dr. Zeni Haryanto, S.Pd., M.Pd",
+   "anggota": [
+    "Puardmi Damayanti, S.Pd., M.Pd",
+    "Nurul Wahdah, S.Pd., M.Pd",
+    "Muliati Syam, S.Pd., M.Pd"
+   ],
+   "mitra": "SMP Negeri 27 dan SMP Negeri 29 Samarinda",
+   "skema": "Hibah Internal FKIP - Pengabdian kepada Masyarakat",
+   "dana": 5000000,
+   "tahun": 2026,
+   "dosen": [
+    "zeni",
+    "puardmi"
+   ],
+   "sk": "SK Rektor Unmul No. 1694/DST/UN17/HK.02.03/2026"
+  },
+  {
+   "judul": "Peningkatan Kompetensi Guru IPA melalui Implementasi Saintek Berdampak dalam Perancangan Eksperimen Kontekstual",
+   "ketua": "Prof. Dr. Mukhamad Nurhadi, M.Si.",
+   "anggota": [
+    "Dr. Sri Lestari, S.Si., M.Si",
+    "Dr. Farah Erika, S.Si., M.Si",
+    "Wirhanuddin, S.Pd., M.Pd"
+   ],
+   "mitra": "SMA Negeri 2 Muara Badak",
+   "skema": "Hibah Internal FKIP - Pengabdian kepada Masyarakat",
+   "dana": 5000000,
+   "tahun": 2026,
+   "dosen": [
+    "farah"
+   ],
+   "sk": "SK Rektor Unmul No. 1694/DST/UN17/HK.02.03/2026"
+  },
+  {
+   "judul": "Transformasi Digital Madrasah Melalui Pendampingan Implementasi Sistem E-Learning Terpadu dan Pengelolaan Website Profil Sekolah Bagi Guru MIN 1 Samarinda",
+   "ketua": "Dora Dayu Rahma Turista, S.Si., M.Pd",
+   "anggota": [
+    "Ramaulvi Muhammad Akhyar, S.Kom., M.Kom",
+    "Dewi Rosita, S.Kom., M.Kom"
+   ],
+   "mitra": "Madrasah Ibtidaiyah Negeri 1 Samarinda",
+   "skema": "Hibah Internal FKIP - Pengabdian kepada Masyarakat",
+   "dana": 5000000,
+   "tahun": 2026,
+   "dosen": [
+    "dora"
+   ],
+   "sk": "SK Rektor Unmul No. 1694/DST/UN17/HK.02.03/2026"
+  },
+  {
+   "judul": "Pelatihan Pengembangan Pembelajaran Aktif dan Asesmen Berkualitas Bagi Guru SMP di Sekolah Mitra",
+   "ketua": "Dr. Riskan Qadar, M.Si",
+   "anggota": [
+    "Prof. Dr. Zeni Haryanto, S.Pd., M.Pd",
+    "Muliati Syam, S.Pd., M.Pd"
+   ],
+   "mitra": "SMP Negeri 27 Samarinda",
+   "skema": "Hibah Internal FKIP - Pengabdian kepada Masyarakat",
+   "dana": 5000000,
+   "tahun": 2026,
+   "dosen": [
+    "zeni"
+   ],
+   "sk": "SK Rektor Unmul No. 1694/DST/UN17/HK.02.03/2026"
+  }
  ]
 }
