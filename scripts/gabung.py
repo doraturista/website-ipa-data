@@ -15,8 +15,8 @@ for sec in ('penelitian', 'pkm'):
     have = {norm(x['judul']) for x in d[sec]}
     for x in inter.get(sec, []):
         if x['tahun'] in yrs and norm(x['judul']) not in have:
-            y = dict(x); y['sumber'] = 'Hibah internal'; d[sec].append(y)
-    d[sec].sort(key=lambda x: (-x['tahun'], 0 if x.get('sumber', '').startswith('SINTA') else 1, -x.get('dana', 0)))
+            y = dict(x); y['sumber'] = x.get('sumber', 'Hibah internal'); d[sec].append(y)
+    d[sec].sort(key=lambda x: (-x['tahun'], 1 if 'internal' in x.get('sumber', '').lower() else 0, -x.get('dana', 0)))
 fld = json.load(open(P('koreksi.json'))).get('field', {})
 for sec in ('publikasi', 'penelitian', 'pkm', 'hki'):
     for x in d[sec]:

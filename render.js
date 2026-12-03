@@ -102,7 +102,7 @@
         var A = J.publikasi.filter(function (p) { return ABD.test(p.venue || ''); });
         h += '<h3>' + T('Artikel Hasil Pengabdian', 'Community Service Articles') + '</h3>' + byYear(A, Y, function (L) { return table(['No', T('Kategori, Judul (tautan full text), Penulis, Jurnal & Dosen Prodi', 'Category, Title (full-text link), Authors, Journal & Lecturer')], L.map(function (p) { return pubRow(p, D); })); });
       }
-      src = T('Sumber: SINTA (hibah eksternal), SK Rektor Unmul No. ' + (KIND === 'pen' ? '1693' : '1694') + '/DST/UN17/HK.02.03/2026 (hibah internal FKIP). ', 'Sources: SINTA (external grants), Rector Decree No. ' + (KIND === 'pen' ? '1693' : '1694') + '/DST/UN17/HK.02.03/2026 (FKIP internal grants). ') + upd;
+      src = T('Sumber: SINTA (hibah eksternal), SK Rektor Unmul No. ' + (KIND === 'pen' ? '1693' : '1694') + '/DST/UN17/HK.02.03/2026 (hibah internal FKIP)' + (KIND === 'pkm' ? ', dan perjanjian kerja sama mitra industri' : '') + '. ', 'Sources: SINTA (external grants), Rector Decree No. ' + (KIND === 'pen' ? '1693' : '1694') + '/DST/UN17/HK.02.03/2026 (FKIP internal grants)' + (KIND === 'pkm' ? ', and industry partnership agreements' : '') + '. ') + upd;
     } else {
       var H = J.hki;
       h += '<div class="hd"><h2>' + T('Hak Kekayaan Intelektual ', 'Intellectual Property ') + yl + '</h2><p>' + T('Kekayaan intelektual yang tercatat atas nama dosen Program Studi Pendidikan IPA', 'Intellectual property registered by lecturers of the Science Education Study Program') + '</p></div>';
