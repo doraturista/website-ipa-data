@@ -45,6 +45,7 @@ EXTRA = (
     '.d26 .ct{display:inline-block;font-size:12.5px;color:#3d2e00;background:#fff8dc;border:1px solid #f2d36b;border-radius:6px;padding:1px 8px;margin:4px 0 2px}'
     '.d26 .ct i{color:#c99400;margin-right:3px}'
     '.d26 a.sk{color:#2f7a3a !important;font-weight:600}.d26 a.sk:hover{text-decoration:underline}'
+    '.d26 a.k-bima{background:#1f5e2a;color:#fff !important;text-decoration:none !important}.d26 a.k-bima:hover{background:#f2b705;color:#3d2e00 !important}'
     '</style>'
 )
 

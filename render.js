@@ -51,6 +51,7 @@
       (mem ? ' &middot; ' + T('Anggota', 'Members') + ': ' + esc(mem) : '') + '</div>' +
       (x.mitra ? '<div class="mt"><i class="fa fa-handshake-o"></i> ' + T('Mitra', 'Partner') + ': ' + esc(x.mitra) + '</div>' : '') +
       '<span class="tg">' + esc(x.skema) + '</span>' + (x.dana ? '<span class="tg y">' + rp(x.dana) + '</span>' : '') +
+      (safeUrl(x.bima_url) ? '<a class="kb k-bima" href="' + safeUrl(x.bima_url) + '" target="_blank" rel="noopener" title="' + T('Lihat di BIMA Kemdiktisaintek', 'View on BIMA') + '"><i class="fa fa-external-link"></i> BIMA</a>' : '') +
       '<span class="kb ' + (/internal/i.test(x.sumber || '') ? 'k-nas' : 'k-sinta') + '">' + esc(/internal/i.test(x.sumber || '') ? T('Hibah Internal', 'Internal Grant') : T('Hibah Eksternal', 'External Grant')) + '</span>' +
       (x.sk ? '<div class="mt"><i class="fa fa-file-text-o"></i> ' + (safeUrl(x.sk_url) ? '<a class="sk" href="' + safeUrl(x.sk_url) + '" target="_blank" rel="noopener">' + esc(x.sk) + ' <i class="fa fa-external-link"></i></a>' : esc(x.sk)) + '</div>' : '') +
       '<div>' + tags(x.dosen, D) + '</div>'];

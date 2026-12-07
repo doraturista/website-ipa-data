@@ -7,6 +7,24 @@
  "field": {
   "pemberdayaanumkmdenganpembuatanmesinpenggorengotomat": {
    "mitra": "UMKM Amplang Deluga"
+  },
+  "problemsolvingdalamkurikulummipa": {
+   "bima_url": "https://bima.kemdiktisaintek.go.id/e-catalog/public/search/search-result/detail/a94afd43-59b7-4b35-9dfd-0caeeef377cf?jenis_kegiatan=penelitian"
+  },
+  "inovasipembelajaranlingkungananimasienvironmental": {
+   "bima_url": "https://bima.kemdiktisaintek.go.id/e-catalog/public/search/search-result/detail/a7cfc9e7-bcaf-459f-b8b1-e97c4f6a2e06?jenis_kegiatan=penelitian"
+  },
+  "modelliterasisainslokalberbasisetnokimia": {
+   "bima_url": "https://bima.kemdiktisaintek.go.id/e-catalog/public/search/search-result/detail/1a328f94-d037-4fd7-b007-00ddc64ff4e8?jenis_kegiatan=penelitian"
+  },
+  "pengembanganmodulkimiaorganikterintegrasiaugmented": {
+   "bima_url": "https://bima.kemdiktisaintek.go.id/e-catalog/public/search/search-result/detail/b97b6f3f-cfe2-42e1-af72-97154da5bfb4?jenis_kegiatan=penelitian"
+  },
+  "perangkatpembelajaransciencetechnologyengineering": {
+   "bima_url": "https://bima.kemdiktisaintek.go.id/e-catalog/public/search/search-result/detail/5efc4bc2-3549-4f37-bafa-92d908aeca77?jenis_kegiatan=penelitian"
+  },
+  "pemberdayaanumkmdenganpembuatanmesinpenggoreng": {
+   "bima_url": "https://bima.kemdiktisaintek.go.id/e-catalog/public/search/search-result/detail/03f83591-380a-4055-991b-2981e97300cd?jenis_kegiatan=pengabdian"
   }
  }
 }
