@@ -331,12 +331,24 @@
     if (!refs.length) S.cpmk.forEach(function (m) { add(m.kode); });
     return refs;
   }
+  function dariNilai() {
+    var G = S.grade; if (!G) return null;
+    var filled = {}, any = false;
+    G.cols.forEach(function (c) { var k = katCol(c.name); if (!k) return; var f = G.students.some(function (st) { return st.v[c.ci] != null && st.v[c.ci] > 0; }); if (f) { filled[k] = 1; any = true; } });
+    if (!any) return null;
+    var o = rpsKat(), cand = Object.keys(SKEMA).filter(function (n) { return SK_KAT.every(function (k, i) { return (SKEMA[n][i] > 0) === !!filled[k]; }); });
+    cand.sort(function (a, b) { var da = 0, db = 0; SK_KAT.forEach(function (k, i) { da += Math.abs(SKEMA[a][i] - o[k]); db += Math.abs(SKEMA[b][i] - o[k]); }); return da - db; });
+    return {filled: Object.keys(filled), cand: cand.map(Number)};
+  }
   function fillSkema() {
-    var sel = $('#skema'), sar = saranSkema();
+    var sel = $('#skema'), sar = saranSkema(), dn = dariNilai(), info = '';
+    if (dn && dn.cand.length) { sar = dn.cand[0]; info = 'Komponen yang dinilai di file: <b>' + SK_KAT.filter(function (k) { return dn.filled.indexOf(k) >= 0; }).join(', ') + '</b> &rarr; terbaca <b>Skema ' + sar + '</b>' + (dn.cand.length > 1 ? ' (pola yang sama dengan Skema ' + dn.cand.slice(1).join(', ') + '; dipilih yang paling mirip RPS, ganti bila perlu)' : '') + '.'; }
+    else if (dn) info = '<span class="no">Komponen yang terisi (' + dn.filled.join(', ') + ') tidak cocok dengan skema AIS mana pun.</span> Disarankan dari RPS: <b>Skema ' + sar + '</b>.';
+    S.skema = null;
     sel.innerHTML = '<option value="0">Tanpa skema AIS (bobot dari RPS)</option>' + Object.keys(SKEMA).map(function (n) { return '<option value="' + n + '">Skema ' + n + ': ' + SK_KAT.map(function (k, i) { return k + ' ' + SKEMA[n][i]; }).join(', ') + (+n === sar ? '  (disarankan)' : '') + '</option>'; }).join('');
-    var o = rpsKat(); $('#skemaSaran').innerHTML = 'Sebaran bobot di RPS: ' + SK_KAT.filter(function (k) { return o[k]; }).map(function (k) { return k + ' ' + r1(o[k]) + '%'; }).join(', ') + ' &rarr; paling mirip <b>Skema ' + sar + '</b>.';
-    sel.value = S.skema != null ? S.skema : sar; sel.onchange = function () { S.skema = +sel.value; saveMk(); applySkema(); renderCols(); };
-    if (S.skema == null) S.skema = sar;
+    var o = rpsKat(); $('#skemaSaran').innerHTML = info || ('Semua kolom nilai masih kosong/0, jadi skema belum bisa dibaca dari file. Sebaran bobot di RPS: ' + SK_KAT.filter(function (k) { return o[k]; }).map(function (k) { return k + ' ' + r1(o[k]) + '%'; }).join(', ') + ' &rarr; paling mirip <b>Skema ' + sar + '</b>.');
+    sel.value = sar; sel.onchange = function () { S.skema = +sel.value; saveMk(); applySkema(); renderCols(); };
+    S.skema = sar;
   }
   function applySkema() {
     var G = S.grade; if (!G) return; var n = S.skema;
@@ -346,7 +358,8 @@
     var G = S.grade;
     $('#tblCols thead').innerHTML = '<tr><th>Kolom nilai</th><th>Sumber pemetaan</th><th class="r">Bobot (%)</th>' + S.cpmk.map(function (m) { return '<th class="c">' + esc(m.kode) + '</th>'; }).join('') + '</tr>';
     $('#tblCols tbody').innerHTML = G.cols.map(function (c, i) {
-      return '<tr><td><b>' + esc(c.name) + '</b></td><td class="small">' + (c.src ? esc(c.src) : '<span class="no">atur manual</span>') + '</td><td class="r"><input class="t num" type="number" step="0.5" data-i="' + i + '" value="' + c.bobot + '"></td>' +
+      var kosong = !G.students.some(function (st) { return st.v[c.ci] != null && st.v[c.ci] > 0; });
+      return '<tr><td><b>' + esc(c.name) + '</b>' + (kosong ? ' <span class="pill no">tidak dinilai</span>' : '') + '</td><td class="small">' + (c.src ? esc(c.src) : '<span class="no">atur manual</span>') + '</td><td class="r"><input class="t num" type="number" step="0.5" data-i="' + i + '" value="' + c.bobot + '"></td>' +
         S.cpmk.map(function (m) { return '<td class="c"><input type="checkbox" data-i="' + i + '" data-r="' + esc(m.kode) + '"' + (c.refs.indexOf(m.kode) >= 0 ? ' checked' : '') + '></td>'; }).join('') + '</tr>';
     }).join('');
     $$('#tblCols input.num').forEach(function (el) { el.oninput = function () { G.cols[+el.dataset.i].bobot = parseFloat(el.value) || 0; sumCols(); }; });
