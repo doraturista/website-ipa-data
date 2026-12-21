@@ -286,7 +286,7 @@
       c.cpl = [best];
     });
     S.items = p.items.map(function (it) { return {id: it.id, minggu: it.minggu, label: it.label, teknik: it.teknik || it.label, bobot: it.bobot, refs: it.refs.map(function (n) { return 'CPMK-' + n; })}; });
-    saveMk(); renderCek(); go(2);
+    fillSem(); saveMk(); renderCek(); go(2);
   }
 
   /* ---------------- tampilan langkah 2 ---------------- */
@@ -453,7 +453,9 @@
   }
 
   /* ---------------- perhitungan ---------------- */
+  function fillSem() { if (S.grade && (!S.mk.semester || S.semAuto)) { var sm = inferSem(S.grade); if (sm) { S.mk.semester = sm; S.semAuto = 1; var e = $('#mkSmt'); if (e) { e.value = sm; e.classList.add('auto'); } saveMk(); } } }
   function compute() {
+    fillSem();
     var G = S.grade, scale = G.scale || 100, thr = S.thr;
     var cols = G.cols.filter(function (c) { return c.bobot > 0 && c.refs.length; });
     if (!cols.length) throw new Error('Belum ada kolom nilai yang memiliki bobot dan dipetakan ke CPMK.');
