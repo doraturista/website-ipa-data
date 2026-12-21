@@ -106,7 +106,7 @@
       var j = r.join(' | ');
       if (!mk.dosen && /(dosen\s*pengampu|dosen\s*pengembang|koordinator\s*mata\s*kuliah|course\s*coordinator)/i.test(r[0] || '')) {
         var t = r.slice(1).filter(Boolean)[0] || (rows[ri + 1] || []).filter(Boolean)[0];
-        if (t) { var nm = []; t.split(/\(NIP[^)]*\)|\n|;|(?:^|\s)\d+\.\s/i).map(function (x) { return x.trim().replace(/^[\-,]+|[\-,]+$/g, '').trim(); }).forEach(function (x) { if (x.length > 3 && nm.indexOf(x) < 0) nm.push(x); }); mk.dosen = nm.join('; '); }
+        if (t) { var nm = []; t.split(/\(NIP[^)]*\)|\n|;|(?:^|\s)\d+\.\s/i).map(function (x) { return x.trim().replace(/^\d+\.\s*/, '').replace(/^[\-,]+|[\-,]+$/g, '').trim(); }).forEach(function (x) { if (x.length > 3 && nm.indexOf(x) < 0) nm.push(x); }); mk.dosen = nm.join('; '); }
       }
     });
     // CPL & CPMK
@@ -263,8 +263,8 @@
         for (var i = 0; i < Math.min(25, a.length); i++) {
           var r = a[i].map(function (x) { return String(x).trim(); });
           var ni = r.findIndex(function (x) { return /^(nim|npm|no\.?\s*induk|nomor\s*induk|student\s*id)/i.test(x); });
-          var na = r.findIndex(function (x) { return /^nama/i.test(x); });
-          if (ni >= 0 || na >= 0) { if (!best) best = {aoa: a, h: i, ni: ni, na: na, sheet: sn}; break; }
+          var na = r.findIndex(function (x) { return /^nama(\s*(mahasiswa|lengkap|mhs))?$/i.test(x); });
+          if (ni >= 0 || (na >= 0 && r.indexOf(':') < 0)) { if (!best) best = {aoa: a, h: i, ni: ni, na: na, sheet: sn}; break; }
         }
       });
       if (!best) throw new Error('Baris judul kolom (NIM / Nama) tidak ditemukan.');
