@@ -4,7 +4,7 @@
   'use strict';
   if (window.self !== window.top) {
     document.documentElement.classList.add('framed');
-    var lastH = 0; setInterval(function () { var h = document.documentElement.scrollHeight; if (Math.abs(h - lastH) > 4) { lastH = h; try { window.parent.postMessage({ipaKalkH: h}, '*'); } catch (e) {} } }, 400);
+    var lastH = 0; setInterval(function () { var h = 0; [].forEach.call(document.body.children, function (c) { if (c.tagName === 'SCRIPT' || getComputedStyle(c).position === 'fixed') return; var b = c.getBoundingClientRect().bottom + window.scrollY; if (b > h) h = b; }); h = Math.ceil(h + 24); if (Math.abs(h - lastH) > 4) { lastH = h; try { window.parent.postMessage({ipaKalkH: h}, '*'); } catch (e) {} } }, 400);
   }
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
