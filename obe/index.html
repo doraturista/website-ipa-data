@@ -166,6 +166,9 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
     <label class="drop" id="dropNilai"><input type="file" id="fileNilai" accept=".xlsx,.xls,.csv"><i class="fa fa-cloud-upload"></i><strong>Pilih atau seret file nilai ke sini</strong><span>.xlsx, .xls, atau .csv</span></label>
     <div id="nilaiMsg"></div>
     <div id="colMapWrap" class="hide">
+      <h3>Skema penilaian AIS</h3>
+      <p class="small">Pilih skema yang diaktifkan untuk kelas ini di AIS Unmul. Bobot kolom Kuis, UTS, UAS, Proyek, Tugas, Praktikum, dan Afektif akan mengikuti skema.</p>
+      <div class="row"><select class="t" id="skema" style="max-width:640px"></select><span id="skemaSaran" class="small"></span></div>
       <h3>Pemetaan kolom nilai ke CPMK</h3>
       <p class="small">Atur bobot (%) dan CPMK yang diukur setiap kolom. Kolom yang cocok dengan RPS sudah terisi otomatis.</p>
       <div class="tw"><table id="tblCols"><thead></thead><tbody></tbody></table></div>
@@ -257,6 +260,6 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
