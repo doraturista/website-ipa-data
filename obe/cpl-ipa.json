@@ -1,0 +1,46 @@
+{
+ "prodi": "Pendidikan IPA",
+ "sumber": "Dokumen Kurikulum OBE Prodi Pendidikan IPA FKIP Unmul (30 November 2026)",
+ "cpl": [
+  {
+   "kode": "CPL-1",
+   "deskripsi": "Menunjukkan sikap religius, kemanusiaan, empati, etika ilmiah, kebangsaan, budaya, kemandirian, tanggung jawab, peduli, dan sikap profesional dalam setiap tindakan."
+  },
+  {
+   "kode": "CPL-2",
+   "deskripsi": "Mampu menguasai konsep teoritis IPA dalam hutan tropis lembab dan lingkungannya, serta memformulasikannya dalam penyelesaian masalah."
+  },
+  {
+   "kode": "CPL-3",
+   "deskripsi": "Mampu mengintegrasikan konsep IPA dengan disiplin ilmu lainnya (teknologi, rekayasa, matematika, dan sosial) untuk menyelesaikan masalah dengan tepat."
+  },
+  {
+   "kode": "CPL-4",
+   "deskripsi": "Mampu menguasai konsep technology, pedagogy, and content knowledge (TPACK) dalam pembelajaran IPA."
+  },
+  {
+   "kode": "CPL-5",
+   "deskripsi": "Mampu menyusun rencana, melaksanakan, menginterpretasi, dan melaporkan hasil pengelolaan kelas, laboratorium, dan lingkungan pembelajaran untuk mendukung pembelajaran IPA."
+  },
+  {
+   "kode": "CPL-6",
+   "deskripsi": "Mampu menyusun rencana, melaksanakan, menginterpretasi, dan melaporkan hasil praktikum IPA yang lengkap dan terstruktur untuk mendukung pembelajaran IPA."
+  },
+  {
+   "kode": "CPL-7",
+   "deskripsi": "Mampu mengintegrasikan potensi lingkungan lokal dan trend baru dalam bidang IPA dalam perencanaan, pelaksanaan, evaluasi dan pelaporan hasil pembelajaran IPA."
+  },
+  {
+   "kode": "CPL-8",
+   "deskripsi": "Mampu mengidentifikasi dan menerapkan media pembelajaran fisik dan digital dalam mendukung pembelajaran IPA."
+  },
+  {
+   "kode": "CPL-9",
+   "deskripsi": "Mampu menguasai dan mengimplementasikan komunikasi ilmiah secara lisan dan tulisan dalam bahasa indonesia dan bahasa inggris."
+  },
+  {
+   "kode": "CPL-10",
+   "deskripsi": "Mampu mengembangkan pemikiran logis, kritis, inovatif, dan mengambil keputusan berdasarkan kajian ilmiah dalam konteks pengembangan atau implementasi ilmu pengetahuan dan teknologi sesuai bidang keahliannya yang berpotensi mendapatkan rekognisi tingkat nasional atau internasional."
+  }
+ ]
+}

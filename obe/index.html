@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ketercapaian CPL &amp; CPMK - Prodi Pendidikan IPA FKIP Unmul</title>
+<meta name="description" content="Pengukuran ketercapaian CPL dan CPMK mata kuliah dari RPS dan nilai mahasiswa, Program Studi Pendidikan IPA FKIP Universitas Mulawarman.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+:root{--g9:#173d1d;--g8:#1f5e2a;--g7:#2f7a3a;--g5:#5f9e3f;--g1:#eef6ea;--g2:#dcedd3;--bd:#cfe3c6;--y:#f2b705;--y1:#fff8dc;--tx:#243b27;--mut:#5c735f;--red:#b4402e;--red1:#fbe9e5;--bg:#f6faf4;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tx);background:var(--bg);font-size:15px;line-height:1.55}
+a{color:var(--g7)}
+header.top{background:linear-gradient(135deg,var(--g9),var(--g7));color:#fff;border-bottom:5px solid var(--y)}
+header.top .in{max-width:1180px;margin:0 auto;padding:18px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header.top img{height:48px;width:auto;background:#fff;border-radius:50%;padding:2px}
+header.top h1{margin:0;font-size:21px;font-weight:800;line-height:1.25}
+header.top p{margin:2px 0 0;color:#e8f3e1;font-size:13.5px}
+header.top .back{margin-left:auto;color:#fff;text-decoration:none;font-weight:600;font-size:13.5px;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:6px 14px}
+header.top .back:hover{background:rgba(255,255,255,.12)}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.mode button{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--bd);background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--g8)}
+.mode button i{font-size:24px;width:30px;text-align:center}
+.mode button b{display:block;font-size:15.5px}.mode button small{color:var(--mut);font-size:12.5px}
+.mode button.on{background:var(--g7);border-color:var(--g7);color:#fff}.mode button.on small{color:#e8f3e1}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 18px}
+.steps .s{flex:1 1 180px;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;color:var(--mut);font-weight:600;font-size:13.5px}
+.steps .s b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g1);color:var(--g8);flex:none}
+.steps .s.on{border-color:var(--g7);color:var(--g8)}
+.steps .s.on b{background:var(--g7);color:#fff}
+.steps .s.done b{background:var(--y);color:#3d2e00}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 2px 10px rgba(31,94,42,.05)}
+.card h2{margin:0 0 4px;font-size:19px;color:var(--g8)}
+.card h3{margin:18px 0 8px;font-size:16px;color:var(--g8);border-left:4px solid var(--y);padding-left:9px}
+.card .sub{margin:0 0 14px;color:var(--mut);font-size:14px}
+.drop{border:2px dashed var(--bd);border-radius:14px;padding:26px 16px;text-align:center;background:var(--g1);cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--g7);background:var(--g2)}
+.drop i{font-size:32px;color:var(--g7)}
+.drop strong{display:block;margin:6px 0 2px;color:var(--g8)}
+.drop span{color:var(--mut);font-size:13.5px}
+.drop input{display:none}
+.btn{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:24px;padding:9px 17px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--g7);color:#fff}.btn.p:hover{background:var(--g8)}
+.btn.y{background:var(--y);color:#2b2000}.btn.y:hover{background:#ffd23f}
+.btn.o{background:#fff;color:var(--g8);border:1px solid var(--bd)}.btn.o:hover{background:var(--g1)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.f{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:3px;text-transform:uppercase;letter-spacing:.3px}
+input.t,select.t,textarea.t{width:100%;border:1px solid var(--bd);border-radius:9px;padding:8px 10px;font:inherit;font-size:14px;color:var(--tx);background:#fff}
+textarea.t{min-height:52px;resize:vertical}
+input.t:focus,select.t:focus,textarea.t:focus{outline:2px solid var(--g5);border-color:var(--g5)}
+input.num{width:78px;text-align:right}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{background:var(--g7);color:#fff;text-align:left;padding:8px 9px;font-weight:600;white-space:nowrap;position:sticky;top:0}
+td{padding:7px 9px;border-top:1px solid #e2eedc;vertical-align:top}
+tr:nth-child(even) td{background:#fafdf8}
+td.c,th.c{text-align:center}td.r,th.r{text-align:right}
+.tag{display:inline-block;background:var(--g1);color:var(--g8);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin:1px 2px 1px 0;white-space:nowrap}
+.ok{color:var(--g8);font-weight:700}.no{color:var(--red);font-weight:700}
+.pill{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700}
+.pill.ok{background:var(--g2);color:var(--g8)}.pill.no{background:var(--red1);color:var(--red)}
+.sc{display:inline-block;min-width:48px;border-radius:6px;padding:1px 6px;text-align:center;font-weight:700}
+.sc.ok{background:var(--g1)}.sc.no{background:var(--red1)}
+.note{background:var(--y1);border:1px solid #f2d36b;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:10px 0}
+.note.g{background:var(--g1);border-color:var(--bd)}
+.note.r{background:var(--red1);border-color:#efc2b8}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:6px 0 14px}
+.stats div{background:var(--g1);border:1px solid var(--bd);border-radius:12px;padding:12px;text-align:center}
+.stats b{display:block;font-size:26px;color:var(--g8);line-height:1.15}
+.stats span{font-size:12.5px;color:var(--mut)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.chartbox{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:12px}
+.chartbox h4{margin:0 0 6px;color:var(--g8);font-size:14.5px;text-align:center}
+.chartbox canvas{max-height:380px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.tabs button{border:1px solid var(--bd);background:#fff;color:var(--g8);border-radius:22px;padding:7px 15px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.tabs button.on{background:var(--g7);border-color:var(--g7);color:#fff}
+.hide{display:none !important}
+.map td input{transform:scale(1.15)}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--g2)}
+tr.sel td{background:#fff3c4 !important}
+.small{font-size:12.5px;color:var(--mut)}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:12.5px}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--g2);border-top-color:var(--g7);border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:600px){header.top h1{font-size:18px}.card{padding:14px}}
+@media print{header.top .back,.steps,.noprint,#stepRps,#stepCek,#stepNilai{display:none !important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}.chartbox canvas{max-height:300px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img src="https://pendidikan-ipa.fkip.unmul.ac.id/front/img/logo/unmul450.png" alt="Universitas Mulawarman">
+  <div><h1>Ketercapaian CPL &amp; CPMK Mata Kuliah</h1><p>Program Studi Pendidikan IPA &middot; FKIP Universitas Mulawarman &middot; dapat dipakai semua program studi</p></div>
+  <a class="back" href="https://pendidikan-ipa.fkip.unmul.ac.id/"><i class="fa fa-home"></i> Website Prodi</a>
+</div></header>
+
+<main>
+  <nav class="mode noprint" id="mode">
+    <button class="on" data-m="mk"><i class="fa fa-book"></i><span><b>CPL Mata Kuliah</b><small>RPS + nilai satu kelas</small></span></button>
+    <button data-m="prodi"><i class="fa fa-university"></i><span><b>CPL Prodi</b><small>gabungan banyak mata kuliah</small></span></button>
+  </nav>
+  <div id="modeMk">
+  <div class="steps" id="steps">
+    <div class="s on" data-s="1"><b>1</b>Unggah RPS</div>
+    <div class="s" data-s="2"><b>2</b>Periksa CPL, CPMK &amp; bobot</div>
+    <div class="s" data-s="3"><b>3</b>Unggah nilai</div>
+    <div class="s" data-s="4"><b>4</b>Hasil ketercapaian</div>
+  </div>
+
+  <section class="card" id="stepRps">
+    <h2><i class="fa fa-file-text-o"></i> 1. Unggah RPS mata kuliah</h2>
+    <p class="sub">Sistem membaca identitas mata kuliah, CPL, CPMK, Sub-CPMK, dan bobot penilaian per minggu dari RPS. Format terbaik: <b>Word (.docx) templat RPS OBE Prodi</b>. PDF juga bisa, tetapi hasil bacaannya mungkin perlu dilengkapi.</p>
+    <label class="drop" id="dropRps"><input type="file" id="fileRps" accept=".docx,.pdf"><i class="fa fa-cloud-upload"></i><strong>Pilih atau seret file RPS ke sini</strong><span>.docx atau .pdf</span></label>
+    <div id="rpsMsg"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn o" id="btnManual"><i class="fa fa-pencil"></i> Isi manual tanpa RPS</button>
+      <button class="btn o" id="btnDemo"><i class="fa fa-flask"></i> Coba dengan data contoh</button>
+      <button class="btn o hide" id="btnLast"><i class="fa fa-history"></i> Lanjutkan mata kuliah terakhir</button>
+    </div>
+    <p class="small" style="margin-top:12px"><i class="fa fa-lock"></i> Semua file diproses di browser Anda sendiri. RPS dan nilai mahasiswa <b>tidak dikirim ke server mana pun</b>.</p>
+  </section>
+
+  <section class="card hide" id="stepCek">
+    <h2><i class="fa fa-check-square-o"></i> 2. Periksa hasil bacaan RPS</h2>
+    <p class="sub">Periksa dan lengkapi bila perlu. Semua kolom bisa diubah.</p>
+    <h3>Identitas mata kuliah</h3>
+    <div class="grid">
+      <div><label class="f">Mata kuliah</label><input class="t" id="mkNama"></div>
+      <div><label class="f">Kode</label><input class="t" id="mkKode"></div>
+      <div><label class="f">Program studi</label><input class="t" id="mkProdi"></div>
+      <div><label class="f">Fakultas</label><input class="t" id="mkFak"></div>
+      <div><label class="f">SKS</label><input class="t" id="mkSks"></div>
+      <div><label class="f">Semester</label><input class="t" id="mkSmt"></div>
+      <div><label class="f">Tahun akademik / kelas</label><input class="t" id="mkTa" placeholder="mis. 2026/2027 Ganjil - Kelas A"></div>
+      <div style="grid-column:1/-1"><label class="f">Dosen pengampu</label><input class="t" id="mkDosen"></div>
+    </div>
+    <h3>CPL yang dibebankan pada mata kuliah</h3>
+    <div class="tw"><table id="tblCpl"><thead><tr><th>Kode</th><th>Deskripsi CPL</th><th class="c">Hapus</th></tr></thead><tbody></tbody></table></div>
+    <div class="row" style="margin-top:8px"><select class="t" id="addCplSel" style="max-width:420px"></select><button class="btn o" id="btnAddCpl"><i class="fa fa-plus"></i> Tambah CPL</button></div>
+    <h3>CPMK dan pemetaan ke CPL</h3>
+    <p class="small">Centang CPL yang didukung setiap CPMK. Pemetaan awal ditebak dari isi RPS; periksa kembali.</p>
+    <div class="tw"><table id="tblCpmk" class="map"><thead></thead><tbody></tbody></table></div>
+    <div class="row" style="margin-top:8px"><button class="btn o" id="btnAddCpmk"><i class="fa fa-plus"></i> Tambah CPMK</button></div>
+    <h3>Komponen penilaian dari RPS</h3>
+    <p class="small">Bobot penilaian (%) per minggu/komponen dan CPMK yang diukurnya. Bobot setiap CPMK dihitung dari tabel ini.</p>
+    <div class="tw"><table id="tblItems"><thead></thead><tbody></tbody></table></div>
+    <div class="row" style="margin-top:8px"><button class="btn o" id="btnAddItem"><i class="fa fa-plus"></i> Tambah komponen</button><span id="itemSum" class="small"></span></div>
+    <div class="row" style="margin-top:16px">
+      <div style="max-width:220px"><label class="f">Batas tercapai (nilai minimal, 0-100)</label><input class="t" id="thr" type="number" min="0" max="100" value="70"></div>
+      <div style="max-width:260px"><label class="f">Target ketuntasan kelas (% mahasiswa)</label><input class="t" id="target" type="number" min="0" max="100" value="75"></div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn p" id="btnToNilai"><i class="fa fa-arrow-right"></i> Lanjut ke unggah nilai</button>
+      <button class="btn y" id="btnTemplate"><i class="fa fa-download"></i> Unduh templat nilai (Excel)</button>
+    </div>
+  </section>
+
+  <section class="card hide" id="stepNilai">
+    <h2><i class="fa fa-table"></i> 3. Unggah nilai mahasiswa</h2>
+    <p class="sub">File Excel/CSV berisi kolom <b>NIM</b>, <b>Nama</b>, dan nilai setiap komponen (skala 0-100). Paling mudah memakai <b>templat nilai</b> dari langkah 2, karena kolomnya otomatis cocok dengan RPS. Kolom lain (mis. Tugas, UTS, UAS) tetap bisa dipakai lalu dipetakan di bawah.</p>
+    <label class="drop" id="dropNilai"><input type="file" id="fileNilai" accept=".xlsx,.xls,.csv"><i class="fa fa-cloud-upload"></i><strong>Pilih atau seret file nilai ke sini</strong><span>.xlsx, .xls, atau .csv</span></label>
+    <div id="nilaiMsg"></div>
+    <div id="colMapWrap" class="hide">
+      <h3>Pemetaan kolom nilai ke CPMK</h3>
+      <p class="small">Atur bobot (%) dan CPMK yang diukur setiap kolom. Kolom yang cocok dengan RPS sudah terisi otomatis.</p>
+      <div class="tw"><table id="tblCols"><thead></thead><tbody></tbody></table></div>
+      <div class="row" style="margin-top:8px"><span id="colSum" class="small"></span>
+        <div style="max-width:200px"><label class="f">Skala nilai maksimum</label><input class="t" id="scaleMax" type="number" min="1" value="100"></div></div>
+      <div class="row" style="margin-top:14px"><button class="btn p" id="btnHitung"><i class="fa fa-calculator"></i> Hitung ketercapaian</button></div>
+    </div>
+  </section>
+
+  <section class="card hide" id="stepHasil">
+    <div class="row" style="justify-content:space-between">
+      <div><h2><i class="fa fa-bar-chart"></i> 4. Hasil ketercapaian</h2><p class="sub" id="hasilSub"></p></div>
+      <div class="row noprint">
+        <button class="btn y" id="btnPdf"><i class="fa fa-file-pdf-o"></i> Unduh laporan PDF</button>
+        <button class="btn o" id="btnXlsx"><i class="fa fa-file-excel-o"></i> Unduh Excel</button>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="tabs noprint" id="tabs"><button class="on" data-t="kelas">Keseluruhan kelas</button><button data-t="mhs">Per mahasiswa</button><button data-t="bobot">Bobot &amp; metode</button></div>
+    <div id="tKelas">
+      <div class="charts">
+        <div class="chartbox"><h4>Ketercapaian CPL (rata-rata kelas)</h4><canvas id="chCpl"></canvas></div>
+        <div class="chartbox"><h4>Ketercapaian CPMK (rata-rata kelas)</h4><canvas id="chCpmk"></canvas></div>
+      </div>
+      <h3>Ketercapaian CPL</h3><div class="tw"><table id="tblResCpl"></table></div>
+      <h3>Ketercapaian CPMK</h3><div class="tw"><table id="tblResCpmk"></table></div>
+    </div>
+    <div id="tMhs" class="hide">
+      <div class="row" style="justify-content:space-between"><p class="small">Klik baris mahasiswa untuk melihat grafik jaring laba-labanya dibandingkan rata-rata kelas.</p><button class="btn o noprint" id="btnPdfMhs" disabled><i class="fa fa-file-pdf-o"></i> PDF mahasiswa terpilih</button></div>
+      <div class="charts" id="mhsCharts">
+        <div class="chartbox"><h4 id="mhsCplT">CPL mahasiswa</h4><canvas id="chMCpl"></canvas></div>
+        <div class="chartbox"><h4 id="mhsCpmkT">CPMK mahasiswa</h4><canvas id="chMCpmk"></canvas></div>
+      </div>
+      <h3>Nilai ketercapaian per mahasiswa (%)</h3>
+      <div class="tw" style="max-height:560px"><table id="tblResMhs"></table></div>
+    </div>
+    <div id="tBobot" class="hide">
+      <h3>Bobot CPMK dan CPL</h3><div class="tw"><table id="tblBobot"></table></div>
+      <h3>Metode perhitungan</h3>
+      <div class="note g" id="metode"></div>
+    </div>
+  </section>
+  </div>
+
+  <div id="modeProdi" class="hide">
+  <section class="card" id="pUp">
+    <h2><i class="fa fa-university"></i> Ketercapaian CPL Program Studi</h2>
+    <p class="sub">Unggah file <b>laporan Excel</b> hasil menu <b>CPL Mata Kuliah</b> (tombol "Unduh Excel") dari beberapa mata kuliah sekaligus. Sistem menggabungkan nilai CPL setiap mahasiswa (dicocokkan lewat NIM) dari semua mata kuliah, ditimbang dengan SKS dan bobot CPL di tiap mata kuliah.</p>
+    <label class="drop" id="dropProdi"><input type="file" id="fileProdi" accept=".xlsx" multiple><i class="fa fa-files-o"></i><strong>Pilih atau seret beberapa file laporan mata kuliah</strong><span>.xlsx dari menu CPL Mata Kuliah (boleh banyak sekaligus)</span></label>
+    <div id="pMsg"></div>
+    <div id="pList" class="hide">
+      <h3>Mata kuliah yang digabungkan</h3>
+      <div class="tw"><table id="tblPMk"></table></div>
+      <div class="grid" style="margin-top:12px">
+        <div><label class="f">Program studi</label><input class="t" id="pProdi"></div>
+        <div><label class="f">Fakultas</label><input class="t" id="pFak" value="Fakultas Keguruan dan Ilmu Pendidikan"></div>
+        <div><label class="f">Angkatan / periode</label><input class="t" id="pTa" placeholder="mis. Angkatan 2025, Ganjil 2026/2027"></div>
+        <div><label class="f">Batas tercapai</label><input class="t" id="pThr" type="number" value="70"></div>
+        <div><label class="f">Target ketuntasan (% mhs)</label><input class="t" id="pTarget" type="number" value="75"></div>
+      </div>
+      <div class="row" style="margin-top:14px"><button class="btn p" id="btnPHitung"><i class="fa fa-calculator"></i> Hitung ketercapaian CPL prodi</button><button class="btn o" id="btnPReset"><i class="fa fa-refresh"></i> Kosongkan daftar</button></div>
+    </div>
+  </section>
+  <section class="card hide" id="pHasil">
+    <div class="row" style="justify-content:space-between">
+      <div><h2><i class="fa fa-bar-chart"></i> Hasil ketercapaian CPL prodi</h2><p class="sub" id="pSub"></p></div>
+      <div class="row noprint"><button class="btn y" id="btnPPdf"><i class="fa fa-file-pdf-o"></i> Unduh laporan PDF</button><button class="btn o" id="btnPXlsx"><i class="fa fa-file-excel-o"></i> Unduh Excel</button></div>
+    </div>
+    <div class="stats" id="pStats"></div>
+    <div class="tabs noprint" id="pTabs"><button class="on" data-t="pk">Keseluruhan</button><button data-t="pm">Per mahasiswa</button><button data-t="px">Matriks MK &times; CPL</button></div>
+    <div id="pk">
+      <div class="charts"><div class="chartbox"><h4>Ketercapaian CPL prodi (rata-rata)</h4><canvas id="chP"></canvas></div><div class="chartbox"><h4>Persentase mahasiswa tuntas per CPL</h4><canvas id="chPPct"></canvas></div></div>
+      <h3>Ketercapaian setiap CPL</h3><div class="tw"><table id="tblP"></table></div>
+    </div>
+    <div id="pm" class="hide">
+      <div class="row" style="justify-content:space-between"><p class="small">Klik baris mahasiswa untuk melihat jaring laba-labanya.</p><button class="btn o noprint" id="btnPPdfMhs" disabled><i class="fa fa-file-pdf-o"></i> PDF mahasiswa terpilih</button></div>
+      <div class="charts"><div class="chartbox"><h4 id="pMhsT">CPL mahasiswa</h4><canvas id="chPM"></canvas></div></div>
+      <h3>Nilai CPL per mahasiswa (%)</h3><div class="tw" style="max-height:560px"><table id="tblPM"></table></div>
+    </div>
+    <div id="px" class="hide"><h3>Rata-rata kelas tiap mata kuliah pada setiap CPL (%)</h3><div class="tw"><table id="tblPX"></table></div><div class="note g" id="pMetode"></div></div>
+  </section>
+  </div>
+</main>
+<footer>Program Studi Pendidikan IPA FKIP Universitas Mulawarman &middot; Alat bantu pengukuran capaian pembelajaran berbasis OBE. Data diproses sepenuhnya di browser pengguna.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
