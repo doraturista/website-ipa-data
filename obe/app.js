@@ -2,6 +2,10 @@
    Semua proses berjalan di browser. Tidak ada data yang dikirim ke server. */
 (function () {
   'use strict';
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('framed');
+    var lastH = 0; setInterval(function () { var h = document.documentElement.scrollHeight; if (Math.abs(h - lastH) > 4) { lastH = h; try { window.parent.postMessage({ipaKalkH: h}, '*'); } catch (e) {} } }, 400);
+  }
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
@@ -539,7 +543,7 @@
   }
   function stamp(doc) {
     var n = doc.getNumberOfPages(), d = new Date(); var t = 'Dibuat ' + d.toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}) + ' dengan Kalkulator Ketercapaian CPL - Prodi Pendidikan IPA FKIP Unmul';
-    for (var i = 1; i <= n; i++) { doc.setPage(i); var w = doc.internal.pageSize.getWidth(), h = doc.internal.pageSize.getHeight(); doc.setFontSize(7.5); doc.setTextColor(92, 115, 95); doc.text(t + ':', 12, h - 6); var U = 'https://doraturista.github.io/website-ipa-data/obe/'; doc.setTextColor(31, 94, 42); doc.textWithLink(U, 12 + doc.getTextWidth(t + ':') + 1.8, h - 6, {url: U}); doc.setTextColor(92, 115, 95); doc.text('Hal. ' + i + '/' + n, w - 12, h - 6, {align: 'right'}); }
+    for (var i = 1; i <= n; i++) { doc.setPage(i); var w = doc.internal.pageSize.getWidth(), h = doc.internal.pageSize.getHeight(); doc.setFontSize(7.5); doc.setTextColor(92, 115, 95); doc.text(t + ':', 12, h - 6); var U = 'https://pendidikan-ipa.fkip.unmul.ac.id/page?content=Ketercapaian.CPL'; doc.setTextColor(31, 94, 42); doc.textWithLink('pendidikan-ipa.fkip.unmul.ac.id (Fasilitas > Kalkulator Ketercapaian CPL)', 12 + doc.getTextWidth(t + ':') + 1.8, h - 6, {url: U}); doc.setTextColor(92, 115, 95); doc.text('Hal. ' + i + '/' + n, w - 12, h - 6, {align: 'right'}); }
   }
 
   /* ---------------- navigasi & event ---------------- */
