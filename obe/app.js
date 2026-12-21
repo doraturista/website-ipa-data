@@ -458,6 +458,7 @@
   }
   function miniHead(doc, title) { var w = doc.internal.pageSize.getWidth(); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(31, 94, 42); doc.text(title, 12, 13); doc.setDrawColor(242, 183, 5); doc.setLineWidth(0.8); doc.line(12, 15.5, w - 12, 15.5); doc.setTextColor(36, 59, 39); return 20; }
   function identRows() { return [['Mata kuliah', (S.mk.nama || '-') + (S.mk.kode ? ' (' + S.mk.kode + ')' : '')], ['SKS / Semester', (S.mk.sks || '-') + ' SKS / Semester ' + (S.mk.semester || '-')], ['Tahun akademik / kelas', S.mk.ta || '-'], ['Dosen pengampu', S.mk.dosen || '-'], ['Kriteria', 'Tercapai bila nilai >= ' + S.thr + '; kelas tercapai bila rata-rata >= ' + S.thr + ' dan >= ' + S.target + '% mahasiswa tuntas']]; }
+  function addChart(doc, id, cx, y, maxW, maxH) { var c = document.getElementById(id); if (!c) return 0; var r = c.height / c.width, w = maxW, h = w * r; if (h > maxH) { h = maxH; w = h / r; } doc.addImage(c.toDataURL('image/png', 1), 'PNG', cx - w / 2, y, w, h); return h; }
   function chartImg(id) { var c = document.getElementById(id); return c ? c.toDataURL('image/png', 1) : null; }
   var head = {fillColor: [47, 122, 58], textColor: 255, fontStyle: 'bold'};
   var stCol = function (idx) { return function (d) { if (d.section === 'body' && d.column.index === idx) d.cell.styles.textColor = /^Tercapai/.test(d.cell.raw) ? [31, 94, 42] : [180, 64, 46]; }; };
@@ -468,14 +469,13 @@
     doc.autoTable({startY: y, margin: {left: 158, right: 12}, head: [['Mahasiswa', 'Rata-rata NA', 'CPMK tercapai', 'CPL tercapai']], body: [[R.studs.length, fmt(R.naAvg), R.rCpmk.filter(status).length + '/' + R.rCpmk.length, R.rCpl.filter(status).length + '/' + R.rCpl.length]], headStyles: head, styles: {fontSize: 10, halign: 'center'}});
     var y2 = Math.max(doc.lastAutoTable.finalY, y + 30) + 6;
     doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.text('Jaring laba-laba CPL (rata-rata kelas)', 40, y2, {align: 'center'}); doc.text('Jaring laba-laba CPMK (rata-rata kelas)', 150, y2, {align: 'center'}); doc.setFont('helvetica', 'normal');
-    var a = chartImg('chCpl'), b = chartImg('chCpmk'), cw = Math.min(88, 200 - y2);
-    if (a) doc.addImage(a, 'PNG', 40 - cw / 2, y2 + 2, cw, cw); if (b) doc.addImage(b, 'PNG', 150 - cw / 2, y2 + 2, cw, cw);
+    var cw = Math.min(88, 200 - y2); addChart(doc, 'chCpl', 40, y2 + 2, 92, cw); addChart(doc, 'chCpmk', 150, y2 + 2, 92, cw);
     doc.autoTable({startY: y2 - 3, margin: {left: 200, right: 12}, head: [['Kode', 'Rata', '% tuntas', 'Status']], body: R.rCpl.map(function (r) { return [r.kode, fmt(r.avg), fmt(r.pct) + '%', status(r) ? 'Tercapai' : 'Belum']; }).concat(R.rCpmk.map(function (r) { return [r.kode, fmt(r.avg), fmt(r.pct) + '%', status(r) ? 'Tercapai' : 'Belum']; })), headStyles: head, styles: {fontSize: 8, cellPadding: 1.2, halign: 'center'}, didParseCell: stCol(3)});
     doc.addPage(); y = miniHead(doc, 'Ketercapaian CPL dan CPMK - ' + (S.mk.nama || ''));
-    var rows = function (list, w) { return list.map(function (r) { var m = S.cpmk.filter(function (x) { return x.kode === r.kode; })[0]; return [r.kode, r.desk, w ? fmt(w[r.kode]) + '%' : '-', m ? m.cpl.join(', ') : '-', fmt(r.avg), r.pass + '/' + r.n, fmt(r.pct) + '%', status(r) ? 'Tercapai' : 'Belum tercapai']; }); };
+    var rows = function (list, w) { return list.map(function (r) { var m = S.cpmk.filter(function (x) { return x.kode === r.kode; })[0]; return [r.kode, r.desk, w ? fmt(w[r.kode]) + '%' : '-', m ? m.cpl.join(', ') : S.cpmk.filter(function (c) { return c.cpl.indexOf(r.kode) >= 0 && R.W[c.kode] > 0; }).map(function (c) { return c.kode; }).join(', '), fmt(r.avg), r.pass + '/' + r.n, fmt(r.pct) + '%', status(r) ? 'Tercapai' : 'Belum tercapai']; }); };
     var cs = {0: {cellWidth: 20, fontStyle: 'bold'}, 1: {cellWidth: 130}, 2: {halign: 'right'}, 3: {halign: 'center'}, 4: {halign: 'right'}, 5: {halign: 'center'}, 6: {halign: 'right'}, 7: {halign: 'center'}};
     var cplWn = {}; var sw = R.cplA.reduce(function (x, l) { return x + R.cplW[l.kode]; }, 0); R.cplA.forEach(function (l) { cplWn[l.kode] = R.cplW[l.kode] / (sw || 1) * 100; });
-    doc.autoTable({startY: y, head: [['CPL', 'Deskripsi', 'Bobot', '-', 'Rata-rata', 'Mhs >= ' + thr, '% tuntas', 'Status']], body: rows(R.rCpl, cplWn), headStyles: head, styles: {fontSize: 8, cellPadding: 1.5, valign: 'top'}, columnStyles: cs, didParseCell: stCol(7)});
+    doc.autoTable({startY: y, head: [['CPL', 'Deskripsi', 'Bobot', 'CPMK', 'Rata-rata', 'Mhs >= ' + thr, '% tuntas', 'Status']], body: rows(R.rCpl, cplWn), headStyles: head, styles: {fontSize: 8, cellPadding: 1.5, valign: 'top'}, columnStyles: cs, didParseCell: stCol(7)});
     doc.autoTable({startY: doc.lastAutoTable.finalY + 5, head: [['CPMK', 'Deskripsi', 'Bobot', 'CPL', 'Rata-rata', 'Mhs >= ' + thr, '% tuntas', 'Status']], body: rows(R.rCpmk, R.W), headStyles: head, styles: {fontSize: 8, cellPadding: 1.5, valign: 'top'}, columnStyles: cs, didParseCell: stCol(7)});
     doc.addPage(); y = miniHead(doc, 'Ketercapaian per Mahasiswa (%) - ' + (S.mk.nama || ''));
     var ph = ['No', 'NIM', 'Nama', 'NA'].concat(R.cpmkA.map(function (m) { return m.kode; }), R.cplA.map(function (l) { return l.kode; }), ['CPL tercapai']);
@@ -490,9 +490,9 @@
     var R = S.res, st = R.studs[S.sel]; if (!st) return; var thr = S.thr, doc = pdfDoc();
     var y = kop(doc, S.mk.prodi, S.mk.fakultas, 'KETERCAPAIAN CPL DAN CPMK MAHASISWA', (S.mk.nama || '') + (S.mk.ta ? ' - ' + S.mk.ta : ''));
     doc.autoTable({startY: y, theme: 'grid', margin: {left: 12, right: 160}, styles: {fontSize: 9.5}, columnStyles: {0: {fontStyle: 'bold', cellWidth: 34, fillColor: [238, 246, 234]}}, body: [['NIM', st.nim], ['Nama', st.nama], ['Mata kuliah', (S.mk.nama || '') + (S.mk.kode ? ' (' + S.mk.kode + ')' : '')], ['Nilai akhir', fmt(st.na)], ['CPL tercapai', R.cplA.filter(function (l) { return st.cpl[l.kode] >= thr; }).length + ' dari ' + R.cplA.length]]});
-    var a = chartImg('chMCpl'), b = chartImg('chMCpmk'), cw = 76;
+    var cw = 76;
     doc.setFontSize(9.5); doc.setFont('helvetica', 'bold'); doc.text('CPL (mahasiswa vs rata-rata kelas)', 180, y + 2, {align: 'center'}); doc.text('CPMK (mahasiswa vs rata-rata kelas)', 255, y + 2, {align: 'center'}); doc.setFont('helvetica', 'normal');
-    if (a) doc.addImage(a, 'PNG', 180 - cw / 2, y + 4, cw, cw); if (b) doc.addImage(b, 'PNG', 255 - cw / 2, y + 4, cw, cw);
+    addChart(doc, 'chMCpl', 180, y + 4, cw, cw); addChart(doc, 'chMCpmk', 255, y + 4, cw, cw);
     var body = R.cplA.map(function (l, i) { var v = st.cpl[l.kode]; return ['CPL', l.kode, l.desk, fmt(v), fmt(R.rCpl[i].avg), v >= thr ? 'Tercapai' : 'Belum']; }).concat(R.cpmkA.map(function (m, i) { var v = st.cpmk[m.kode]; return ['CPMK', m.kode, m.desk, fmt(v), fmt(R.rCpmk[i].avg), v >= thr ? 'Tercapai' : 'Belum']; }));
     doc.autoTable({startY: Math.max(doc.lastAutoTable.finalY + 6, y + cw + 8), head: [['Jenis', 'Kode', 'Deskripsi', 'Nilai', 'Rata kelas', 'Status']], body: body, headStyles: head, styles: {fontSize: 8, cellPadding: 1.4, valign: 'top'}, columnStyles: {0: {cellWidth: 14}, 1: {cellWidth: 20, fontStyle: 'bold'}, 2: {cellWidth: 175}, 3: {halign: 'right'}, 4: {halign: 'right'}, 5: {halign: 'center'}}, didParseCell: stCol(5)});
     stamp(doc); doc.save(fname('pdf', (st.nim || st.nama || 'mhs')));
@@ -650,7 +650,7 @@
     doc.autoTable({startY: y, margin: {left: 12, right: 12}, head: [['Mata kuliah digabung', 'Mahasiswa', 'CPL tercapai', 'Batas tercapai', 'Target ketuntasan']], body: [[P.files.length, R.studs.length, R.rc.filter(function (r) { return r.ok; }).length + '/' + R.rc.length, '>= ' + thr, '>= ' + R.target + '% mahasiswa']], headStyles: head, styles: {fontSize: 9.5, halign: 'center'}});
     var y2 = doc.lastAutoTable.finalY + 6, cw = Math.min(92, 202 - y2);
     doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.text('Rata-rata ketercapaian CPL', 75, y2, {align: 'center'}); doc.text('Persentase mahasiswa tuntas per CPL', 222, y2, {align: 'center'}); doc.setFont('helvetica', 'normal');
-    var a = chartImg('chP'), b = chartImg('chPPct'); if (a) doc.addImage(a, 'PNG', 75 - cw / 2, y2 + 2, cw, cw); if (b) doc.addImage(b, 'PNG', 222 - cw / 2, y2 + 2, cw, cw);
+    addChart(doc, 'chP', 75, y2 + 2, 120, cw); addChart(doc, 'chPPct', 222, y2 + 2, 120, cw);
     doc.addPage(); y = miniHead(doc, 'Ketercapaian setiap CPL Program Studi');
     doc.autoTable({startY: y, head: [['CPL', 'Deskripsi', 'Jml MK', 'Rata-rata', 'Mhs >= ' + thr, '% tuntas', 'Status']], body: R.rc.map(function (r) { return [r.kode, r.desk, r.nmk, fmt(r.avg), r.pass + '/' + r.n, fmt(r.pct) + '%', r.ok ? 'Tercapai' : 'Belum tercapai']; }), headStyles: head, styles: {fontSize: 8.5, cellPadding: 1.5, valign: 'top'}, columnStyles: {0: {cellWidth: 18, fontStyle: 'bold'}, 1: {cellWidth: 150}, 2: {halign: 'center'}, 3: {halign: 'right'}, 4: {halign: 'center'}, 5: {halign: 'right'}, 6: {halign: 'center'}}, didParseCell: stCol(6)});
     doc.autoTable({startY: doc.lastAutoTable.finalY + 6, head: [['Mata kuliah', 'SKS'].concat(R.cpls.map(function (c) { return c.kode; }))], body: P.files.map(function (f, fi) { return [f.mk.nama + (f.mk.ta ? ' (' + f.mk.ta + ')' : ''), f.mk.sks].concat(R.cpls.map(function (c) { var m = R.mat[fi + '|' + c.kode]; return m ? fmt(m.n / m.d) : '-'; })); }), headStyles: head, styles: {fontSize: 8, cellPadding: 1.3, halign: 'center'}, columnStyles: {0: {halign: 'left', cellWidth: 80}}});
@@ -664,7 +664,7 @@
     var y = kop(doc, $('#pProdi').value, $('#pFak').value, 'KETERCAPAIAN CPL PROGRAM STUDI - MAHASISWA', $('#pTa').value);
     var dn = R.cpls.filter(function (c) { return s.cpl[c.kode] != null; });
     doc.autoTable({startY: y, theme: 'grid', margin: {left: 12, right: 160}, styles: {fontSize: 9.5}, columnStyles: {0: {fontStyle: 'bold', cellWidth: 34, fillColor: [238, 246, 234]}}, body: [['NIM', s.nim], ['Nama', s.nama], ['Mata kuliah dinilai', String(s.nmk)], ['CPL tercapai', dn.filter(function (c) { return s.cpl[c.kode] >= thr; }).length + ' dari ' + dn.length]]});
-    var a = chartImg('chPM'), cw = 90; doc.setFontSize(9.5); doc.setFont('helvetica', 'bold'); doc.text('CPL mahasiswa vs rata-rata prodi', 220, y + 2, {align: 'center'}); doc.setFont('helvetica', 'normal'); if (a) doc.addImage(a, 'PNG', 220 - cw / 2, y + 4, cw, cw);
+    var cw = 90; doc.setFontSize(9.5); doc.setFont('helvetica', 'bold'); doc.text('CPL mahasiswa vs rata-rata prodi', 220, y + 2, {align: 'center'}); doc.setFont('helvetica', 'normal'); addChart(doc, 'chPM', 220, y + 4, 110, cw);
     doc.autoTable({startY: doc.lastAutoTable.finalY + 6, margin: {left: 12, right: 165}, head: [['CPL', 'Nilai', 'Rata prodi', 'Status']], body: R.cpls.map(function (c, i) { var v = s.cpl[c.kode]; return [c.kode, v == null ? '-' : fmt(v), fmt(R.rc[i].avg), v == null ? '-' : v >= thr ? 'Tercapai' : 'Belum']; }), headStyles: head, styles: {fontSize: 8.5, halign: 'center'}, didParseCell: stCol(3)});
     stamp(doc); doc.save(pName('pdf', s.nim || s.nama));
   };
