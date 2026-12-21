@@ -361,6 +361,10 @@
   var charts = {};
   function radar(id, labels, sets) {
     if (charts[id]) charts[id].destroy();
+    if (labels.length < 3) {
+      charts[id] = new Chart(document.getElementById(id), {type: 'bar', data: {labels: labels, datasets: sets.map(function (d, i) { return i === 0 ? Object.assign({}, d, {type: 'bar', backgroundColor: d.borderColor, borderRadius: 6, maxBarThickness: 70}) : Object.assign({}, d, {type: 'line', fill: false, pointRadius: 0}); })}, options: {responsive: true, animation: false, scales: {y: {min: 0, max: 100, ticks: {stepSize: 20}}, x: {ticks: {font: {weight: '600'}, color: '#1f5e2a'}}}, plugins: {legend: {position: 'bottom', labels: {boxWidth: 12, font: {size: 11}}}}}});
+      return;
+    }
     charts[id] = new Chart(document.getElementById(id), {type: 'radar', data: {labels: labels, datasets: sets}, options: {responsive: true, animation: false, scales: {r: {min: 0, max: 100, ticks: {stepSize: 20, backdropColor: 'transparent', font: {size: 10}}, grid: {color: '#dcebd5'}, angleLines: {color: '#dcebd5'}, pointLabels: {font: {size: 12, weight: '600'}, color: '#1f5e2a'}}}, plugins: {legend: {position: 'bottom', labels: {boxWidth: 12, font: {size: 11}}}}}});
   }
   function ds(label, data, color, fill, dash) { return {label: label, data: data, borderColor: color, backgroundColor: fill || 'transparent', pointBackgroundColor: color, borderWidth: 2, borderDash: dash || [], pointRadius: dash ? 0 : 3, fill: !!fill}; }
