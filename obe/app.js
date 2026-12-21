@@ -23,6 +23,7 @@
 
   var S = { mk: {}, cpl: [], cpmk: [], items: [], thr: 70, target: 75, grade: null, res: null, sel: -1 };
   var MASTER = null;
+  var SEMMK = null; fetch('semester-mk.json').then(function (r) { return r.json(); }).then(function (x) { SEMMK = x.mk; }).catch(function () {});
   fetch('cpl-ipa.json').then(function (r) { return r.json(); }).then(function (j) { MASTER = j; fillAddCpl(); }).catch(function () {});
   try { if (localStorage.getItem(LS)) $('#btnLast').classList.remove('hide'); } catch (e) {}
 
@@ -272,10 +273,17 @@
     if (!an) return null;
     var sm = (yr - an) * 2 + gj; return sm >= 1 && sm <= 14 ? sm : null;
   }
+  // semester dari daftar sebaran mata kuliah kurikulum (dicocokkan lewat kode MK)
+  function semDariKode(kode, prodi) {
+    var e = SEMMK && SEMMK[String(kode || '').replace(/\s+/g, '').toUpperCase()]; if (!e) return null;
+    var ks = Object.keys(e), hit = ks.filter(function (p) { return prodi && words(p).join() === words(prodi).join(); })[0];
+    return hit ? e[hit] : ks.length === 1 ? e[ks[0]] : null;
+  }
   function finishParse(p) {
     S.skema = null; S.semAuto = 0;
     S.mk = Object.assign({nama: '', kode: '', prodi: '', fakultas: '', sks: '', semester: '', dosen: '', ta: ''}, p.mk);
-    S.auto = {}; Object.keys(p.mk || {}).forEach(function (k) { if (p.mk[k]) S.auto[k] = 1; });
+    if (!S.mk.semester) { var sk = semDariKode(S.mk.kode, S.mk.prodi); if (sk) S.mk.semester = sk; }
+    S.auto = {}; Object.keys(S.mk).forEach(function (k) { if (S.mk[k]) S.auto[k] = 1; });
     S.mk.fakultas = 'Fakultas Keguruan dan Ilmu Pendidikan';
     var isIpa = /\bIPA\b|ilmu pengetahuan alam|science education/i.test(S.mk.prodi || '');
     S.cpl = p.cpl.map(function (c) {
