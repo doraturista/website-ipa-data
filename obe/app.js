@@ -539,7 +539,7 @@
   }
   function stamp(doc) {
     var n = doc.getNumberOfPages(), d = new Date(); var t = 'Dibuat ' + d.toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}) + ' dengan Kalkulator Ketercapaian CPL - Prodi Pendidikan IPA FKIP Unmul';
-    for (var i = 1; i <= n; i++) { doc.setPage(i); var w = doc.internal.pageSize.getWidth(), h = doc.internal.pageSize.getHeight(); doc.setFontSize(7.5); doc.setTextColor(92, 115, 95); doc.text(t, 12, h - 6); doc.text('Hal. ' + i + '/' + n, w - 12, h - 6, {align: 'right'}); }
+    for (var i = 1; i <= n; i++) { doc.setPage(i); var w = doc.internal.pageSize.getWidth(), h = doc.internal.pageSize.getHeight(); doc.setFontSize(7.5); doc.setTextColor(92, 115, 95); doc.text(t + ':', 12, h - 6); var U = 'https://doraturista.github.io/website-ipa-data/obe/'; doc.setTextColor(31, 94, 42); doc.textWithLink(U, 12 + doc.getTextWidth(t + ': '), h - 6, {url: U}); doc.setTextColor(92, 115, 95); doc.text('Hal. ' + i + '/' + n, w - 12, h - 6, {align: 'right'}); }
   }
 
   /* ---------------- navigasi & event ---------------- */
