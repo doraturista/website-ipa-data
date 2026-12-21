@@ -502,13 +502,26 @@
 
   /* ---------------- tampilan hasil ---------------- */
   var charts = {};
+  // angka nilai di setiap titik/batang (dataset pertama)
+  if (window.Chart) Chart.register({id: 'vlab', afterDatasetsDraw: function (ch) {
+    var ds = ch.data.datasets[0]; if (!ds || /^Batas/.test(ds.label || '')) return;
+    var meta = ch.getDatasetMeta(0); if (meta.hidden) return;
+    var x = ch.ctx, fs = Math.max(12, Math.round(ch.width / 40)), r = ch.scales.r;
+    x.save(); x.font = '700 ' + fs + 'px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+    meta.data.forEach(function (el, i) {
+      var v = ds.data[i]; if (v == null || isNaN(v)) return; var px = el.x, py = el.y, t = String(r1(v)).replace('.', ',');
+      if (r) { var dx = px - r.xCenter, dy = py - r.yCenter, d = Math.sqrt(dx * dx + dy * dy) || 1; px += dx / d * fs * 1.25; py += dy / d * fs * 1.25; } else py -= fs * 0.9;
+      x.lineWidth = 4; x.strokeStyle = '#fff'; x.strokeText(t, px, py); x.fillStyle = '#1f5e2a'; x.fillText(t, px, py);
+    });
+    x.restore();
+  }});
   function radar(id, labels, sets) {
     if (charts[id]) charts[id].destroy();
     if (labels.length < 3) {
       charts[id] = new Chart(document.getElementById(id), {type: 'bar', data: {labels: labels, datasets: sets.map(function (d, i) { return i === 0 ? Object.assign({}, d, {type: 'bar', backgroundColor: d.borderColor, borderRadius: 6, maxBarThickness: 70}) : Object.assign({}, d, {type: 'line', fill: false, pointRadius: 0}); })}, options: {responsive: true, animation: false, scales: {y: {min: 0, max: 100, ticks: {stepSize: 20}}, x: {ticks: {font: {weight: '600'}, color: '#1f5e2a'}}}, plugins: {legend: {position: 'bottom', labels: {boxWidth: 12, font: {size: 11}}}}}});
       return;
     }
-    charts[id] = new Chart(document.getElementById(id), {type: 'radar', data: {labels: labels, datasets: sets}, options: {responsive: true, animation: false, scales: {r: {min: 0, max: 100, ticks: {stepSize: 20, backdropColor: 'transparent', font: {size: 10}}, grid: {color: '#dcebd5'}, angleLines: {color: '#dcebd5'}, pointLabels: {font: {size: 12, weight: '600'}, color: '#1f5e2a'}}}, plugins: {legend: {position: 'bottom', labels: {boxWidth: 12, font: {size: 11}}}}}});
+    charts[id] = new Chart(document.getElementById(id), {type: 'radar', data: {labels: labels, datasets: sets}, options: {responsive: true, animation: false, scales: {r: {min: 0, max: 100, ticks: {stepSize: 20, display: false}, grid: {color: '#dcebd5'}, angleLines: {color: '#dcebd5'}, pointLabels: {font: {size: 12, weight: '600'}, color: '#1f5e2a'}}}, plugins: {legend: {position: 'bottom', labels: {boxWidth: 12, font: {size: 11}}}}}});
   }
   function ds(label, data, color, fill, dash) { return {label: label, data: data, borderColor: color, backgroundColor: fill || 'transparent', pointBackgroundColor: color, borderWidth: 2, borderDash: dash || [], pointRadius: dash ? 0 : 3, fill: !!fill}; }
   function renderHasil() {
