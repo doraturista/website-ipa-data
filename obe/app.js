@@ -6,6 +6,14 @@
     document.documentElement.classList.add('framed');
     var lastH = 0; setInterval(function () { var h = 0; [].forEach.call(document.body.children, function (c) { if (c.tagName === 'SCRIPT' || getComputedStyle(c).position === 'fixed') return; var b = c.getBoundingClientRect().bottom + window.scrollY; if (b > h) h = b; }); h = Math.ceil(h + 24); if (Math.abs(h - lastH) > 4) { lastH = h; try { window.parent.postMessage({ipaKalkH: h}, '*'); } catch (e) {} } }, 400);
   }
+  // muat ulang otomatis bila browser masih memakai versi lama
+  try {
+    var curV = +((/app\.js\?v=(\d+)/.exec([].map.call(document.scripts, function (s) { return s.src; }).join(' ')) || [])[1] || 0);
+    fetch('index.html?ts=' + Date.now(), {cache: 'no-store'}).then(function (r) { return r.text(); }).then(function (t) {
+      var nv = +((/app\.js\?v=(\d+)/.exec(t) || [])[1] || 0);
+      if (nv > curV && sessionStorage.getItem('obeReload') !== String(nv)) { sessionStorage.setItem('obeReload', String(nv)); location.replace(location.pathname + '?v=' + nv); }
+    }).catch(function () {});
+  } catch (e) {}
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
