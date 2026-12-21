@@ -686,8 +686,8 @@
     var url = jpg(cv); ch.destroy(); box.remove(); return url;
   }
   function stamp(doc) {
-    var n = doc.getNumberOfPages(), d = new Date(); var t = 'Dibuat ' + d.toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}) + ' dengan Kalkulator Ketercapaian CPL - Prodi Pendidikan IPA FKIP Unmul';
-    for (var i = 1; i <= n; i++) { doc.setPage(i); var w = doc.internal.pageSize.getWidth(), h = doc.internal.pageSize.getHeight(); doc.setFontSize(7.5); doc.setTextColor(92, 115, 95); doc.text(t + ':', 12, h - 6); var U = 'https://pendidikan-ipa.fkip.unmul.ac.id/page?content=Kalkulator.Ketercapaian.CPL'; doc.setTextColor(31, 94, 42); doc.textWithLink('pendidikan-ipa.fkip.unmul.ac.id (Fasilitas > Kalkulator Ketercapaian CPL)', 12 + doc.getTextWidth(t + ':') + 1.8, h - 6, {url: U}); doc.setTextColor(92, 115, 95); doc.text('Hal. ' + i + '/' + n, w - 12, h - 6, {align: 'right'}); }
+    var n = doc.getNumberOfPages(), d = new Date(); var t = 'Dibuat ' + d.toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}) + ' dengan Kalkulator Ketercapaian CPL & CPMK - Prodi Pendidikan IPA FKIP Unmul';
+    for (var i = 1; i <= n; i++) { doc.setPage(i); var w = doc.internal.pageSize.getWidth(), h = doc.internal.pageSize.getHeight(); doc.setFontSize(7.5); doc.setTextColor(92, 115, 95); doc.text(t + ':', 12, h - 6); var U = 'https://pendidikan-ipa.fkip.unmul.ac.id/page?content=Kalkulator.Ketercapaian.CPL.CPMK'; doc.setTextColor(31, 94, 42); doc.textWithLink('pendidikan-ipa.fkip.unmul.ac.id (Fasilitas > Kalkulator Ketercapaian CPL & CPMK)', 12 + doc.getTextWidth(t + ':') + 1.8, h - 6, {url: U}); doc.setTextColor(92, 115, 95); doc.text('Hal. ' + i + '/' + n, w - 12, h - 6, {align: 'right'}); }
   }
 
   /* ---------------- navigasi & event ---------------- */
