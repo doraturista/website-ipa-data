@@ -101,6 +101,25 @@
         break;
       }
     }
+    // cadangan: baris berbentuk "Label | : | isi" atau "Label : isi"
+    var LBL = [['nama', /^(nama\s*)?(mata\s*kuliah|mk)$|^course(\s*name)?$|^nama\s*mk$/i], ['kode', /^kode(\s*(mata\s*kuliah|mk))?$|^(course\s*)?code$/i], ['semester', /^semester$/i], ['sks', /^(bobot\s*)?(sks|kredit|credits?)$/i], ['dosen', /^(nama\s*)?dosen(\s*pengampu|\s*pengembang)?$|^pengampu$|^lecturers?$/i]];
+    rows.forEach(function (r) {
+      var cells = r.map(function (x) { return (x || '').trim(); });
+      for (var c = 0; c < cells.length; c++) {
+        var lab = cells[c], val = '';
+        var m2 = /^([^:]{2,40}?)\s*:\s*(.+)$/s.exec(lab);
+        if (m2) { lab = m2[1].trim(); val = m2[2].trim(); }
+        else { for (var q = c + 1; q < cells.length; q++) { if (!cells[q] || cells[q] === ':') continue; val = cells[q].replace(/^:\s*/, ''); break; } }
+        lab = lab.replace(/[\s:]+$/, '');
+        LBL.forEach(function (L) {
+          if (mk[L[0]] || !val || !L[1].test(lab)) return;
+          if (L[0] === 'semester') { var sv = val.split(/[\s\/(]/)[0].toUpperCase(); if (ROM[sv]) mk.semester = ROM[sv]; else if (/^\d{1,2}$/.test(sv)) mk.semester = +sv; }
+          else if (L[0] === 'sks') { var n = /(\d+)/.exec(val); if (n && +n[1] <= 8) mk.sks = n[1]; }
+          else if (L[0] === 'dosen') { var nm = []; val.split(/\(NIP[^)]*\)|\n|;|(?:^|\s)\d+\.\s/i).map(function (x) { return x.trim().replace(/^\d+\.\s*/, '').replace(/^[\-,]+|[\-,]+$/g, '').trim(); }).forEach(function (x) { if (x.length > 3 && nm.indexOf(x) < 0) nm.push(x); }); if (nm.length) mk.dosen = nm.join('; '); }
+          else if (val.length < 150) mk[L[0]] = val;
+        });
+      }
+    });
     if (!mk.sks) { var ms = /(\d)\s*sks/i.exec(text); if (ms) mk.sks = ms[1]; }
     var mf = /FAKULTAS\s+([A-Za-z][A-Za-z &]+?)(?=\s*(?:\||\n|PROGRAM|JURUSAN|$))/i.exec(text) || /FACULTY OF ([A-Z][A-Z &]+?)(?=\s+(?:[A-Z]+\s+)?(?:STUDY|PROGRAM|\||\n|$))/.exec(text);
     if (mf) mk.fakultas = 'Fakultas ' + titleCase(mf[1]).replace(/\bDan\b/g, 'dan');
@@ -193,6 +212,7 @@
   function finishParse(p) {
     S.skema = null;
     S.mk = Object.assign({nama: '', kode: '', prodi: '', fakultas: '', sks: '', semester: '', dosen: '', ta: ''}, p.mk);
+    S.auto = {}; Object.keys(p.mk || {}).forEach(function (k) { if (p.mk[k]) S.auto[k] = 1; });
     S.mk.fakultas = 'Fakultas Keguruan dan Ilmu Pendidikan';
     var isIpa = /\bIPA\b|ilmu pengetahuan alam|science education/i.test(S.mk.prodi || '');
     S.cpl = p.cpl.map(function (c) {
@@ -216,7 +236,7 @@
 
   /* ---------------- tampilan langkah 2 ---------------- */
   function renderCek() {
-    ['Nama', 'Kode', 'Prodi', 'Fak', 'Sks', 'Smt', 'Ta', 'Dosen'].forEach(function (k) { var key = {Nama: 'nama', Kode: 'kode', Prodi: 'prodi', Fak: 'fakultas', Sks: 'sks', Smt: 'semester', Ta: 'ta', Dosen: 'dosen'}[k]; var el = $('#mk' + k); el.value = S.mk[key] || ''; el.oninput = function () { S.mk[key] = el.value; saveMk(); }; });
+    ['Nama', 'Kode', 'Prodi', 'Fak', 'Sks', 'Smt', 'Ta', 'Dosen'].forEach(function (k) { var key = {Nama: 'nama', Kode: 'kode', Prodi: 'prodi', Fak: 'fakultas', Sks: 'sks', Smt: 'semester', Ta: 'ta', Dosen: 'dosen'}[k]; var el = $('#mk' + k); el.value = S.mk[key] || ''; el.classList.toggle('auto', !!S.mk[key] && !!S.auto && S.auto[key]); el.oninput = function () { S.mk[key] = el.value; el.classList.remove('auto'); saveMk(); }; });
     $('#thr').value = S.thr; $('#target').value = S.target;
     var tb = $('#tblCpl tbody'); tb.innerHTML = S.cpl.map(function (c, i) { return '<tr><td><input class="t" style="width:90px" data-i="' + i + '" data-f="kode" value="' + esc(c.kode) + '"></td><td><textarea class="t" data-i="' + i + '" data-f="desk">' + esc(c.desk) + '</textarea></td><td class="c"><button class="btn o" data-del="' + i + '" title="Hapus"><i class="fa fa-trash"></i></button></td></tr>'; }).join('') || '<tr><td colspan="3" class="small">Belum ada CPL terbaca. Tambahkan dari daftar di bawah atau ketik manual.</td></tr>';
     tb.querySelectorAll('[data-f]').forEach(function (el) { el.oninput = function () { var c = S.cpl[+el.dataset.i]; var old = c.kode; c[el.dataset.f] = el.value; if (el.dataset.f === 'kode') S.cpmk.forEach(function (m) { m.cpl = m.cpl.map(function (k) { return k === old ? el.value : k; }); }); saveMk(); if (el.dataset.f === 'kode') renderCpmk(); }; });
