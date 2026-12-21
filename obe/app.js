@@ -118,7 +118,7 @@
         lab = lab.replace(/[\s:]+$/, '');
         LBL.forEach(function (L) {
           if (mk[L[0]] || !val || !L[1].test(lab)) return;
-          if (L[0] === 'semester') { var sv = val.split(/[\s\/(]/)[0].toUpperCase(); if (ROM[sv]) mk.semester = ROM[sv]; else if (/^\d{1,2}$/.test(sv)) mk.semester = +sv; else if (/^\d{4}\/\d{4}/.test(val) && !mk.ta) mk.ta = val.trim(); }
+          if (L[0] === 'semester') { var sv = val.split(/[\s\/(]/)[0].toUpperCase(); if (ROM[sv]) mk.semester = ROM[sv]; else if (/^\d{1,2}$/.test(sv)) mk.semester = +sv; else if (/^\d{4}\/\d{4}/.test(val)) { mk.periode = val.trim(); if (!mk.ta) mk.ta = val.trim(); } }
           else if (L[0] === 'sks') { var n = /(\d+)/.exec(val); if (n && +n[1] <= 8) mk.sks = n[1]; }
           else if (L[0] === 'dosen') { var dn2 = namaDosen(val); if (dn2) { mk.dosen = dn2; mk._dp = 2; } }
           else if (val.length < 150) mk[L[0]] = val;
@@ -253,8 +253,19 @@
   function clean(s) { return String(s || '').replace(/\s*\n\s*/g, ' ').replace(/\s{2,}/g, ' ').trim(); }
   function titleCase(s) { return s.toLowerCase().replace(/\s+/g, ' ').trim().replace(/\b(ipa|ips|pgsd|paud|pgpaud|pjkr|tik|ppkn)\b/g, function (x) { return x.toUpperCase(); }).replace(/(^|\s)([a-z])/g, function (a, b, c) { return b + c.toUpperCase(); }).replace(/\bIpa\b/, 'IPA'); }
 
+  // semester = selisih tahun periode kuliah dan angkatan; periode dari nama file SIA (mis. 20251) atau RPS (2026/2027 Ganjil); angkatan dari nama kelas atau NIM
+  function inferSem(g) {
+    var yr = null, gj = null, pf = /(20\d\d)([123])(?!\d)/.exec(g.file || '');
+    if (pf) { yr = +pf[1]; gj = pf[2] === '1' ? 1 : 2; }
+    else { var pr = /(20\d\d)\s*\/\s*20\d\d\s*(ganjil|genap|gasal)?/i.exec((S.mk.periode || '') + ' ' + (S.mk.ta || '')); if (pr) { yr = +pr[1]; gj = /genap/i.test(pr[2] || '') ? 2 : 1; } }
+    if (!yr) return null;
+    var an = g.meta && g.meta.kelas && /\b(20\d\d)\b/.exec(g.meta.kelas); an = an ? +an[1] : null;
+    if (!an && g.students && g.students.length) { var cnt = {}; g.students.forEach(function (s) { var m = /^(\d{2})\d{6,}/.exec(s.nim || ''); if (m) cnt[m[1]] = (cnt[m[1]] || 0) + 1; }); var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; })[0]; if (top) an = 2000 + +top; }
+    if (!an) return null;
+    var sm = (yr - an) * 2 + gj; return sm >= 1 && sm <= 14 ? sm : null;
+  }
   function finishParse(p) {
-    S.skema = null;
+    S.skema = null; S.semAuto = 0;
     S.mk = Object.assign({nama: '', kode: '', prodi: '', fakultas: '', sks: '', semester: '', dosen: '', ta: ''}, p.mk);
     S.auto = {}; Object.keys(p.mk || {}).forEach(function (k) { if (p.mk[k]) S.auto[k] = 1; });
     S.mk.fakultas = 'Fakultas Keguruan dan Ilmu Pendidikan';
@@ -280,7 +291,7 @@
 
   /* ---------------- tampilan langkah 2 ---------------- */
   function renderCek() {
-    ['Nama', 'Kode', 'Prodi', 'Fak', 'Sks', 'Smt', 'Ta', 'Dosen'].forEach(function (k) { var key = {Nama: 'nama', Kode: 'kode', Prodi: 'prodi', Fak: 'fakultas', Sks: 'sks', Smt: 'semester', Ta: 'ta', Dosen: 'dosen'}[k]; var el = $('#mk' + k); el.value = S.mk[key] || ''; el.classList.toggle('auto', !!S.mk[key] && !!S.auto && S.auto[key]); el.oninput = function () { S.mk[key] = el.value; el.classList.remove('auto'); saveMk(); }; });
+    ['Nama', 'Kode', 'Prodi', 'Fak', 'Sks', 'Smt', 'Ta', 'Dosen'].forEach(function (k) { var key = {Nama: 'nama', Kode: 'kode', Prodi: 'prodi', Fak: 'fakultas', Sks: 'sks', Smt: 'semester', Ta: 'ta', Dosen: 'dosen'}[k]; var el = $('#mk' + k); el.value = S.mk[key] || ''; el.classList.toggle('auto', !!S.mk[key] && !!S.auto && S.auto[key]); el.oninput = function () { S.mk[key] = el.value; el.classList.remove('auto'); if (key === 'semester') S.semAuto = 0; saveMk(); }; });
     $('#thr').value = S.thr; $('#target').value = S.target;
     var tb = $('#tblCpl tbody'); tb.innerHTML = S.cpl.map(function (c, i) { return '<tr><td><input class="t" style="width:90px" data-i="' + i + '" data-f="kode" value="' + esc(c.kode) + '"></td><td><textarea class="t" data-i="' + i + '" data-f="desk">' + esc(c.desk) + '</textarea></td><td class="c"><button class="btn o" data-del="' + i + '" title="Hapus"><i class="fa fa-trash"></i></button></td></tr>'; }).join('') || '<tr><td colspan="3" class="small">Belum ada CPL terbaca. Tambahkan dari daftar di bawah atau ketik manual.</td></tr>';
     tb.querySelectorAll('[data-f]').forEach(function (el) { el.oninput = function () { var c = S.cpl[+el.dataset.i]; var old = c.kode; c[el.dataset.f] = el.value; if (el.dataset.f === 'kode') S.cpmk.forEach(function (m) { m.cpl = m.cpl.map(function (k) { return k === old ? el.value : k; }); }); saveMk(); if (el.dataset.f === 'kode') renderCpmk(); }; });
@@ -652,7 +663,7 @@
     readGrades(f).then(function (g) {
       S.grade = g; var auto = g.cols.filter(function (c) { return c.refs.length && c.bobot > 0; }).length;
       var warn = '';
-      if (g.meta && g.meta.kelas && !S.mk.semester) { var pa = /(\d{4})(\d)/.exec(g.file), an = /\b(20\d\d)\b/.exec(g.meta.kelas); if (pa && an) { var sm = (+pa[1] - +an[1]) * 2 + (pa[2] === '1' ? 1 : 2); if (sm >= 1 && sm <= 14) { S.mk.semester = sm; $('#mkSmt').value = sm; saveMk(); } } }
+      if (!S.mk.semester || S.semAuto) { var sm = inferSem(g); if (sm) { S.mk.semester = sm; S.semAuto = 1; $('#mkSmt').value = sm; $('#mkSmt').classList.add('auto'); saveMk(); } }
       if (g.meta && g.meta.kelas && (!S.mk.ta || (S.auto && S.auto.ta))) { var pm = /(\d{4})(\d)/.exec(g.file); S.mk.ta = g.meta.kelas + (pm ? ' - ' + pm[1] + (pm[2] === '1' ? ' Ganjil' : pm[2] === '2' ? ' Genap' : ' Antara') : ''); $('#mkTa').value = S.mk.ta; $('#mkTa').classList.remove('auto'); if (S.auto) S.auto.ta = 0; saveMk(); }
       if (g.meta && g.meta.mk && S.mk.nama && words(g.meta.mk).join() !== words(S.mk.nama).join() && sim(g.meta.mk, S.mk.nama) < 0.5) warn = ' <b class="no">Perhatian: file nilai untuk mata kuliah "' + esc(g.meta.mk) + '", sedangkan RPS untuk "' + esc(S.mk.nama) + '".</b>';
       var allZero = g.students.length && g.students.every(function (st) { return g.cols.every(function (c) { return !st.v[c.ci]; }); }); if (allZero) warn += ' <b class="no">Semua nilai masih 0 (format kosong).</b>';
