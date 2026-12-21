@@ -106,7 +106,7 @@
       var j = r.join(' | ');
       if (!mk.dosen && /(dosen\s*pengampu|dosen\s*pengembang|koordinator\s*mata\s*kuliah|course\s*coordinator)/i.test(r[0] || '')) {
         var t = r.slice(1).filter(Boolean)[0] || (rows[ri + 1] || []).filter(Boolean)[0];
-        if (t) mk.dosen = t.replace(/\(NIP[^)]*\)/gi, '').replace(/^\s*\d+\.\s*/gm, '').replace(/\s*\n\s*/g, '; ').trim();
+        if (t) { var nm = []; t.split(/\(NIP[^)]*\)|\n|;|(?:^|\s)\d+\.\s/i).map(function (x) { return x.trim().replace(/^[\-,]+|[\-,]+$/g, '').trim(); }).forEach(function (x) { if (x.length > 3 && nm.indexOf(x) < 0) nm.push(x); }); mk.dosen = nm.join('; '); }
       }
     });
     // CPL & CPMK
@@ -174,8 +174,10 @@
       var subm = refTxt.match(/Sub[\s\-]*CPMK[\s\-]*([\d.;,\s&]+)/i);
       if (subm) subm[1].split(/[;,&\s]+/).forEach(function (x) { var m2 = /^(\d+)(?:\.\d+)?$/.exec(x.trim()); if (m2 && cpmkByN[+m2[1]] && refs.indexOf(+m2[1]) < 0) refs.push(+m2[1]); });
       (refTxt.replace(/Sub[\s\-]*CPMK[\s\-]*[\d.;,\s&]+/gi, '').match(/CPMK[\s\-]*(\d+)/gi) || []).forEach(function (x) { var n = +x.replace(/\D/g, ''); if (cpmkByN[n] && refs.indexOf(n) < 0) refs.push(n); });
-      var full = r.slice(2).filter(function (x) { return /(tes|kuis|quiz|tugas|laporan|praktikum|presentasi|proyek|project|rancangan|memo|lembar|observasi|sikap|ujian|UTS|UAS|esai|makalah|seminar|kinerja)/i.test(x); })[0] || '';
+      var cand = r.slice(2);
+      var full = cand.filter(function (x) { return /^\s*(Tes|Non[\s-]*tes|Teknik|Bentuk)\s*:/i.test(x); })[0] || cand.filter(function (x) { return /Kriteria\s*:/i.test(x); })[0] || cand.filter(function (x) { return /(kuis|quiz|tugas|laporan|praktikum|presentasi|proyek|project|rancangan|memo|lembar|observasi|sikap|ujian|UTS|UAS|esai|makalah|seminar|kinerja)/i.test(x); })[0] || '';
       var tek = ''; for (q = 1; q < r.length; q++) { var tt = r[q] || ''; var mt = /(Tes[^.;]*|Non[\s-]*tes[^.;]*|Kuis[^.;]*|Tugas[^.;]*|Laporan[^.;]*|Presentasi[^.;]*|Proyek[^.;]*|Praktikum[^.;]*|UTS|UAS|Ujian[^.;]*)/i.exec(tt); if (mt && q > 1) { tek = mt[1].trim().slice(0, 45); break; } }
+      if (full) tek = full.split(/\.\s|Kriteria/i)[0].replace(/\s+/g, ' ').trim().slice(0, 50);
       if (/UTS|tengah semester|midterm/i.test(r.join(' '))) tek = 'UTS'; else if (/UAS|akhir semester|final/i.test(r.join(' ')) && +wk[1] >= 15) tek = tek || 'UAS';
       items.push({id: 'M' + c0.replace(/\s+/g, ''), minggu: c0.replace(/\s+/g, ''), label: tek || 'Penilaian', teknik: (full || r.slice(1).join(' ')).slice(0, 600), bobot: last, refs: refs});
     });
@@ -197,7 +199,10 @@
     S.cpmk.forEach(function (c) {
       if (c.cpl.length || !S.cpl.length) return;
       if (S.cpl.length === 1) { c.cpl = [S.cpl[0].kode]; return; }
-      var best = null, bs = -1; S.cpl.forEach(function (l) { var s = sim(c.desk + ' ' + c.subs.map(function (x) { return x.desk; }).join(' '), l.desk); if (s > bs) { bs = s; best = l.kode; } });
+      var txt = c.desk + ' ' + c.subs.map(function (x) { return x.desk; }).join(' ');
+      var PR = /praktikum|laborator/i, isPr = PR.test(txt);
+      var pool = S.cpl.filter(function (l) { return isPr ? PR.test(l.desk) : !PR.test(l.desk); }); if (!pool.length) pool = S.cpl;
+      var best = pool[0].kode, bs = 0; pool.forEach(function (l) { var s = sim(txt, l.desk); if (s > bs) { bs = s; best = l.kode; } });
       c.cpl = [best];
     });
     S.items = p.items.map(function (it) { return {id: it.id, minggu: it.minggu, label: it.label, teknik: it.teknik || it.label, bobot: it.bobot, refs: it.refs.map(function (n) { return 'CPMK-' + n; })}; });
