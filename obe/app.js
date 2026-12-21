@@ -477,8 +477,9 @@
     var G = S.grade, scale = G.scale || 100, thr = S.thr;
     var isi = function (c) { return G.students.some(function (st) { return st.v[c.ci] != null && st.v[c.ci] > 0; }); };
     var mapped = G.cols.filter(function (c) { return c.bobot > 0 && c.refs.length; });
-    var cols = mapped.filter(isi), pend = mapped.filter(function (c) { return !isi(c); });
-    if (!cols.length) throw new Error(mapped.length ? 'Semua kolom nilai yang dipetakan masih kosong (belum dinilai).' : 'Belum ada kolom nilai yang memiliki bobot dan dipetakan ke CPMK.');
+    // komponen berbobot 0% tidak dihitung; komponen berbobot tetap dihitung walau masih kosong (bernilai 0)
+    var cols = mapped, pend = mapped.filter(function (c) { return !isi(c); });
+    if (!cols.length) throw new Error('Belum ada kolom nilai yang memiliki bobot dan dipetakan ke CPMK.');
     var cpmkPlan = {}; mapped.forEach(function (c) { c.refs.forEach(function (k) { cpmkPlan[k] = 1; }); });
     var tot = cols.reduce(function (a, c) { return a + c.bobot; }, 0);
     var W = {}; S.cpmk.forEach(function (m) { W[m.kode] = 0; });
@@ -513,7 +514,7 @@
   function renderHasil() {
     var R = S.res, thr = S.thr;
     $('#hasilSub').innerHTML = esc([S.mk.nama, S.mk.kode, S.mk.sks ? S.mk.sks + ' SKS' : '', S.mk.semester ? 'Semester ' + S.mk.semester : '', S.mk.prodi, S.mk.ta].filter(Boolean).join(' \u00b7 ')) + '<br>Batas tercapai: nilai &ge; ' + thr + ' &middot; target ketuntasan kelas &ge; ' + S.target + '% mahasiswa';
-    if (R.pend.length) $('#hasilSub').innerHTML += '<br><b class="no">Hasil sementara:</b> komponen ' + esc(R.pend.join(', ')) + ' belum dinilai (kosong untuk semua mahasiswa) sehingga tidak ikut dihitung' + (R.pendCpmk.length ? '; ' + esc(R.pendCpmk.join(', ')) + ' belum terukur' : '') + '.';
+    if (R.pend.length) $('#hasilSub').innerHTML += '<br><b class="no">Catatan:</b> komponen ' + esc(R.pend.join(', ')) + ' masih kosong untuk semua mahasiswa dan dihitung 0.';
     var okCpl = R.rCpl.filter(status).length, okCpmk = R.rCpmk.filter(status).length;
     $('#stats').innerHTML = [[R.studs.length, 'mahasiswa'], [fmt(R.naAvg), 'rata-rata nilai akhir'], [okCpmk + '/' + R.rCpmk.length, 'CPMK tercapai'], [okCpl + '/' + R.rCpl.length, 'CPL tercapai']].map(function (x) { return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
     var thrSet = function (n) { return ds('Batas tercapai (' + thr + ')', new Array(n).fill(thr), '#f2b705', null, [6, 4]); };
@@ -610,7 +611,7 @@
     doc.setTextColor(36, 59, 39); return y + 1;
   }
   function miniHead(doc, title) { var w = doc.internal.pageSize.getWidth(); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(31, 94, 42); doc.text(title, 12, 13); doc.setDrawColor(242, 183, 5); doc.setLineWidth(0.8); doc.line(12, 15.5, w - 12, 15.5); doc.setTextColor(36, 59, 39); return 20; }
-  function identRows() { return [['Mata kuliah', (S.mk.nama || '-') + (S.mk.kode ? ' (' + S.mk.kode + ')' : '')], ['SKS / Semester', (S.mk.sks || '-') + ' SKS / Semester ' + (S.mk.semester || '-')], ['Tahun akademik / kelas', S.mk.ta || '-'], ['Dosen pengampu', S.mk.dosen || '-'], ['Skema penilaian', skemaTxt()], ].concat(S.res && S.res.pend && S.res.pend.length ? [['Catatan', 'HASIL SEMENTARA: ' + S.res.pend.join(', ') + ' belum dinilai dan tidak ikut dihitung' + (S.res.pendCpmk.length ? '; ' + S.res.pendCpmk.join(', ') + ' belum terukur' : '')]] : []).concat([['Kriteria', 'Tercapai bila nilai >= ' + S.thr + '; kelas tercapai bila rata-rata >= ' + S.thr + ' dan >= ' + S.target + '% mahasiswa tuntas']]); }
+  function identRows() { return [['Mata kuliah', (S.mk.nama || '-') + (S.mk.kode ? ' (' + S.mk.kode + ')' : '')], ['SKS / Semester', (S.mk.sks || '-') + ' SKS / Semester ' + (S.mk.semester || '-')], ['Tahun akademik / kelas', S.mk.ta || '-'], ['Dosen pengampu', S.mk.dosen || '-'], ['Skema penilaian', skemaTxt()], ].concat(S.res && S.res.pend && S.res.pend.length ? [['Catatan', 'Komponen ' + S.res.pend.join(', ') + ' masih kosong untuk semua mahasiswa dan dihitung 0']] : []).concat([['Kriteria', 'Tercapai bila nilai >= ' + S.thr + '; kelas tercapai bila rata-rata >= ' + S.thr + ' dan >= ' + S.target + '% mahasiswa tuntas']]); }
   function addChart(doc, id, cx, y, maxW, maxH) { var c = document.getElementById(id); if (!c) return 0; var r = c.height / c.width, w = maxW, h = w * r; if (h > maxH) { h = maxH; w = h / r; } doc.addImage(jpg(c), 'JPEG', cx - w / 2, y, w, h); return h; }
   function jpg(c) { var t = document.createElement('canvas'); t.width = c.width; t.height = c.height; var x = t.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, t.width, t.height); x.drawImage(c, 0, 0); return t.toDataURL('image/jpeg', 0.88); }
   function chartImg(id) { var c = document.getElementById(id); return c ? c.toDataURL('image/png', 1) : null; }
