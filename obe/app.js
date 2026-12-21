@@ -630,6 +630,17 @@
     var last = 4 + R.cpmkA.length + R.cplA.length;
     doc.autoTable({startY: y, head: [ph], body: pb, headStyles: head, styles: {fontSize: 7.5, cellPadding: 1.2, halign: 'center'}, columnStyles: {2: {halign: 'left', cellWidth: 52}, 1: {cellWidth: 26}}, didParseCell: function (d) { if (d.section === 'body' && d.column.index >= 4 && d.column.index < last) { var v = parseFloat(String(d.cell.raw).replace(',', '.')); if (!isNaN(v)) d.cell.styles.fillColor = v >= thr ? [238, 246, 234] : [251, 233, 229]; } }});
     doc.setFontSize(8); doc.text(doc.splitTextToSize(plain(metodeText()), 270), 12, doc.lastAutoTable.finalY + 6);
+    // diagram batang per mahasiswa: 6 per halaman
+    var pw = 133, ih = 50, gx = [12, 152], gy = [21, 83, 145];
+    R.studs.forEach(function (st, i) {
+      var k = i % 6; if (k === 0) { doc.addPage(); miniHead(doc, 'Diagram Batang CPL dan CPMK per Mahasiswa - ' + (S.mk.nama || '')); }
+      var x = gx[k % 2], yy = gy[Math.floor(k / 2)], okc = R.cplA.filter(function (l) { return st.cpl[l.kode] >= thr; }).length;
+      doc.setDrawColor(214, 232, 206); doc.setLineWidth(0.3); doc.roundedRect(x, yy, pw, ih + 9, 2, 2);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(31, 94, 42); doc.text((i + 1) + '. ' + (st.nama || '-'), x + 3, yy + 5);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(80, 90, 80); doc.text((st.nim || '') + '  |  NA ' + fmt(st.na) + '  |  CPL tercapai ' + okc + '/' + R.cplA.length, x + pw - 3, yy + 5, {align: 'right'});
+      doc.addImage(barImg(st, 1064, 400), 'PNG', x + 1, yy + 7.5, pw - 2, ih);
+    });
+    doc.setTextColor(36, 59, 39);
     stamp(doc); doc.save(fname('pdf'));
   }
   function skemaTxt() { return S.skema ? 'Skema AIS ' + S.skema + ' (' + SK_KAT.map(function (k, i) { return k + ' ' + SKEMA[S.skema][i] + '%'; }).filter(function (t) { return !/ 0%$/.test(t); }).join(', ') + ')' : 'Bobot dari RPS'; }
@@ -650,6 +661,20 @@
     var hB = addChart(doc, 'chMBar', 74, yB + 2, 126, Math.max(40, y + cw + 6 - yB));
     var body = R.cplA.map(function (l, i) { var v = st.cpl[l.kode]; return ['CPL', l.kode, l.desk, fmt(v), fmt(R.rCpl[i].avg), v >= thr ? 'Tercapai' : 'Belum']; }).concat(R.cpmkA.map(function (m, i) { var v = st.cpmk[m.kode]; return ['CPMK', m.kode, m.desk, fmt(v), fmt(R.rCpmk[i].avg), v >= thr ? 'Tercapai' : 'Belum']; }));
     doc.autoTable({startY: Math.max(yB + 2 + hB + 6, y + cw + 8), head: [['Jenis', 'Kode', 'Deskripsi', 'Nilai', 'Rata kelas', 'Status']], body: body, headStyles: head, styles: {fontSize: 8, cellPadding: 1.4, valign: 'top'}, columnStyles: {0: {cellWidth: 14}, 1: {cellWidth: 20, fontStyle: 'bold'}, 2: {cellWidth: 175}, 3: {halign: 'right'}, 4: {halign: 'right'}, 5: {halign: 'center'}}, didParseCell: stCol(5)});
+  }
+  // gambar diagram batang satu mahasiswa (dibuat di kanvas tersembunyi, tidak bergantung tab yang terbuka)
+  function barImg(st, w, h) {
+    var R = S.res, thr = S.thr, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    var box = document.createElement('div'); box.style.cssText = 'position:fixed;left:-10000px;top:0;width:' + w + 'px;height:' + h + 'px'; box.appendChild(cv); document.body.appendChild(box);
+    var lab = R.cplA.map(function (l) { return l.kode; }).concat(R.cpmkA.map(function (m) { return m.kode; }));
+    var vS = R.cplA.map(function (l) { return r1(st.cpl[l.kode]); }).concat(R.cpmkA.map(function (m) { return r1(st.cpmk[m.kode]); }));
+    var vK = R.rCpl.map(function (r) { return r1(r.avg); }).concat(R.rCpmk.map(function (r) { return r1(r.avg); }));
+    var ch = new Chart(cv, {type: 'bar', data: {labels: lab, datasets: [
+      {label: 'Mahasiswa', data: vS, backgroundColor: vS.map(function (v) { return v >= thr ? '#2f7a3a' : '#d9534f'; }), borderRadius: 4, maxBarThickness: 46},
+      {label: 'Rata-rata kelas', data: vK, backgroundColor: '#b9d8a8', borderRadius: 4, maxBarThickness: 46},
+      {type: 'line', label: 'Batas tercapai (' + thr + ')', data: new Array(lab.length).fill(thr), borderColor: '#f2b705', borderDash: [8, 5], borderWidth: 2.5, pointRadius: 0, fill: false}]},
+      options: {responsive: false, animation: false, devicePixelRatio: 1, scales: {y: {min: 0, max: 100, ticks: {stepSize: 20, font: {size: 16}}}, x: {ticks: {font: {size: 17, weight: '600'}, color: '#1f5e2a'}}}, plugins: {legend: {position: 'bottom', labels: {boxWidth: 16, font: {size: 15}}}}}});
+    var url = cv.toDataURL('image/png'); ch.destroy(); box.remove(); return url;
   }
   function stamp(doc) {
     var n = doc.getNumberOfPages(), d = new Date(); var t = 'Dibuat ' + d.toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}) + ' dengan Kalkulator Ketercapaian CPL - Prodi Pendidikan IPA FKIP Unmul';
