@@ -22,14 +22,15 @@
   var LS = 'obe_ipa_mk_v1';
 
   var S = { mk: {}, cpl: [], cpmk: [], items: [], thr: 70, target: 75, grade: null, res: null, sel: -1 };
-  var MASTER = null;
   var SEMMK = null; fetch('semester-mk.json').then(function (r) { return r.json(); }).then(function (x) { SEMMK = x.mk; }).catch(function () {});
-  fetch('cpl-ipa.json').then(function (r) { return r.json(); }).then(function (j) { MASTER = j; fillAddCpl(); }).catch(function () {});
   try { if (localStorage.getItem(LS)) $('#btnLast').classList.remove('hide'); } catch (e) {}
 
   /* ---------------- util kode ---------------- */
+  // kode CPL mengikuti RPS: CPL-1, CPL PRODI 2, CPL-S1, CPL-KU2, PLO-1, S1/P2/KU3/KK4
+  var CPLRE = /^\s*(CPL|PLO)[\s\-\u2013_.]*(?:PRODI[\s\-\u2013]*)?(S|P|KU|KK|PP|KS)?[\s\-\u2013_.]*(\d+)/i;
+  function cplNorm(m) { return m[2] ? m[2].toUpperCase() + (+m[3]) : m[1].toUpperCase() + '-' + (+m[3]); }
   function cplCode(s) {
-    var m = /^\s*CPL[\s\-\u2013_.]*(?:PRODI[\s\-]*)?(\d+)/i.exec(s); if (m) return 'CPL-' + (+m[1]);
+    var m = CPLRE.exec(s); if (m) return cplNorm(m);
     m = /^\s*(S|P|KU|KK|PP|KS)[\s\-.]*(\d+)\b/i.exec(s); if (m) return m[1].toUpperCase() + m[2];
     return null;
   }
@@ -153,9 +154,10 @@
       for (var c = 0; c < r.length; c++) {
         var cell = r[c]; if (!cell) continue;
         var nxt = ''; for (var q = c + 1; q < r.length; q++) if (r[q]) { nxt = r[q]; break; }
-        var cc = /^\s*CPL[\s\-\u2013_.]*(?:PRODI[\s\-]*)?(\d+)\s*[:.]?\s*(.*)$/is.exec(cell);
+        var cc = CPLRE.exec(cell);
         if (cc && cell.length < 400) {
-          var code = 'CPL-' + (+cc[1]), desc = cc[2].trim().length > 20 ? cc[2].trim() : nxt;
+          var cdr = cell.slice(cc[0].length).replace(/^\s*[:.]?\s*/, '').trim();
+          var code = (cc[2] && /^CPL/i.test(cc[1]) ? 'CPL-' : '') + cplNorm(cc), desc = cdr.length > 20 ? cdr : nxt;
           if (!cplSeen[code] && desc && !/^CPMK/i.test(desc)) { cplSeen[code] = 1; cpl.push({kode: code, desk: clean(desc)}); }
           return;
         }
@@ -181,7 +183,7 @@
           if (d2 && !/^(CPL|CPMK|Sub)/i.test(d2)) {
             var c2 = cpmkByN[cn]; if (!c2) { c2 = cpmkByN[cn] = {n: cn, kode: 'CPMK-' + cn, desk: '', subs: [], cpl: []}; cpmk.push(c2); }
             if (!c2.desk) c2.desk = clean(d2); lastCm = c2;
-            var refs = d2.match(/CPL[\s\-]*\d+/gi); if (refs) refs.forEach(function (x) { var k2 = cplCode(x); if (k2 && c2.cpl.indexOf(k2) < 0) c2.cpl.push(k2); });
+            var refs = d2.match(/\b(?:CPL|PLO)[\s\-\u2013_.]*(?:PRODI[\s\-\u2013]*)?(?:S|P|KU|KK|PP|KS)?[\s\-\u2013_.]*\d+|\b(?:S|P|KU|KK)[\-.]?\d{1,2}\b/gi); if (refs) refs.forEach(function (x) { var k2 = cplCode(x); if (k2 && c2.cpl.indexOf(k2) < 0) c2.cpl.push(k2); });
           }
           return;
         }
@@ -285,12 +287,8 @@
     if (!S.mk.semester) { var sk = semDariKode(S.mk.kode, S.mk.prodi); if (sk) S.mk.semester = sk; }
     S.auto = {}; Object.keys(S.mk).forEach(function (k) { if (S.mk[k]) S.auto[k] = 1; });
     S.mk.fakultas = 'Fakultas Keguruan dan Ilmu Pendidikan';
-    var isIpa = /\bIPA\b|ilmu pengetahuan alam|science education/i.test(S.mk.prodi || '');
-    S.cpl = p.cpl.map(function (c) {
-      if (MASTER && isIpa && /^CPL-\d+$/.test(c.kode)) { var m = MASTER.cpl.filter(function (x) { return x.kode === c.kode; })[0]; if (m && (!c.desk || c.desk.length < 15)) c.desk = m.deskripsi; }
-      return c;
-    });
-    S.cpmk = p.cpmk.map(function (c) { return {kode: c.kode, desk: c.desk || (c.subs[0] ? c.subs.map(function (s) { return s.desk; }).join('; ') : ''), subs: c.subs, cpl: c.cpl.filter(function (k) { return S.cpl.some(function (x) { return x.kode === k; }); })}; });
+    S.cpl = p.cpl.map(function (c) { return {kode: c.kode, desk: c.desk || ''}; });
+    S.cpmk = p.cpmk.map(function (c) { return {kode: c.kode, desk: c.desk || (c.subs[0] ? c.subs.map(function (s) { return s.desk; }).join('; ') : ''), subs: c.subs, cpl: c.cpl.map(function (k) { return S.cpl.some(function (x) { return x.kode === k; }) ? k : 'CPL-' + k; }).filter(function (k, i, arr) { return arr.indexOf(k) === i && S.cpl.some(function (x) { return x.kode === k; }); })}; });
     // tebak pemetaan CPMK -> CPL
     S.cpmk.forEach(function (c) {
       if (c.cpl.length || !S.cpl.length) return;
@@ -309,17 +307,10 @@
   function renderCek() {
     ['Nama', 'Kode', 'Prodi', 'Fak', 'Sks', 'Smt', 'Ta', 'Dosen'].forEach(function (k) { var key = {Nama: 'nama', Kode: 'kode', Prodi: 'prodi', Fak: 'fakultas', Sks: 'sks', Smt: 'semester', Ta: 'ta', Dosen: 'dosen'}[k]; var el = $('#mk' + k); el.value = S.mk[key] || ''; el.classList.toggle('auto', !!S.mk[key] && !!S.auto && S.auto[key]); el.oninput = function () { S.mk[key] = el.value; el.classList.remove('auto'); if (key === 'semester') S.semAuto = 0; saveMk(); }; });
     $('#thr').value = S.thr; $('#target').value = S.target;
-    var tb = $('#tblCpl tbody'); tb.innerHTML = S.cpl.map(function (c, i) { return '<tr><td><input class="t" style="width:90px" data-i="' + i + '" data-f="kode" value="' + esc(c.kode) + '"></td><td><textarea class="t" data-i="' + i + '" data-f="desk">' + esc(c.desk) + '</textarea></td><td class="c"><button class="btn o" data-del="' + i + '" title="Hapus"><i class="fa fa-trash"></i></button></td></tr>'; }).join('') || '<tr><td colspan="3" class="small">Belum ada CPL terbaca. Tambahkan dari daftar di bawah atau ketik manual.</td></tr>';
+    var tb = $('#tblCpl tbody'); tb.innerHTML = S.cpl.map(function (c, i) { return '<tr><td><input class="t" style="width:90px" data-i="' + i + '" data-f="kode" value="' + esc(c.kode) + '"></td><td><textarea class="t" data-i="' + i + '" data-f="desk">' + esc(c.desk) + '</textarea></td><td class="c"><button class="btn o" data-del="' + i + '" title="Hapus"><i class="fa fa-trash"></i></button></td></tr>'; }).join('') || '<tr><td colspan="3" class="small">Belum ada CPL terbaca dari RPS. Klik Tambah CPL lalu ketik kode dan deskripsi sesuai kurikulum prodi.</td></tr>';
     tb.querySelectorAll('[data-f]').forEach(function (el) { el.oninput = function () { var c = S.cpl[+el.dataset.i]; var old = c.kode; c[el.dataset.f] = el.value; if (el.dataset.f === 'kode') S.cpmk.forEach(function (m) { m.cpl = m.cpl.map(function (k) { return k === old ? el.value : k; }); }); saveMk(); if (el.dataset.f === 'kode') renderCpmk(); }; });
     tb.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { var k = S.cpl[+b.dataset.del].kode; S.cpl.splice(+b.dataset.del, 1); S.cpmk.forEach(function (m) { m.cpl = m.cpl.filter(function (x) { return x !== k; }); }); saveMk(); renderCek(); }; });
-    fillAddCpl(); renderCpmk(); renderItems();
-  }
-  function fillAddCpl() {
-    var sel = $('#addCplSel'); if (!sel) return;
-    var isIpa = /\bIPA\b/i.test(S.mk.prodi || '') || !S.mk.prodi;
-    var opts = '<option value="">- CPL baru (isi manual) -</option>';
-    if (MASTER && isIpa) opts += MASTER.cpl.filter(function (m) { return !S.cpl.some(function (c) { return c.kode === m.kode; }); }).map(function (m) { return '<option value="' + m.kode + '">' + m.kode + ' (Prodi Pendidikan IPA): ' + esc(m.deskripsi.slice(0, 70)) + '...</option>'; }).join('');
-    sel.innerHTML = opts;
+    renderCpmk(); renderItems();
   }
   function renderCpmk() {
     var th = '<tr><th>Kode</th><th>Deskripsi CPMK</th>' + S.cpl.map(function (c) { return '<th class="c">' + esc(c.kode) + '</th>'; }).join('') + '<th class="c">Hapus</th></tr>';
@@ -751,7 +742,7 @@
     S.grade = {file: 'contoh', sheet: 'contoh', scale: 100, cols: cols, students: names.map(function (n, k) { var v = {}; cols.forEach(function (c) { v[c.ci] = Math.round(55 + rnd() * 40); }); return {nim: '26050000' + (k + 10), nama: n + ' (contoh)', v: v}; })};
     S.skema = 0; fillSkema(); renderCek(); go(3); msg('#nilaiMsg', 'Data contoh dimuat (12 mahasiswa fiktif). Klik "Hitung ketercapaian".', 'g'); renderCols();
   };
-  $('#btnAddCpl').onclick = function () { var v = $('#addCplSel').value; var m = MASTER && v ? MASTER.cpl.filter(function (x) { return x.kode === v; })[0] : null; S.cpl.push(m ? {kode: m.kode, desk: m.deskripsi} : {kode: 'CPL-' + (S.cpl.length + 1), desk: ''}); saveMk(); renderCek(); };
+  $('#btnAddCpl').onclick = function () { var n = S.cpl.length + 1; while (S.cpl.some(function (x) { return x.kode === 'CPL-' + n; })) n++; S.cpl.push({kode: 'CPL-' + n, desk: ''}); saveMk(); renderCek(); };
   $('#btnAddCpmk').onclick = function () { var n = S.cpmk.length + 1; S.cpmk.push({kode: 'CPMK-' + n, desk: '', subs: [], cpl: S.cpl.length ? [S.cpl[0].kode] : []}); saveMk(); renderCpmk(); renderItems(); };
   $('#btnAddItem').onclick = function () { S.items.push({id: 'M' + (S.items.length + 1), minggu: String(S.items.length + 1), label: 'Komponen', bobot: 0, refs: []}); saveMk(); renderItems(); };
   $('#thr').oninput = function () { S.thr = parseFloat(this.value) || 0; saveMk(); };
@@ -808,8 +799,7 @@
         var m = mat[fi + '|' + r.cpl] = mat[fi + '|' + r.cpl] || {n: 0, d: 0}; m.n += r.nilai; m.d++;
       });
     });
-    var isIpa = /\bIPA\b/i.test($('#pProdi').value);
-    var cpls = Object.keys(cplD).sort(function (a, b) { var na = +(/\d+/.exec(a) || [0])[0], nb = +(/\d+/.exec(b) || [0])[0]; return na - nb || a.localeCompare(b); }).map(function (k) { var c = cplD[k]; if (isIpa && MASTER) { var m = MASTER.cpl.filter(function (x) { return x.kode === k; })[0]; if (m && (!c.desk || c.desk.length < 15)) c.desk = m.deskripsi; } return c; });
+    var cpls = Object.keys(cplD).sort(function (a, b) { var na = +(/\d+/.exec(a) || [0])[0], nb = +(/\d+/.exec(b) || [0])[0]; return na - nb || a.localeCompare(b); }).map(function (k) { return cplD[k]; });
     var sl = Object.keys(studs).map(function (k) { var s = studs[k]; s.cpl = {}; cpls.forEach(function (c) { var a = s.acc[c.kode]; s.cpl[c.kode] = a && a.d ? a.n / a.d : null; }); s.nmk = Object.keys(s.mk).length; return s; }).sort(function (a, b) { return a.nim.localeCompare(b.nim); });
     var rc = cpls.map(function (c) { var vals = sl.map(function (s) { return s.cpl[c.kode]; }).filter(function (v) { return v != null; }); var avg = vals.reduce(function (a, b) { return a + b; }, 0) / (vals.length || 1); var pass = vals.filter(function (v) { return v >= thr; }).length; var nmk = P.files.filter(function (f, fi) { return mat[fi + '|' + c.kode]; }).length; return {kode: c.kode, desk: c.desk, avg: avg, pass: pass, n: vals.length, pct: vals.length ? pass / vals.length * 100 : 0, nmk: nmk, ok: avg >= thr && (vals.length ? pass / vals.length * 100 : 0) >= target}; });
     P.res = {thr: thr, target: target, cpls: cpls, studs: sl, rc: rc, mat: mat};
