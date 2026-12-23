@@ -19,7 +19,20 @@
     return null;
   }
 
+  // Sembunyikan item menu tertentu (Berita Dan Kegiatan cukup di Informasi, bukan di Layanan)
+  var SEMBUNYI = ['content=Berita.Dan.Kegiatan'];
+
   function jalankan() {
+    // tampilkan lagi Pengumuman/Berita/Agenda di Informasi (tautan hasil skrip G)
+    document.querySelectorAll('#mainNav ul.dropdown-menu a[href*="Berita.dan.Kegiatan&k="]').forEach(function (a) {
+      a.style.setProperty('display', 'block', 'important');
+    });
+    document.querySelectorAll('#mainNav ul.dropdown-menu a').forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      SEMBUNYI.forEach(function (x) {
+        if (h.slice(-x.length) === x) { var li = a.closest('li'); if (li) li.style.setProperty('display', 'none', 'important'); }
+      });
+    });
     PINDAH.forEach(function (p) {
       var ul = induk(p.to);
       if (!ul) return;
