@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kalkulator Capaian CPL &amp; CPMK - Prodi Pendidikan IPA FKIP Unmul</title>
-<meta name="description" content="Pengukuran ketercapaian CPL dan CPMK mata kuliah dari RPS dan nilai mahasiswa, Program Studi Pendidikan IPA FKIP Universitas Mulawarman.">
+<meta name="description" content="Pengukuran capaian CPL dan CPMK mata kuliah dari RPS dan nilai mahasiswa, Program Studi Pendidikan IPA FKIP Universitas Mulawarman.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -112,7 +112,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
     <div class="s on" data-s="1"><b>1</b>Unggah RPS</div>
     <div class="s" data-s="2"><b>2</b>Periksa CPL, CPMK &amp; bobot</div>
     <div class="s" data-s="3"><b>3</b>Unggah nilai</div>
-    <div class="s" data-s="4"><b>4</b>Hasil ketercapaian</div>
+    <div class="s" data-s="4"><b>4</b>Hasil capaian</div>
   </div>
 
   <section class="card" id="stepRps">
@@ -178,13 +178,13 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
       <div class="tw"><table id="tblCols"><thead></thead><tbody></tbody></table></div>
       <div class="row" style="margin-top:8px"><span id="colSum" class="small"></span>
         <div style="max-width:200px"><label class="f">Skala nilai maksimum</label><input class="t" id="scaleMax" type="number" min="1" value="100"></div></div>
-      <div class="row" style="margin-top:14px"><button class="btn p" id="btnHitung"><i class="fa fa-calculator"></i> Hitung ketercapaian</button></div>
+      <div class="row" style="margin-top:14px"><button class="btn p" id="btnHitung"><i class="fa fa-calculator"></i> Hitung capaian</button></div>
     </div>
   </section>
 
   <section class="card hide" id="stepHasil">
     <div class="row" style="justify-content:space-between">
-      <div><h2><i class="fa fa-bar-chart"></i> 4. Hasil ketercapaian</h2><p class="sub" id="hasilSub"></p></div>
+      <div><h2><i class="fa fa-bar-chart"></i> 4. Hasil capaian</h2><p class="sub" id="hasilSub"></p></div>
       <div class="row noprint">
         <button class="btn y" id="btnPdf"><i class="fa fa-file-pdf-o"></i> Unduh laporan PDF</button>
       </div>
@@ -193,11 +193,11 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
     <div class="tabs noprint" id="tabs"><button class="on" data-t="kelas">Keseluruhan kelas</button><button data-t="mhs">Per mahasiswa</button><button data-t="bobot">Bobot &amp; metode</button></div>
     <div id="tKelas">
       <div class="charts">
-        <div class="chartbox"><h4>Ketercapaian CPL (rata-rata kelas)</h4><canvas id="chCpl"></canvas></div>
-        <div class="chartbox"><h4>Ketercapaian CPMK (rata-rata kelas)</h4><canvas id="chCpmk"></canvas></div>
+        <div class="chartbox"><h4>Capaian CPL (rata-rata kelas)</h4><canvas id="chCpl"></canvas></div>
+        <div class="chartbox"><h4>Capaian CPMK (rata-rata kelas)</h4><canvas id="chCpmk"></canvas></div>
       </div>
-      <h3>Ketercapaian CPL</h3><div class="tw"><table id="tblResCpl"></table></div>
-      <h3>Ketercapaian CPMK</h3><div class="tw"><table id="tblResCpmk"></table></div>
+      <h3>Capaian CPL</h3><div class="tw"><table id="tblResCpl"></table></div>
+      <h3>Capaian CPMK</h3><div class="tw"><table id="tblResCpmk"></table></div>
     </div>
     <div id="tMhs" class="hide">
       <div class="row" style="justify-content:space-between"><p class="small">Klik baris mahasiswa untuk melihat jaring laba-laba dan diagram batangnya dibandingkan rata-rata kelas.</p><span class="row" style="gap:8px"><button class="btn o noprint" id="btnPdfMhs" disabled><i class="fa fa-file-pdf-o"></i> PDF mahasiswa terpilih</button><button class="btn o noprint" id="btnPdfAll" disabled><i class="fa fa-files-o"></i> PDF semua mahasiswa</button></span></div>
@@ -206,7 +206,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
         <div class="chartbox"><h4 id="mhsCpmkT">CPMK mahasiswa</h4><canvas id="chMCpmk"></canvas></div>
       </div>
       <div class="chartbox" style="margin-top:14px"><h4 id="mhsBarT">Diagram batang CPL &amp; CPMK</h4><canvas id="chMBar"></canvas><p class="small" style="margin:6px 0 0">Batang hijau = tercapai, merah = belum tercapai; batang hijau muda = rata-rata kelas.</p></div>
-      <h3>Nilai ketercapaian per mahasiswa (%)</h3>
+      <h3>Nilai capaian per mahasiswa (%)</h3>
       <div class="tw" style="max-height:560px"><table id="tblResMhs"></table></div>
     </div>
     <div id="tBobot" class="hide">
@@ -219,7 +219,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
 
   <div id="modeProdi" class="hide">
   <section class="card" id="pUp">
-    <h2><i class="fa fa-university"></i> Ketercapaian CPL Program Studi</h2>
+    <h2><i class="fa fa-university"></i> Capaian CPL Program Studi</h2>
     <p class="sub">Unggah file <b>laporan PDF kelas</b> hasil menu <b>CPL Mata Kuliah</b> (tombol "Unduh laporan PDF") dari beberapa mata kuliah sekaligus. Sistem menggabungkan nilai CPL setiap mahasiswa (dicocokkan lewat NIM) dari semua mata kuliah, ditimbang dengan SKS dan bobot CPL di tiap mata kuliah.</p>
     <label class="drop" id="dropProdi"><input type="file" id="fileProdi" accept=".pdf,.xlsx" multiple><i class="fa fa-files-o"></i><strong>Pilih atau seret beberapa file laporan mata kuliah</strong><span>PDF laporan kelas dari menu CPL Mata Kuliah (boleh banyak sekaligus)</span></label>
     <div id="pMsg"></div>
@@ -233,19 +233,19 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
         <div><label class="f">Batas tercapai</label><input class="t" id="pThr" type="number" value="70"></div>
         <div><label class="f">Target ketuntasan (% mhs)</label><input class="t" id="pTarget" type="number" value="75"></div>
       </div>
-      <div class="row" style="margin-top:14px"><button class="btn p" id="btnPHitung"><i class="fa fa-calculator"></i> Hitung ketercapaian CPL prodi</button><button class="btn o" id="btnPReset"><i class="fa fa-refresh"></i> Kosongkan daftar</button></div>
+      <div class="row" style="margin-top:14px"><button class="btn p" id="btnPHitung"><i class="fa fa-calculator"></i> Hitung capaian CPL prodi</button><button class="btn o" id="btnPReset"><i class="fa fa-refresh"></i> Kosongkan daftar</button></div>
     </div>
   </section>
   <section class="card hide" id="pHasil">
     <div class="row" style="justify-content:space-between">
-      <div><h2><i class="fa fa-bar-chart"></i> Hasil ketercapaian CPL prodi</h2><p class="sub" id="pSub"></p></div>
+      <div><h2><i class="fa fa-bar-chart"></i> Hasil capaian CPL prodi</h2><p class="sub" id="pSub"></p></div>
       <div class="row noprint"><button class="btn y" id="btnPPdf"><i class="fa fa-file-pdf-o"></i> Unduh laporan PDF</button></div>
     </div>
     <div class="stats" id="pStats"></div>
     <div class="tabs noprint" id="pTabs"><button class="on" data-t="pk">Keseluruhan</button><button data-t="pm">Per mahasiswa</button><button data-t="px">Matriks MK &times; CPL</button></div>
     <div id="pk">
-      <div class="charts"><div class="chartbox"><h4>Ketercapaian CPL prodi (rata-rata)</h4><canvas id="chP"></canvas></div><div class="chartbox"><h4>Persentase mahasiswa tuntas per CPL</h4><canvas id="chPPct"></canvas></div></div>
-      <h3>Ketercapaian setiap CPL</h3><div class="tw"><table id="tblP"></table></div>
+      <div class="charts"><div class="chartbox"><h4>Capaian CPL prodi (rata-rata)</h4><canvas id="chP"></canvas></div><div class="chartbox"><h4>Persentase mahasiswa tuntas per CPL</h4><canvas id="chPPct"></canvas></div></div>
+      <h3>Capaian setiap CPL</h3><div class="tw"><table id="tblP"></table></div>
     </div>
     <div id="pm" class="hide">
       <div class="row" style="justify-content:space-between"><p class="small">Klik baris mahasiswa untuk melihat jaring laba-labanya.</p><button class="btn o noprint" id="btnPPdfMhs" disabled><i class="fa fa-file-pdf-o"></i> PDF mahasiswa terpilih</button></div>
@@ -256,7 +256,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
   </section>
   </div>
 </main>
-<footer>Program Studi Pendidikan IPA FKIP Universitas Mulawarman &middot; Alat bantu pengukuran capaian pembelajaran berbasis OBE. Data diproses sepenuhnya di browser pengguna. &middot; Kredit: <img src="../img/IkonTuristah.png" alt="" style="width:16px;height:16px;vertical-align:-3px;margin:0 3px 0 2px;border-radius:4px">Turistah</footer>
+<footer>Program Studi Pendidikan IPA FKIP Universitas Mulawarman &middot; Alat bantu pengukuran capaian pembelajaran berbasis OBE. Data diproses sepenuhnya di browser pengguna. &middot; Dikembangkan oleh <img src="../img/IkonTuristah.png" alt="" style="width:16px;height:16px;vertical-align:-3px;margin:0 3px 0 2px;border-radius:4px">Turistah</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -264,6 +264,6 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-<script src="app.js?v=40"></script>
+<script src="app.js?v=41"></script>
 </body>
 </html>
