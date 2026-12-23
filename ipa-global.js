@@ -24,7 +24,17 @@
   // (Agenda dihilangkan dari menu Informasi: isinya digabung ke Berita dan Kegiatan)
   var SEMBUNYI = ['content=Berita.Dan.Kegiatan', 'content=News.And.Activities', 'Berita.dan.Kegiatan&k=agenda', '/page/list/agenda'];
 
+  // Ganti label menu (versi EN): tautan berita di Information -> "News And Activities"
+  var LABEL = [{ href: 'Berita.dan.Kegiatan&k=berita', dari: 'News', jadi: 'News And Activities' }];
+
   function jalankan() {
+    document.querySelectorAll('#mainNav ul.dropdown-menu a').forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      LABEL.forEach(function (L) {
+        if (h.slice(-L.href.length) !== L.href) return;
+        [].forEach.call(a.childNodes, function (t) { if (t.nodeType === 3 && t.nodeValue.trim() === L.dari) t.nodeValue = t.nodeValue.replace(L.dari, L.jadi); });
+      });
+    });
     // tampilkan lagi Pengumuman/Berita/Agenda di Informasi (tautan hasil skrip G)
     document.querySelectorAll('#mainNav ul.dropdown-menu a[href*="Berita.dan.Kegiatan&k="]').forEach(function (a) {
       a.style.setProperty('display', 'block', 'important');
