@@ -66,7 +66,7 @@
   var nZi = 0, tZi = setInterval(function () {
     var a = document.getElementById('ipaZiBadge'), img = a && a.querySelector('img');
     if (img && isEN()) {
-      img.src = 'https://doraturista.github.io/website-ipa-data/img/LogoZI-EN.png?v=2';
+      img.src = 'https://doraturista.github.io/website-ipa-data/img/LogoZI-EN.png?v=3';
       img.alt = 'Integrity Zone - Clean Service, Towards WBK/WBBM';
       a.title = 'Integrity Zone';
     }
