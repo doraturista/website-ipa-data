@@ -37,5 +37,6 @@ html body .ipa-zi-badge img{filter:brightness(1.35) saturate(1.1) drop-shadow(0 
 html body #mainNav ul.dropdown-menu a[href*="Berita.dan.Kegiatan&k="]{display:block !important}
 /* Berita Dan Kegiatan cukup di menu Informasi: sembunyikan item halaman yang ada di menu Layanan */
 html body #mainNav ul.dropdown-menu li:has(> a[href$="content=Berita.Dan.Kegiatan"]){display:none !important}
+li:has(> a[href$="content=News.And.Activities"]){display:none !important}
 /* Agenda dihilangkan dari menu Informasi (isinya digabung ke Berita dan Kegiatan) */
 html body #mainNav ul.dropdown-menu li:has(> a[href*="Kegiatan&k=agenda"]),html body #mainNav ul.dropdown-menu li:has(> a[href*="/page/list/agenda"]){display:none !important}

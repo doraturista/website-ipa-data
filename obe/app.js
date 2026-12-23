@@ -596,7 +596,7 @@
         for (var i = 0; i < Math.min(25, a.length); i++) {
           var r = a[i].map(function (x) { return String(x).trim(); });
           var ni = r.findIndex(function (x) { return /^(nim|npm|no\.?\s*induk|nomor\s*induk|student\s*id)/i.test(x); });
-          var na = r.findIndex(function (x) { return /^nama(\s*(mahasiswa|lengkap|mhs))?$/i.test(x); });
+          var na = r.findIndex(function (x) { return /^(nama(\s*(mahasiswa|lengkap|mhs))?|(student\s*|full\s*)?name)$/i.test(x); });
           if (ni >= 0 || (na >= 0 && r.indexOf(':') < 0)) { if (!best) best = {aoa: a, h: i, ni: ni, na: na, sheet: sn}; break; }
         }
       });
@@ -742,7 +742,7 @@
   var charts = {};
   // angka nilai di setiap titik/batang (dataset pertama)
   if (window.Chart) Chart.register({id: 'vlab', afterDatasetsDraw: function (ch) {
-    var ds = ch.data.datasets[0]; if (!ds || /^Batas/.test(ds.label || '')) return;
+    var ds = ch.data.datasets[0]; if (!ds || /^(Batas|Threshold)/.test(ds.label || '')) return;
     var meta = ch.getDatasetMeta(0); if (meta.hidden) return;
     var x = ch.ctx, fs = Math.max(12, Math.round(ch.width / 40)), r = ch.scales.r;
     x.save(); x.font = '700 ' + fs + 'px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
@@ -819,10 +819,10 @@
     for (var k = 1; k <= 3; k++) aoa.push([k, '', ''].concat(kats.map(function () { return ''; })));
     var wb = XLSX.utils.book_new(); var ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = [{wch: 12}, {wch: 14}, {wch: 32}].concat(kats.map(function () { return {wch: 11}; }));
     XLSX.utils.book_append_sheet(wb, ws, 'Worksheet');
-    var map = [['Petunjuk templat nilai - ' + (S.mk.nama || '')], ['Skema AIS yang disarankan dari RPS: Skema ' + saranSkema()], ['Format sama dengan ekspor nilai SIA. Isi nilai 0-100. Jangan mengubah judul kolom.'], [], ['Kolom', 'Bobot dari RPS (%)', 'CPMK yang diukur', 'Penilaian RPS (minggu)']];
+    var map = [['Petunjuk format nilai - ' + (S.mk.nama || '')], ['Skema AIS yang disarankan dari RPS: Skema ' + saranSkema()], ['Format sama dengan ekspor nilai SIA. Isi nilai 0-100. Jangan mengubah judul kolom.'], [], ['Kolom', 'Bobot dari RPS (%)', 'CPMK yang diukur', 'Penilaian RPS (minggu)']];
     kats.forEach(function (kt) { var its = S.items.filter(function (i) { return katOf(i.teknik || i.label) === kt; }); var cp = []; its.forEach(function (i) { i.refs.forEach(function (r) { if (cp.indexOf(r) < 0) cp.push(r); }); }); map.push([kt, r1(its.reduce(function (x, i) { return x + (+i.bobot || 0); }, 0)), cp.join(', '), its.map(function (i) { return i.minggu; }).join(', ')]); });
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(map), 'Petunjuk');
-    XLSX.writeFile(wb, fname('xlsx', 'templat_nilai'));
+    XLSX.writeFile(wb, fname('xlsx', 'format_nilai'));
   }
   function exportXlsx() {
     var R = S.res, wb = XLSX.utils.book_new(), thr = S.thr;
@@ -845,7 +845,7 @@
   }
   var LOGO = null;
   fetch('logo-unmul.png').then(function (r) { return r.blob(); }).then(function (bl) { var fr = new FileReader(); fr.onload = function () { LOGO = fr.result; }; fr.readAsDataURL(bl); }).catch(function () {});
-  function pdfDoc() { var J = window.jspdf.jsPDF; return new J({orientation: 'landscape', unit: 'mm', format: 'a4'}); }
+  function pdfDoc() { var J = window.jspdf.jsPDF; var d = new J({orientation: 'landscape', unit: 'mm', format: 'a4'}); return window.OBE_PDF ? window.OBE_PDF(d) : d; }
   function kop(doc, prodi, fak, title, subtitle) {
     var w = doc.internal.pageSize.getWidth(), cx = w / 2;
     if (LOGO) doc.addImage(LOGO, 'PNG', 16, 7, 24, 24);
@@ -867,10 +867,10 @@
   function jpg(c) { var t = document.createElement('canvas'); t.width = c.width; t.height = c.height; var x = t.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, t.width, t.height); x.drawImage(c, 0, 0); return t.toDataURL('image/jpeg', 0.88); }
   function chartImg(id) { var c = document.getElementById(id); return c ? c.toDataURL('image/png', 1) : null; }
   var head = {fillColor: [47, 122, 58], textColor: 255, fontStyle: 'bold'};
-  var stCol = function (idx) { return function (d) { if (d.section === 'body' && d.column.index === idx) d.cell.styles.textColor = /^Tercapai/.test(d.cell.raw) ? [31, 94, 42] : [180, 64, 46]; }; };
+  var stCol = function (idx) { return function (d) { if (d.section === 'body' && d.column.index === idx) d.cell.styles.textColor = /^(Tercapai|Achieved)/.test(d.cell.raw) ? [31, 94, 42] : [180, 64, 46]; }; };
   function pdfKelas() {
     var R = S.res, thr = S.thr, doc = pdfDoc();
-    var y = kop(doc, S.mk.prodi, S.mk.fakultas, 'LAPORAN KETERCAPAIAN CPL DAN CPMK MATA KULIAH', [S.mk.nama, S.mk.ta].filter(Boolean).join(' - '));
+    var y = kop(doc, S.mk.prodi, S.mk.fakultas, 'LAPORAN CAPAIAN CPL DAN CPMK MATA KULIAH', [S.mk.nama, S.mk.ta].filter(Boolean).join(' - '));
     doc.autoTable({startY: y, theme: 'plain', margin: {left: 12, right: 150}, styles: {fontSize: 9, cellPadding: 1}, columnStyles: {0: {fontStyle: 'bold', cellWidth: 40}}, body: identRows()});
     var yId = doc.lastAutoTable.finalY;
     doc.autoTable({startY: y, margin: {left: 158, right: 12}, head: [['Mahasiswa', 'Rata-rata NA', 'CPMK tercapai', 'CPL tercapai']], body: [[R.studs.length, fmt(R.naAvg), R.rCpmk.filter(status).length + '/' + R.rCpmk.length, R.rCpl.filter(status).length + '/' + R.rCpl.length]], headStyles: head, styles: {fontSize: 10, halign: 'center'}});
@@ -907,7 +907,7 @@
     stamp(doc); doc.save(fname('pdf'));
   }
   function skemaTxt() { return S.skema ? 'Skema AIS ' + S.skema + ' (' + SK_KAT.map(function (k, i) { return k + ' ' + SKEMA[S.skema][i] + '%'; }).filter(function (t) { return !/ 0%$/.test(t); }).join(', ') + ')' : 'Bobot dari RPS'; }
-  function plain(h) { return h.replace(/<[^>]+>/g, '').replace(/&ge;/g, '>=').replace(/&middot;/g, '-').replace(/&amp;/g, '&'); }
+  function plain(h) { return h.replace(/<[^>]+>/g, '').replace(/&ge;/g, '>=').replace(/&middot;/g, '-').replace(/&times;/g, 'x').replace(/&amp;/g, '&'); }
   function pdfMhs() { var R = S.res, st = R.studs[S.sel]; if (!st) return; var doc = pdfDoc(); mhsPages(doc, S.sel); stamp(doc); doc.save(fname('pdf', (st.nim || st.nama || 'mhs'))); }
   function pdfAll() {
     var R = S.res; if (!R || !R.studs.length) return; var keep = S.sel, doc = pdfDoc();
@@ -916,7 +916,7 @@
   }
   function mhsPages(doc, idx) {
     var R = S.res, st = R.studs[idx], thr = S.thr; if (S.sel !== idx) selMhs(idx);
-    var y = kop(doc, S.mk.prodi, S.mk.fakultas, 'KETERCAPAIAN CPL DAN CPMK MAHASISWA', (S.mk.nama || '') + (S.mk.ta ? ' - ' + S.mk.ta : ''));
+    var y = kop(doc, S.mk.prodi, S.mk.fakultas, 'CAPAIAN CPL DAN CPMK MAHASISWA', (S.mk.nama || '') + (S.mk.ta ? ' - ' + S.mk.ta : ''));
     doc.autoTable({startY: y, theme: 'grid', margin: {left: 12, right: 160}, styles: {fontSize: 9, cellPadding: 1.3}, columnStyles: {0: {fontStyle: 'bold', cellWidth: 30, fillColor: [238, 246, 234]}}, body: [['NIM', st.nim], ['Nama', st.nama], ['Mata kuliah', (S.mk.nama || '') + (S.mk.kode ? ' (' + S.mk.kode + ')' : '')], ['Nilai akhir', fmt(st.na)], ['CPL tercapai', R.cplA.filter(function (l) { return st.cpl[l.kode] >= thr; }).length + ' dari ' + R.cplA.length]]});
     var cw = 78, yB = doc.lastAutoTable.finalY + 6;
     doc.setFontSize(9.5); doc.setFont('helvetica', 'bold'); doc.text('CPL (mahasiswa vs rata-rata kelas)', 179, y + 2, {align: 'center'}); doc.text('CPMK (mahasiswa vs rata-rata kelas)', 258, y + 2, {align: 'center'}); doc.text('Diagram batang CPL dan CPMK', 74, yB, {align: 'center'}); doc.setFont('helvetica', 'normal');
@@ -1099,7 +1099,7 @@
   };
   $('#btnPPdf').onclick = function () {
     var R = P.res, thr = R.thr, doc = pdfDoc();
-    var y = kop(doc, $('#pProdi').value, $('#pFak').value, 'LAPORAN KETERCAPAIAN CAPAIAN PEMBELAJARAN LULUSAN (CPL) PROGRAM STUDI', $('#pTa').value);
+    var y = kop(doc, $('#pProdi').value, $('#pFak').value, 'LAPORAN CAPAIAN CPL PROGRAM STUDI', $('#pTa').value);
     doc.autoTable({startY: y, margin: {left: 12, right: 12}, head: [['Mata kuliah digabung', 'Mahasiswa', 'CPL tercapai', 'Batas tercapai', 'Target ketuntasan']], body: [[P.files.length, R.studs.length, R.rc.filter(function (r) { return r.ok; }).length + '/' + R.rc.length, '>= ' + thr, '>= ' + R.target + '% mahasiswa']], headStyles: head, styles: {fontSize: 9.5, halign: 'center'}});
     var y2 = doc.lastAutoTable.finalY + 6, cw = Math.min(92, 202 - y2);
     doc.setFontSize(10); doc.setFont('helvetica', 'bold'); doc.text('Rata-rata capaian CPL', 75, y2, {align: 'center'}); doc.text('Persentase mahasiswa tuntas per CPL', 222, y2, {align: 'center'}); doc.setFont('helvetica', 'normal');
@@ -1114,7 +1114,7 @@
   };
   $('#btnPPdfMhs').onclick = function () {
     var R = P.res, s = R.studs[P.sel]; if (!s) return; var thr = R.thr, doc = pdfDoc();
-    var y = kop(doc, $('#pProdi').value, $('#pFak').value, 'KETERCAPAIAN CPL PROGRAM STUDI - MAHASISWA', $('#pTa').value);
+    var y = kop(doc, $('#pProdi').value, $('#pFak').value, 'CAPAIAN CPL PROGRAM STUDI - MAHASISWA', $('#pTa').value);
     var dn = R.cpls.filter(function (c) { return s.cpl[c.kode] != null; });
     doc.autoTable({startY: y, theme: 'grid', margin: {left: 12, right: 160}, styles: {fontSize: 9.5}, columnStyles: {0: {fontStyle: 'bold', cellWidth: 34, fillColor: [238, 246, 234]}}, body: [['NIM', s.nim], ['Nama', s.nama], ['Mata kuliah dinilai', String(s.nmk)], ['CPL tercapai', dn.filter(function (c) { return s.cpl[c.kode] >= thr; }).length + ' dari ' + dn.length]]});
     var cw = 90; doc.setFontSize(9.5); doc.setFont('helvetica', 'bold'); doc.text('CPL mahasiswa vs rata-rata prodi', 220, y + 2, {align: 'center'}); doc.setFont('helvetica', 'normal'); addChart(doc, 'chPM', 220, y + 4, 110, cw);

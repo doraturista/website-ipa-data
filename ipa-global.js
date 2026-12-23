@@ -5,10 +5,10 @@
   if (location.hostname.indexOf('pendidikan-ipa') < 0) return;
 
   // Pindahkan item menu (berdasarkan slug halaman) ke menu induk bawaan tema.
-  // to: teks menu induk (ID / EN).
+  // slug: slug ID dan EN (slug EN mengikuti judul bahasa Inggris). to: teks menu induk (ID / EN).
   // atas: true = taruh paling atas di menu tujuan
   var PINDAH = [
-    { slug: 'Zona.Integritas', to: ['Informasi', 'Information'], atas: true }
+    { slug: ['Zona.Integritas', 'Integrity.Zone'], to: ['Informasi', 'Information'], atas: true }
   ];
 
   function induk(nama) {
@@ -22,7 +22,7 @@
 
   // Sembunyikan item menu tertentu (Berita Dan Kegiatan cukup di Informasi, bukan di Layanan)
   // (Agenda dihilangkan dari menu Informasi: isinya digabung ke Berita dan Kegiatan)
-  var SEMBUNYI = ['content=Berita.Dan.Kegiatan', 'Berita.dan.Kegiatan&k=agenda', '/page/list/agenda'];
+  var SEMBUNYI = ['content=Berita.Dan.Kegiatan', 'content=News.And.Activities', 'Berita.dan.Kegiatan&k=agenda', '/page/list/agenda'];
 
   function jalankan() {
     // tampilkan lagi Pengumuman/Berita/Agenda di Informasi (tautan hasil skrip G)
@@ -38,7 +38,7 @@
     PINDAH.forEach(function (p) {
       var ul = induk(p.to);
       if (!ul) return;
-      var link = document.querySelector('a.dropdown-item[href*="content=' + p.slug + '"]');
+      var link = null; [].concat(p.slug).forEach(function (s) { link = link || document.querySelector('#mainNav a.dropdown-item[href$="content=' + s + '"]'); });
       if (!link) return;
       var li = link.closest('li');
       if (!li) return;
