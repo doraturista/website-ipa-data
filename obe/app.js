@@ -901,6 +901,9 @@
       doc.addImage(barImg(st, 1064, 400), 'JPEG', x + 1, yy + 7.5, pw - 2, ih);
     });
     doc.setTextColor(36, 59, 39);
+    var sw = R.cplA.reduce(function (a, l) { return a + R.cplW[l.kode]; }, 0);
+    var data = {v: 1, mk: {kode: S.mk.kode, nama: S.mk.nama, sks: parseFloat(S.mk.sks) || 0, semester: S.mk.semester, ta: S.mk.ta, prodi: S.mk.prodi, fakultas: S.mk.fakultas}, cpl: R.cplA.map(function (l) { return [l.kode, l.desk, r1(R.cplW[l.kode] / (sw || 1) * 100)]; }), s: R.studs.map(function (st) { return [st.nim, st.nama, R.cplA.map(function (l) { return r1(st.cpl[l.kode]); })]; })};
+    doc.setProperties({title: 'Ketercapaian CPL & CPMK ' + (S.mk.nama || ''), subject: 'Laporan ketercapaian CPL & CPMK', keywords: 'OBECPL:' + btoa(unescape(encodeURIComponent(JSON.stringify(data))))});
     stamp(doc); doc.save(fname('pdf'));
   }
   function skemaTxt() { return S.skema ? 'Skema AIS ' + S.skema + ' (' + SK_KAT.map(function (k, i) { return k + ' ' + SKEMA[S.skema][i] + '%'; }).filter(function (t) { return !/ 0%$/.test(t); }).join(', ') + ')' : 'Bobot dari RPS'; }
@@ -997,7 +1000,7 @@
   $('#btnTemplate').onclick = template;
   $('#btnToNilai').onclick = function () { if (!S.cpmk.length) { alertBox('Tambahkan minimal satu CPMK.'); return; } go(3); if (S.grade) { S.grade.cols = S.grade.cols.map(function (c) { var n = matchCol(c.name, c.ci); return n.src ? n : c; }); renderCols(); } };
   $('#btnHitung').onclick = function () { try { compute(); renderHasil(); go(4); } catch (e) { msg('#nilaiMsg', esc(e.message), 'r'); } };
-  $('#btnXlsx').onclick = exportXlsx; $('#btnPdf').onclick = pdfKelas; $('#btnPdfMhs').onclick = pdfMhs; $('#btnPdfAll').onclick = pdfAll;
+  $('#btnPdf').onclick = pdfKelas; $('#btnPdfMhs').onclick = pdfMhs; $('#btnPdfAll').onclick = pdfAll;
   $$('#tabs button').forEach(function (b) { b.onclick = function () { $$('#tabs button').forEach(function (x) { x.classList.toggle('on', x === b); }); ['kelas', 'mhs', 'bobot'].forEach(function (t) { $('#t' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hide', t !== b.dataset.t); }); if (b.dataset.t === 'mhs') selMhs(S.sel < 0 ? 0 : S.sel); }; });
   function alertBox(t) { msg('#rpsMsg', esc(t), 'r'); }
 
@@ -1005,6 +1008,17 @@
   var P = {files: [], res: null, sel: -1};
   $$('#mode button').forEach(function (b) { b.onclick = function () { $$('#mode button').forEach(function (x) { x.classList.toggle('on', x === b); }); $('#modeMk').classList.toggle('hide', b.dataset.m !== 'mk'); $('#modeProdi').classList.toggle('hide', b.dataset.m !== 'prodi'); }; });
   function readLaporan(file) {
+    if (/\.pdf$/i.test(file.name)) return file.arrayBuffer().then(function (buf) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      return pdfjsLib.getDocument({data: buf}).promise.then(function (pdf) { return pdf.getMetadata(); }).then(function (md) {
+        var kw = (md.info && md.info.Keywords) || '', m = /OBECPL:([A-Za-z0-9+\/=]+)/.exec(kw);
+        if (!m) throw new Error(file.name + ': bukan PDF laporan kelas dari menu CPL Mata Kuliah (unduh ulang laporan PDF kelas dari kalkulator ini).');
+        var d = JSON.parse(decodeURIComponent(escape(atob(m[1])))), rows = [];
+        d.s.forEach(function (st) { d.cpl.forEach(function (c, i) { if (st[2][i] != null) rows.push({nim: String(st[0] || '').trim(), nama: st[1], cpl: c[0], desk: c[1], nilai: +st[2][i], bobot: +c[2]}); }); });
+        if (!rows.length) throw new Error(file.name + ': data CPL kosong.');
+        return {name: file.name, mk: d.mk, rows: rows};
+      });
+    });
     return file.arrayBuffer().then(function (buf) {
       var wb = XLSX.read(buf, {type: 'array'}); var ws = wb.Sheets.DataCPL;
       if (!ws) throw new Error(file.name + ': bukan laporan dari menu CPL Mata Kuliah (lembar "DataCPL" tidak ada).');
@@ -1076,7 +1090,7 @@
   $('#btnPHitung').onclick = function () { if (!P.files.length) return; pCompute(); pRender(); };
   $$('#pTabs button').forEach(function (b) { b.onclick = function () { $$('#pTabs button').forEach(function (x) { x.classList.toggle('on', x === b); }); ['pk', 'pm', 'px'].forEach(function (t) { $('#' + t).classList.toggle('hide', t !== b.dataset.t); }); if (b.dataset.t === 'pm') pSel(P.sel < 0 ? 0 : P.sel); }; });
   function pName(ext, extra) { return ('Ketercapaian_CPL_Prodi_' + ($('#pProdi').value || 'Prodi') + '_' + ($('#pTa').value || '') + (extra ? '_' + extra : '')).replace(/[^\w\-]+/g, '_').replace(/_+/g, '_') + '.' + ext; }
-  $('#btnPXlsx').onclick = function () {
+  if ($('#btnPXlsx')) $('#btnPXlsx').onclick = function () {
     var R = P.res, wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['CPL', 'Deskripsi', 'Jumlah MK', 'Rata-rata', 'Mhs tercapai', 'Jumlah mhs', '% tuntas', 'Status']].concat(R.rc.map(function (r) { return [r.kode, r.desk, r.nmk, r1(r.avg), r.pass, r.n, r1(r.pct), r.ok ? 'Tercapai' : 'Belum tercapai']; }))), 'Rekap CPL Prodi');
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['No', 'NIM', 'Nama', 'Jumlah MK'].concat(R.cpls.map(function (c) { return c.kode; }))].concat(R.studs.map(function (s, i) { return [i + 1, s.nim, s.nama, s.nmk].concat(R.cpls.map(function (c) { return s.cpl[c.kode] == null ? '' : r1(s.cpl[c.kode]); })); }))), 'Per Mahasiswa');

@@ -187,7 +187,6 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
       <div><h2><i class="fa fa-bar-chart"></i> 4. Hasil ketercapaian</h2><p class="sub" id="hasilSub"></p></div>
       <div class="row noprint">
         <button class="btn y" id="btnPdf"><i class="fa fa-file-pdf-o"></i> Unduh laporan PDF</button>
-        <button class="btn o" id="btnXlsx"><i class="fa fa-file-excel-o"></i> Unduh Excel</button>
       </div>
     </div>
     <div class="stats" id="stats"></div>
@@ -221,8 +220,8 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
   <div id="modeProdi" class="hide">
   <section class="card" id="pUp">
     <h2><i class="fa fa-university"></i> Ketercapaian CPL Program Studi</h2>
-    <p class="sub">Unggah file <b>laporan Excel</b> hasil menu <b>CPL Mata Kuliah</b> (tombol "Unduh Excel") dari beberapa mata kuliah sekaligus. Sistem menggabungkan nilai CPL setiap mahasiswa (dicocokkan lewat NIM) dari semua mata kuliah, ditimbang dengan SKS dan bobot CPL di tiap mata kuliah.</p>
-    <label class="drop" id="dropProdi"><input type="file" id="fileProdi" accept=".xlsx" multiple><i class="fa fa-files-o"></i><strong>Pilih atau seret beberapa file laporan mata kuliah</strong><span>.xlsx dari menu CPL Mata Kuliah (boleh banyak sekaligus)</span></label>
+    <p class="sub">Unggah file <b>laporan PDF kelas</b> hasil menu <b>CPL Mata Kuliah</b> (tombol "Unduh laporan PDF") dari beberapa mata kuliah sekaligus. Sistem menggabungkan nilai CPL setiap mahasiswa (dicocokkan lewat NIM) dari semua mata kuliah, ditimbang dengan SKS dan bobot CPL di tiap mata kuliah.</p>
+    <label class="drop" id="dropProdi"><input type="file" id="fileProdi" accept=".pdf,.xlsx" multiple><i class="fa fa-files-o"></i><strong>Pilih atau seret beberapa file laporan mata kuliah</strong><span>PDF laporan kelas dari menu CPL Mata Kuliah (boleh banyak sekaligus)</span></label>
     <div id="pMsg"></div>
     <div id="pList" class="hide">
       <h3>Mata kuliah yang digabungkan</h3>
@@ -240,7 +239,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
   <section class="card hide" id="pHasil">
     <div class="row" style="justify-content:space-between">
       <div><h2><i class="fa fa-bar-chart"></i> Hasil ketercapaian CPL prodi</h2><p class="sub" id="pSub"></p></div>
-      <div class="row noprint"><button class="btn y" id="btnPPdf"><i class="fa fa-file-pdf-o"></i> Unduh laporan PDF</button><button class="btn o" id="btnPXlsx"><i class="fa fa-file-excel-o"></i> Unduh Excel</button></div>
+      <div class="row noprint"><button class="btn y" id="btnPPdf"><i class="fa fa-file-pdf-o"></i> Unduh laporan PDF</button></div>
     </div>
     <div class="stats" id="pStats"></div>
     <div class="tabs noprint" id="pTabs"><button class="on" data-t="pk">Keseluruhan</button><button data-t="pm">Per mahasiswa</button><button data-t="px">Matriks MK &times; CPL</button></div>
@@ -265,6 +264,6 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-<script src="app.js?v=38"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>
