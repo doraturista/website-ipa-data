@@ -29,10 +29,9 @@ html body #header #mainNav > li > a::after { border-top-color: #5f9e3f !importan
 html body #header #mainNav > li:hover > a::after,
 html body #header #mainNav > li.open > a::after { border-top-color: #fff !important; }
 
-/* Logo Zona Integritas di banner beranda: kartu krem lembut (tanpa efek neon) */
-html body .ipa-zi-badge{background:rgba(250,250,240,.95);border:1.5px solid rgba(242,183,5,.75);border-radius:14px;padding:8px 14px 6px;box-shadow:0 8px 22px rgba(0,0,0,.4)}
-html body .ipa-zi-badge img{filter:none !important}
-@media (max-width:768px){html body .ipa-zi-badge{padding:5px 8px 4px;border-radius:10px}}
+/* Logo Zona Integritas di banner beranda: transparan, garis terang tipis & lembut (tidak silau) */
+html body .ipa-zi-badge{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important}
+html body .ipa-zi-badge img{filter:brightness(1.35) saturate(1.1) drop-shadow(0 0 1px rgba(255,255,255,.7)) drop-shadow(0 0 4px rgba(255,255,255,.25)) !important}
 
 /* Menu Informasi: tampilkan kembali Pengumuman, Berita, Agenda (tautan hasil skrip G ...Berita.dan.Kegiatan&k=...) */
 html body #mainNav ul.dropdown-menu a[href*="Berita.dan.Kegiatan&k="]{display:block !important}
