@@ -17,6 +17,7 @@
   /* teks utuh (satu simpul teks / satu sel / satu label) */
   var D = {
     'Kalkulator Capaian CPL & CPMK': 'CPL & CPMK Attainment Calculator',
+    'Kalkulator Capaian CPL & CPMK - Prodi Pendidikan IPA FKIP Unmul': 'CPL & CPMK Attainment Calculator - Science Education Study Program, FKIP Unmul',
     'Program Studi Pendidikan IPA · FKIP Universitas Mulawarman': 'Science Education Study Program · FKIP Universitas Mulawarman',
     'Website Prodi': 'Program Website',
     'CPL Mata Kuliah': 'Course CPL',
@@ -215,6 +216,9 @@
   /* potongan kalimat (bisa muncul di tengah teks) dan pola dengan angka */
   var P = [
     [/^Membaca (.*) \.\.\.$/, 'Reading $1 ...'],
+    ['Contoh Mata Kuliah IPA', 'Sample Science Course'],
+    ['Data contoh', 'Sample data'],
+    ['(contoh)', '(sample)'],
     [/Terbaca: mata kuliah\s*$/, 'Read: course '],
     ['Terbaca:', 'Read:'],
     [/(\d+) komponen penilaian/g, '$1 assessment components'],
