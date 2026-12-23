@@ -28,3 +28,8 @@ html body #header #mainNav > li.open > a .fa { color: #fff !important; }
 html body #header #mainNav > li > a::after { border-top-color: #5f9e3f !important; }
 html body #header #mainNav > li:hover > a::after,
 html body #header #mainNav > li.open > a::after { border-top-color: #fff !important; }
+
+/* Logo Zona Integritas di banner beranda: kartu krem lembut (tanpa efek neon) */
+html body .ipa-zi-badge{background:rgba(250,250,240,.95);border:1.5px solid rgba(242,183,5,.75);border-radius:14px;padding:8px 14px 6px;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+html body .ipa-zi-badge img{filter:none !important}
+@media (max-width:768px){html body .ipa-zi-badge{padding:5px 8px 4px;border-radius:10px}}
