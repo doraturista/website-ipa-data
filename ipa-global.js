@@ -57,6 +57,22 @@
     });
   }
 
+  // Versi EN: logo Zona Integritas di banner beranda diganti versi bahasa Inggris
+  function isEN() {
+    if (document.documentElement.lang === 'en') return true;
+    var nav = document.getElementById('mainNav');
+    return !!nav && /\bInformation\b/i.test(nav.textContent) && !/\bInformasi\b/i.test(nav.textContent);
+  }
+  var nZi = 0, tZi = setInterval(function () {
+    var a = document.getElementById('ipaZiBadge'), img = a && a.querySelector('img');
+    if (img && isEN()) {
+      img.src = 'https://doraturista.github.io/website-ipa-data/img/LogoZI-EN.png';
+      img.alt = 'Integrity Zone - Clean Service, Towards WBK/WBBM';
+      a.title = 'Integrity Zone';
+    }
+    if (img || ++nZi > 80) clearInterval(tZi);
+  }, 250);
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', jalankan);
   else jalankan();
 })();
