@@ -36,3 +36,5 @@ html body .ipa-zi-badge img{filter:none !important}
 
 /* Menu Informasi: tampilkan kembali Pengumuman, Berita, Agenda (tautan hasil skrip G ...Berita.dan.Kegiatan&k=...) */
 html body #mainNav ul.dropdown-menu a[href*="Berita.dan.Kegiatan&k="]{display:block !important}
+/* Berita Dan Kegiatan cukup di menu Informasi: sembunyikan item halaman yang ada di menu Layanan */
+html body #mainNav ul.dropdown-menu li:has(> a[href$="content=Berita.Dan.Kegiatan"]){display:none !important}
