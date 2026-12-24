@@ -911,7 +911,11 @@
   }
 
   /* ---------------- unduhan ---------------- */
-  function fname(ext, extra) { return ('Capaian_CPL_CPMK_' + (S.mk.kode || S.mk.nama || 'MK') + (extra ? '_' + extra : '')).replace(/[^\w\-]+/g, '_') + '.' + ext; }
+  // nama berkas unduhan: Capaian_CPL_CPMK_<kode>_<Nama-Mata-Kuliah>[_tambahan].ext
+  function fname(ext, extra) {
+    var part = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' dan ').replace(/[^A-Za-z0-9]+/g, ' ').trim(); };
+    var kode = part(S.mk.kode).replace(/\s+/g, ''), nama = part(S.mk.nama).replace(/\s+/g, '-'), ex = part(extra).replace(/\s+/g, '_');
+    return ['Capaian_CPL_CPMK', kode, nama].filter(Boolean).join('_') + (!kode && !nama ? '_MK' : '') + (ex ? '_' + ex : '') + '.' + ext; }
   function template() {
     var kats = ['Praktikum', 'Tugas', 'Kuis', 'Afektif', 'UTS', 'UAS', 'Proyek'];
     var aoa = [['Nama Kelas', ':', S.mk.ta || ''], ['Matakuliah', ':', S.mk.nama || ''], ['No', 'NIM', 'Nama'].concat(kats)];
