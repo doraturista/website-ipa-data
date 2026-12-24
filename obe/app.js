@@ -1050,7 +1050,7 @@
     var part = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' dan ').replace(/[^A-Za-z0-9]+/g, ' ').trim(); };
     var kode = part(S.mk.kode).replace(/\s+/g, ''), nama = part(S.mk.nama).replace(/\s+/g, '-'), ex = part(extra).replace(/\s+/g, '_');
     var kls = ex === 'format_nilai' ? '' : part(kelasOf(S.grade)).replace(/\s+/g, '');
-    return ['Capaian_CPL_CPMK', kode, nama].filter(Boolean).join('_') + (!kode && !nama ? '_MK' : '') + (kls ? '_' + kls : '') + (ex ? '_' + ex : '') + '.' + ext; }
+    return [window.OBE_LANG === 'en' ? 'PLO_CLO_Attainment' : 'Capaian_CPL_CPMK', kode, nama].filter(Boolean).join('_') + (!kode && !nama ? '_MK' : '') + (kls ? '_' + kls : '') + (ex ? '_' + ex : '') + '.' + ext; }
   function template() {
     var kats = ['Praktikum', 'Tugas', 'Kuis', 'Afektif', 'UTS', 'UAS', 'Proyek'];
     var aoa = [['Nama Kelas', ':', S.mk.ta || ''], ['Matakuliah', ':', S.mk.nama || ''], ['No', 'NIM', 'Nama'].concat(kats)];
@@ -1328,7 +1328,7 @@
   }
   $('#btnPHitung').onclick = function () { if (!P.files.length) return; pCompute(); pRender(); };
   $$('#pTabs button').forEach(function (b) { b.onclick = function () { $$('#pTabs button').forEach(function (x) { x.classList.toggle('on', x === b); }); ['pk', 'pm', 'px'].forEach(function (t) { $('#' + t).classList.toggle('hide', t !== b.dataset.t); }); if (b.dataset.t === 'pm') pSel(P.sel < 0 ? 0 : P.sel); }; });
-  function pName(ext, extra) { return ('Capaian_CPL_Prodi_' + ($('#pProdi').value || 'Prodi') + '_' + ($('#pTa').value || '') + (extra ? '_' + extra : '')).replace(/[^\w\-]+/g, '_').replace(/_+/g, '_') + '.' + ext; }
+  function pName(ext, extra) { return ((window.OBE_LANG === 'en' ? 'PLO_Attainment_Program_' : 'Capaian_CPL_Prodi_') + ($('#pProdi').value || 'Prodi') + '_' + ($('#pTa').value || '') + (extra ? '_' + extra : '')).replace(/[^\w\-]+/g, '_').replace(/_+/g, '_') + '.' + ext; }
   if ($('#btnPXlsx')) $('#btnPXlsx').onclick = function () {
     var R = P.res, wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['CPL', 'Deskripsi', 'Jumlah MK', 'Rata-rata', 'Mhs tercapai', 'Jumlah mhs', '% tuntas', 'Status']].concat(R.rc.map(function (r) { return [r.kode, r.desk, r.nmk, r1(r.avg), r.pass, r.n, r1(r.pct), r.ok ? 'Tercapai' : 'Belum tercapai']; }))), 'Rekap CPL Prodi');

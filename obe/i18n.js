@@ -314,12 +314,15 @@
     [/^Hal\. (\d+)\/(\d+)$/, 'Page $1/$2']
   ].map(function (p) { return [typeof p[0] === 'string' ? new RegExp(p[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g') : p[0], p[1]]; });
 
+  // istilah baku bahasa Inggris: CPL = PLO (Program Learning Outcome), CPMK = CLO (Course Learning Outcome)
+  var TERM = function (s) { return s.replace(/\bSub[\s\-\u2013]*CPMK\b/g, 'Sub-CLO').replace(/\bCPMK\b/g, 'CLO').replace(/\bCPL\b/g, 'PLO'); };
   function tr(s) {
     if (typeof s !== 'string' || !/[A-Za-z]/.test(s)) return s;
     var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), core = m[2].replace(/\s+/g, ' ');
-    if (Object.prototype.hasOwnProperty.call(DN, core)) return m[1] + DN[core] + m[3];
+    if (Object.prototype.hasOwnProperty.call(DN, core)) return m[1] + TERM(DN[core]) + m[3];
     var o = m[2];
     for (var i = 0; i < P.length; i++) { P[i][0].lastIndex = 0; if (P[i][0].test(o)) { P[i][0].lastIndex = 0; o = o.replace(P[i][0], P[i][1]); } }
+    o = TERM(o);
     return o === m[2] ? s : m[1] + o + m[3];
   }
   window.OBE_T = tr;
@@ -352,6 +355,7 @@
     var C0 = window.Chart;
     window.Chart = class extends C0 {
       constructor(el, cfg) {
+        try { if (Array.isArray(cfg.data.labels)) cfg.data.labels = cfg.data.labels.map(function (l) { return Array.isArray(l) ? l.map(tr) : tr(l); }); } catch (e) {}
         try { (cfg.data.datasets || []).forEach(function (d) { if (typeof d.label === 'string') d.label = d.label === 'Mahasiswa' ? 'Student' : d.label.replace(/^Batas tercapai/, 'Threshold').replace(/^Target \(/, 'Target ('), d.label = tr(d.label); }); } catch (e) {}
         super(el, cfg);
       }
