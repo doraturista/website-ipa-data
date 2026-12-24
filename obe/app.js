@@ -701,7 +701,7 @@
       });
       if (!best) throw new Error('Baris judul kolom (NIM / Nama) tidak ditemukan.');
       var meta = {};
-      best.aoa.slice(0, best.h).forEach(function (r) { var k = String(r[0] || '').trim(); var v = r.slice(1).map(function (x) { return String(x).trim(); }).filter(function (x) { return x && x !== ':'; }).join(' ').replace(/^:\s*/, ''); if (/kelas/i.test(k)) meta.kelas = v; else if (/mata\s*kuliah/i.test(k)) meta.mk = v; else if (/(tahun|semester|periode)/i.test(k)) meta.periode = v; });
+      best.aoa.slice(0, best.h).forEach(function (r) { var k = String(r[0] || '').trim(); var v = r.slice(1).map(function (x) { return String(x).trim(); }).filter(function (x) { return x && x !== ':'; }).join(' ').replace(/^:\s*/, ''); if (/^(kelas|class)\b/i.test(k)) meta.kelas = v; else if (/mata\s*kuliah/i.test(k)) meta.mk = v; else if (/(tahun|semester|periode)/i.test(k)) meta.periode = v; });
       var head = best.aoa[best.h].map(function (x) { return String(x).trim(); });
       var data = best.aoa.slice(best.h + 1).filter(function (r) { return String(r[best.ni >= 0 ? best.ni : best.na] || '').trim() !== '' && !/^(rata|jumlah|total|min|maks)/i.test(String(r[best.na] || '')); });
       var cols = [];
@@ -714,6 +714,8 @@
       });
       var mx = 0; data.forEach(function (r) { cols.forEach(function (c) { var v = num(r[c.ci]); if (v != null && v > mx) mx = v; }); });
       var scale = mx <= 1 ? 1 : mx <= 4 ? 4 : mx <= 10 ? 10 : 100;
+      // kolom "Kelas" per mahasiswa: dipakai bila semua baris sama
+      var kci = head.findIndex(function (x) { return /^(kelas|class|kls)$/i.test(x); }); if (kci >= 0) { var kv = data.map(function (r) { return String(r[kci] || '').trim(); }).filter(Boolean); if (kv.length && kv.every(function (x) { return x === kv[0]; })) meta.kelasKol = kv[0]; }
       var students = data.map(function (r) { var o = {nim: String(best.ni >= 0 ? r[best.ni] : '').trim(), nama: String(best.na >= 0 ? r[best.na] : '').trim(), v: {}}; cols.forEach(function (c) { o.v[c.ci] = num(r[c.ci]); }); return o; });
       return {file: file.name, sheet: best.sheet, cols: cols, students: students, scale: scale, meta: meta};
     });
@@ -911,11 +913,19 @@
   }
 
   /* ---------------- unduhan ---------------- */
-  // nama berkas unduhan: Capaian_CPL_CPMK_<kode>_<Nama-Mata-Kuliah>[_tambahan].ext
+  // kode kelas (A, B, A1, ...) dari kolom Kelas, baris "Kelas :" di berkas nilai, atau nama berkas nilai
+  function kelasKode(s, bebas) { s = String(s || '').trim(); if (!s) return '';
+    var m = /(?:^|[\s_\-.(])(?:kelas|kls|class)[\s_\-.:]*([A-Z]{1,2}\d{0,2})(?![A-Za-z0-9])/i.exec(s); if (m && !/^(fk|pend|s1|ipa)$/i.test(m[1])) return m[1].toUpperCase();
+    if (!bebas) return ''; var tk = s.split(/[\s_\-.]+/).filter(Boolean), t = tk[tk.length - 1] || ''; return /^[A-Z]{1,2}\d{0,2}$/i.test(t) && !/^\d/.test(t) ? t.toUpperCase() : ''; }
+  function kelasOf(g) { if (!g) return ''; var mt = g.meta || {}, k = kelasKode(mt.kelasKol, 1) || kelasKode(mt.kelas, 1); if (k) return k;
+    var f = String(g.file || '').replace(/\.[A-Za-z0-9]+$/, ''), sia = /kelas\s+(.+?)\s+(?:mata\s*kuliah|matakuliah|mk)\b/i.exec(f);
+    return sia ? kelasKode(sia[1], 1) : (kelasKode(f) || (/[_\s\-]([A-H]\d?)$/i.exec(f) || [])[1] || '').toUpperCase(); }
+  // nama berkas unduhan: Capaian_CPL_CPMK_<kode>_<Nama-Mata-Kuliah>[_<kelas>][_tambahan].ext
   function fname(ext, extra) {
     var part = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' dan ').replace(/[^A-Za-z0-9]+/g, ' ').trim(); };
     var kode = part(S.mk.kode).replace(/\s+/g, ''), nama = part(S.mk.nama).replace(/\s+/g, '-'), ex = part(extra).replace(/\s+/g, '_');
-    return ['Capaian_CPL_CPMK', kode, nama].filter(Boolean).join('_') + (!kode && !nama ? '_MK' : '') + (ex ? '_' + ex : '') + '.' + ext; }
+    var kls = ex === 'format_nilai' ? '' : part(kelasOf(S.grade)).replace(/\s+/g, '');
+    return ['Capaian_CPL_CPMK', kode, nama].filter(Boolean).join('_') + (!kode && !nama ? '_MK' : '') + (kls ? '_' + kls : '') + (ex ? '_' + ex : '') + '.' + ext; }
   function template() {
     var kats = ['Praktikum', 'Tugas', 'Kuis', 'Afektif', 'UTS', 'UAS', 'Proyek'];
     var aoa = [['Nama Kelas', ':', S.mk.ta || ''], ['Matakuliah', ':', S.mk.nama || ''], ['No', 'NIM', 'Nama'].concat(kats)];
