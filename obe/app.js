@@ -4,7 +4,10 @@
   'use strict';
   if (window.self !== window.top) {
     document.documentElement.classList.add('framed');
-    var lastH = 0; setInterval(function () { var h = 0; [].forEach.call(document.body.children, function (c) { if (c.tagName === 'SCRIPT' || getComputedStyle(c).position === 'fixed') return; var b = c.getBoundingClientRect().bottom + window.scrollY; if (b > h) h = b; }); h = Math.ceil(h + 24); if (Math.abs(h - lastH) > 4) { lastH = h; try { window.parent.postMessage({ipaKalkH: h}, '*'); } catch (e) {} } }, 400);
+    var lastH = 0, tinggi = function () { var h = 0; [].forEach.call(document.body.children, function (c) { if (c.tagName === 'SCRIPT' || getComputedStyle(c).position === 'fixed') return; var b = c.getBoundingClientRect().bottom + window.scrollY; if (b > h) h = b; }); return Math.ceil(h + 24); };
+    setInterval(function () { var h = tinggi(); if (Math.abs(h - lastH) > 4) { lastH = h; try { window.parent.postMessage({ipaKalkH: h}, '*'); } catch (e) {} } }, 400);
+    // gulir di dalam iframe tidak terlihat (iframe setinggi isinya): minta halaman induk yang menggulir ke posisi bagian ini
+    window.__gulir = function (el) { var h = tinggi(); lastH = h; window.scrollTo(0, 0); try { window.parent.postMessage({ipaKalkH: h, ipaKalkScroll: Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY))}, '*'); } catch (e) { el.scrollIntoView({behavior: 'smooth', block: 'start'}); } };
   }
   // muat ulang otomatis bila browser masih memakai versi lama
   try {
@@ -1105,10 +1108,11 @@
   }
 
   /* ---------------- navigasi & event ---------------- */
+  function gulir(el) { if (!el) return; if (window.__gulir) window.__gulir(el); else el.scrollIntoView({behavior: 'smooth', block: 'start'}); }
   function go(n) {
     $$('#steps .s').forEach(function (e) { var s = +e.dataset.s; e.classList.toggle('on', s === n); e.classList.toggle('done', s < n); });
     $('#stepCek').classList.toggle('hide', n < 2); $('#stepNilai').classList.toggle('hide', n < 3); $('#stepHasil').classList.toggle('hide', n < 4);
-    var t = {1: '#stepRps', 2: '#stepCek', 3: '#stepNilai', 4: '#stepHasil'}[n]; setTimeout(function () { $(t).scrollIntoView({behavior: 'smooth', block: 'start'}); }, 50);
+    var t = {1: '#stepRps', 2: '#stepCek', 3: '#stepNilai', 4: '#stepHasil'}[n]; setTimeout(function () { gulir($(t)); }, 60);
   }
   function msg(el, html, cls) { $(el).innerHTML = html ? '<div class="note ' + (cls || '') + '">' + html + '</div>' : ''; }
   function saveMk() { try { localStorage.setItem(LS, JSON.stringify({mk: S.mk, cpl: S.cpl, cpmk: S.cpmk, items: S.items, thr: S.thr, target: S.target, skema: S.skema})); } catch (e) {} }
@@ -1237,7 +1241,7 @@
     $$('#tblPM tr.click').forEach(function (tr) { tr.onclick = function () { pSel(+tr.dataset.i); }; });
     $('#tblPX').innerHTML = '<thead><tr><th>Mata kuliah</th><th class="r">SKS</th>' + R.cpls.map(function (c) { return '<th class="c">' + esc(c.kode) + '</th>'; }).join('') + '</tr></thead><tbody>' + P.files.map(function (f, fi) { return '<tr><td><b>' + esc(f.mk.nama) + '</b><div class="small">' + esc([f.mk.kode, f.mk.ta].filter(Boolean).join(' \u00b7 ')) + '</div></td><td class="r">' + esc(f.mk.sks) + '</td>' + R.cpls.map(function (c) { var m = R.mat[fi + '|' + c.kode]; if (!m) return '<td class="c small">-</td>'; var v = m.n / m.d; return '<td class="c"><span class="sc ' + (v >= thr ? 'ok' : 'no') + '">' + fmt(v) + '</span></td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
     $('#pMetode').innerHTML = pMetode();
-    pSel(0); $('#pHasil').classList.remove('hide'); setTimeout(function () { $('#pHasil').scrollIntoView({behavior: 'smooth'}); }, 50);
+    pSel(0); $('#pHasil').classList.remove('hide'); setTimeout(function () { gulir($('#pHasil')); }, 60);
   }
   function pMetode() { return '<b>Nilai CPL prodi seorang mahasiswa</b> = rata-rata tertimbang nilai CPL-nya dari semua mata kuliah yang mendukung CPL tersebut; bobotnya = SKS mata kuliah &times; bobot CPL di mata kuliah itu. <b>CPL prodi tercapai</b> bila rata-rata mahasiswa &ge; ' + P.res.thr + ' dan sedikitnya ' + P.res.target + '% mahasiswa mencapai batas tersebut. Mahasiswa dicocokkan antar mata kuliah melalui NIM.'; }
   function pSel(i) {

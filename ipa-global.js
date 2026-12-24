@@ -75,4 +75,13 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', jalankan);
   else jalankan();
+
+  // Kalkulator (iframe): sesuaikan tinggi lalu gulir halaman ke bagian yang diminta (mis. Hasil setelah "Hitung capaian")
+  window.addEventListener('message', function (e) {
+    var d = e.data; if (!d || typeof d.ipaKalkScroll !== 'number' || !/github\.io$/.test((e.origin || '').replace(/^https?:\/\//, ''))) return;
+    var f = document.querySelector('#ipa-kalk iframe'); if (!f) return;
+    if (d.ipaKalkH) f.style.height = (d.ipaKalkH + 20) + 'px';
+    var nav = document.querySelector('#mainNav, nav.navbar, header'), off = nav && getComputedStyle(nav).position.match(/fixed|sticky/) ? nav.offsetHeight + 12 : 12;
+    window.scrollTo({top: Math.max(0, f.getBoundingClientRect().top + window.pageYOffset + d.ipaKalkScroll - off), behavior: 'smooth'});
+  });
 })();
