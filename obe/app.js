@@ -93,11 +93,16 @@
     });
   }
   /* ---------------- baca PDF ---------------- */
-  function pdfRows(buf) {
+  function pdfRows(buf, prog) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    var PDF;
     return pdfjsLib.getDocument({data: buf}).promise.then(function (pdf) {
-      var ps = []; for (var p = 1; p <= pdf.numPages; p++) ps.push(pdf.getPage(p).then(function (pg) { return Promise.all([pg.getTextContent(), pageRules(pg).catch(function () { return {V: [], H: []}; })]); }));
+      PDF = pdf; var ps = []; for (var p = 1; p <= pdf.numPages; p++) ps.push(pdf.getPage(p).then(function (pg) { return Promise.all([pg.getTextContent(), pageRules(pg).catch(function () { return {V: [], H: [], F: []}; })]); }));
       return Promise.all(ps);
+    }).then(function (pages) {
+      // PDF tanpa lapisan teks (mis. "Microsoft Print to PDF": huruf menjadi gambar garis) -> baca dengan OCR
+      var kosong = pages.filter(function (x) { return x[0].items.map(function (i) { return i.str; }).join('').replace(/\s+/g, '').length < 40; }).length;
+      return kosong >= Math.max(1, pages.length * 0.5) ? ocrPages(PDF, pages, prog) : pages;
     }).then(function (pages) {
       var rows = [], text = [], plines = [], rules = pages.map(function (x) { return x[1]; });
       pages.forEach(function (pgc, pi) { var tc = pgc[0];
@@ -117,10 +122,43 @@
     });
   }
 
+  // OCR (Tesseract.js, dimuat hanya bila perlu): kata-kata dirangkai menjadi frasa per baris, posisi dikembalikan ke koordinat PDF
+  function loadJs(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error('pustaka OCR tidak dapat dimuat (periksa koneksi internet)')); }; document.head.appendChild(s); }); }
+  function ocrPages(pdf, pages, prog) {
+    var say = prog || function () {}, worker;
+    say('PDF ini tidak berisi teks (huruf berupa gambar), dibaca dengan OCR ...');
+    return (window.Tesseract ? Promise.resolve() : loadJs('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js')).then(function () {
+      return Tesseract.createWorker('ind+eng', 1);
+    }).then(function (w) {
+      worker = w; var chain = Promise.resolve();
+      pages.forEach(function (pg0, pi) { chain = chain.then(function () {
+        say('OCR halaman ' + (pi + 1) + ' dari ' + pages.length + ' ...');
+        return pdf.getPage(pi + 1).then(function (page) {
+          var vp = page.getViewport({scale: 2.4}), cv = document.createElement('canvas'); cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
+          var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+          return page.render({canvasContext: cx, viewport: vp}).promise.then(function () { return worker.recognize(cv); }).then(function (r) {
+            var items = [];
+            (r.data.lines || []).forEach(function (ln) {
+              var ws = (ln.words || []).filter(function (wd) { var t = (wd.text || '').trim(); return t && wd.confidence > 25 && !/^[|\[\]{}_\u2014\u2013-]+$/.test(t); }).sort(function (a, b) { return a.bbox.x0 - b.bbox.x0; });
+              if (!ws.length) return; var hgt = Math.max(8, ln.bbox.y1 - ln.bbox.y0), grp = [];
+              ws.forEach(function (wd) { var g = grp[grp.length - 1]; if (g && wd.bbox.x0 - g.x1 < hgt * 0.9) { g.s += ' ' + wd.text; g.x1 = wd.bbox.x1; } else grp.push({s: wd.text, x0: wd.bbox.x0, x1: wd.bbox.x1}); });
+              var by = ln.baseline && ln.baseline.y0 ? (ln.baseline.y0 + ln.baseline.y1) / 2 : ln.bbox.y1;
+              grp.forEach(function (g) { var p0 = vp.convertToPdfPoint(g.x0, by), p1 = vp.convertToPdfPoint(g.x1, by); items.push({str: g.s, width: Math.abs(p1[0] - p0[0]), transform: [1, 0, 0, 1, Math.min(p0[0], p1[0]), p0[1]]}); });
+            });
+            pg0[0] = {items: items};
+            // garis pendek berasal dari bentuk huruf (outline), bukan garis tabel
+            var R = pg0[1] || {}; R.V = (R.V || []).filter(function (v) { return v.y2 - v.y1 >= 14; }); R.H = (R.H || []).filter(function (h) { return h.x2 - h.x1 >= 14; }); pg0[1] = R;
+            cv.width = cv.height = 0;
+          });
+        });
+      }); });
+      return chain.then(function () { return worker.terminate(); }).then(function () { return pages; });
+    });
+  }
   // garis tabel pada halaman PDF (untuk batas kolom & baris)
   function pageRules(pg) {
     return pg.getOperatorList().then(function (ol) {
-      var O = pdfjsLib.OPS, st = [], m = [1, 0, 0, 1, 0, 0], V = [], H = [], F = [], fc = null, pr = [];
+      var O = pdfjsLib.OPS, st = [], m = [1, 0, 0, 1, 0, 0], V = [], H = [], F = [], fc = null, pr = [], pb = null;
       // kotak berwarna (sel diarsir): warna isi aktif + persegi pada path terakhir
       var rgb = function (a) { if (typeof a[0] === 'string') { var h = a[0].replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; } return [a[0], a[1], a[2]].map(function (v) { return v <= 1 && a[0] <= 1 && a[1] <= 1 && a[2] <= 1 ? Math.round(v * 255) : v; }); };
       var FILLS = [O.fill, O.eoFill, O.fillStroke, O.eoFillStroke, O.closeFillStroke, O.closeEOFillStroke];
@@ -132,16 +170,18 @@
         if (fn === O.save) st.push([m.slice(), fc]); else if (fn === O.restore) { var sv = st.pop(); if (sv) { m = sv[0]; fc = sv[1]; } }
         else if (fn === O.setFillRGBColor) { try { fc = rgb(a); } catch (e) { fc = null; } }
         else if (fn === O.setFillGray) fc = [a[0] * 255, a[0] * 255, a[0] * 255];
-        else if (FILLS.indexOf(fn) >= 0) { if (fc && !(fc[0] > 235 && fc[1] > 235 && fc[2] > 235)) pr.forEach(function (r) { if (r.x2 - r.x1 > 3 && r.y2 - r.y1 > 3) F.push({x1: r.x1, x2: r.x2, y1: r.y1, y2: r.y2, c: fc.map(Math.round).join(',')}); }); pr = []; }
+        else if (FILLS.indexOf(fn) >= 0) { if (fc && pb && Math.max.apply(null, fc) - Math.min.apply(null, fc) > 40 && pb.x2 - pb.x1 > 3 && pb.y2 - pb.y1 > 3 && pb.x2 - pb.x1 < 60 && pb.y2 - pb.y1 < 60 && !pr.length) F.push({x1: pb.x1, x2: pb.x2, y1: pb.y1, y2: pb.y2, c: fc.map(Math.round).join(',')});
+          if (fc && !(fc[0] > 235 && fc[1] > 235 && fc[2] > 235)) pr.forEach(function (r) { if (r.x2 - r.x1 > 3 && r.y2 - r.y1 > 3) F.push({x1: r.x1, x2: r.x2, y1: r.y1, y2: r.y2, c: fc.map(Math.round).join(',')}); }); pr = []; }
         else if (fn === O.transform) m = mul(m, a);
         else if (fn === O.constructPath) {
-          var ops = a[0], c = a[1], k = 0, cx = 0, cy = 0; pr = [];
+          var ops = a[0], c = a[1], k = 0, cx = 0, cy = 0; pr = []; pb = null;
+          var addPt = function (x, y) { var q = tp(x, y); if (!pb) pb = {x1: q[0], x2: q[0], y1: q[1], y2: q[1]}; else { pb.x1 = Math.min(pb.x1, q[0]); pb.x2 = Math.max(pb.x2, q[0]); pb.y1 = Math.min(pb.y1, q[1]); pb.y2 = Math.max(pb.y2, q[1]); } };
           for (var j = 0; j < ops.length; j++) {
             var op = ops[j];
             if (op === O.rectangle) { var x = c[k++], y = c[k++], w = c[k++], h = c[k++], q1 = tp(x, y), q2 = tp(x + w, y + h); pr.push({x1: Math.min(q1[0], q2[0]), x2: Math.max(q1[0], q2[0]), y1: Math.min(q1[1], q2[1]), y2: Math.max(q1[1], q2[1])}); seg(q1, [q2[0], q1[1]]); seg(q1, [q1[0], q2[1]]); seg([q2[0], q1[1]], q2); seg([q1[0], q2[1]], q2); }
-            else if (op === O.moveTo) { cx = c[k++]; cy = c[k++]; }
-            else if (op === O.lineTo) { var nx = c[k++], ny = c[k++]; seg(tp(cx, cy), tp(nx, ny)); cx = nx; cy = ny; }
-            else if (op === O.curveTo) k += 6; else if (op === O.curveTo2 || op === O.curveTo3) k += 4;
+            else if (op === O.moveTo) { cx = c[k++]; cy = c[k++]; addPt(cx, cy); }
+            else if (op === O.lineTo) { var nx = c[k++], ny = c[k++]; seg(tp(cx, cy), tp(nx, ny)); cx = nx; cy = ny; addPt(cx, cy); }
+            else if (op === O.curveTo) { addPt(c[k + 4], c[k + 5]); cx = c[k + 4]; cy = c[k + 5]; k += 6; } else if (op === O.curveTo2 || op === O.curveTo3) { addPt(c[k + 2], c[k + 3]); cx = c[k + 2]; cy = c[k + 3]; k += 4; }
           }
         }
       }
@@ -198,7 +238,7 @@
   }
   /* ---------------- pengurai RPS ---------------- */
   var NOT_NAME = /^(koordinator|ka\.?\s*prodi|ketua|kaprodi|tanda\s*tangan|nama\s*terang|dosen\s*pengembang|dosen\s*pengampu|otorisasi|pengesahan|mengetahui|menyetujui|study\s*program|course\s*coordinator|coordinator|head\s+of|lecturers?\b|lecture\s*point|authori[sz]ation|-|—)/i;
-  function namaDosen(t) { var nm = []; String(t || '').split(/[\(\[]\s*NIP[^\)\]]*[\)\]]|\n|;|(?:^|\s)\d+\.\s/i).map(function (x) { return x.trim().replace(/^\d+\.\s*/, '').replace(/^[\-,:]+|[\-,]+$/g, '').trim(); }).forEach(function (x) { if (x.length > 3 && !NOT_NAME.test(x) && /[a-z]/i.test(x) && nm.indexOf(x) < 0) nm.push(x); }); return nm.join('; '); }
+  function namaDosen(t) { t = String(t || '').replace(/,(\s*,)+/g, ','); var nm = []; String(t || '').split(/[\(\[]\s*NIP[^\)\]]*[\)\]]|\n|;|(?:^|\s)\d+\.\s/i).map(function (x) { return x.trim().replace(/^\d+\.\s*/, '').replace(/^[\-,:]+|[\-,]+$/g, '').trim(); }).forEach(function (x) { if (x.length > 3 && !NOT_NAME.test(x) && /[a-z]/i.test(x) && nm.indexOf(x) < 0) nm.push(x); }); return nm.join('; '); }
   // label RPS berbahasa Inggris -> padanan Indonesia (dicocokkan untuk satu sel / satu potong teks PDF utuh)
   var EN_LBL = [
     [/^(Courses?|Course\s*Name|Course\s*\(MK\)|Course\s*Title)$/i, 'Mata Kuliah (MK)'], [/^(Course\s*)?Code$/i, 'Kode'], [/^(Course\s*(Cluster|Group|Family)|Group\s*Courses?)$/i, 'Rumpun MK'],
@@ -573,7 +613,7 @@
       });
       // sel yang hanya diwarnai (tanpa centang): warnanya beda dari warna sel label CPMK
       var fAt = function (p, x, y) { var F = (R && R[p] && R[p].F) || []; var hit = F.filter(function (r) { return x >= r.x1 && x <= r.x2 && y >= r.y1 && y <= r.y2 && r.x2 - r.x1 < 160 && r.y2 - r.y1 < 70; }); return hit.length ? hit[hit.length - 1].c : ''; };
-      labs.forEach(function (lb) { var lc = fAt(lb.p, lb.x - 3, lb.y + 3); cols.forEach(function (col) { if (map[lb.n] && map[lb.n][col.k] != null) return; var cc = fAt(lb.p, col.c, lb.y + 3); if (cc && cc !== lc) addMap(map, lb.n, col.k, '\u2713'); }); });
+      labs.forEach(function (lb) { var lc = fAt(lb.p, lb.x - 3, lb.y + 3); cols.forEach(function (col) { if (map[lb.n] && map[lb.n][col.k] != null) return; var cc = fAt(lb.p, col.c, lb.y + 3) || fAt(lb.p, col.c, lb.y + 6) || fAt(lb.p, col.c, lb.y); if (cc && cc !== lc) addMap(map, lb.n, col.k, '\u2713'); }); });
     });
     return map;
   }
@@ -1070,7 +1110,7 @@
   drop('#dropRps', '#fileRps', function (f) {
     msg('#rpsMsg', '<span class="spin"></span> Membaca ' + esc(f.name) + ' ...');
     var isPdf = /\.pdf$/i.test(f.name);
-    f.arrayBuffer().then(function (b) { return isPdf ? pdfRows(b) : docxRows(b); }).then(function (d) {
+    f.arrayBuffer().then(function (b) { return isPdf ? pdfRows(b, function (t) { msg('#rpsMsg', '<span class="spin"></span> ' + esc(f.name) + ': ' + esc(t)); }) : docxRows(b); }).then(function (d) {
       var p = parseRps(d);
       var info = [p.mk.nama ? 'mata kuliah <b>' + esc(p.mk.nama) + '</b>' : null, p.cpl.length + ' CPL', p.cpmk.length + ' CPMK', p.items.length + ' komponen penilaian'].filter(Boolean).join(', ');
       msg('#rpsMsg', '<i class="fa fa-check"></i> Terbaca: ' + info + '.' + (isPdf ? ' (Dari PDF: periksa lebih teliti.)' : '') + (!p.cpmk.length || !p.items.length ? ' Beberapa bagian tidak terbaca; lengkapi di langkah 2.' : ''), p.cpmk.length && p.items.length ? 'g' : '');
