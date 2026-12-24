@@ -52,7 +52,13 @@
       var W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
       var body = doc.getElementsByTagNameNS(W, 'body')[0];
       var rows = [], text = [];
-      function ptext(p) { var t = ''; var rs = p.getElementsByTagNameNS(W, '*'); for (var i = 0; i < rs.length; i++) { var n = rs[i]; if (n.localName === 't') t += n.textContent; else if (n.localName === 'tab') t += ' '; else if (n.localName === 'br') t += '\n'; } return t; }
+      // simbol Word (Insert > Symbol): centang dari font Symbol/Wingdings
+      function symChar(n) { var f = (n.getAttributeNS(W, 'font') || '').toLowerCase(), c = (n.getAttributeNS(W, 'char') || '').toUpperCase().replace(/^F0/, '');
+        if (/^symbol/.test(f)) return c === 'D6' ? '\u221a' : '';
+        if (/wingdings\s*2/.test(f)) return {'50': '\u2713', '52': '\u2611', '4F': 'x', '54': 'x'}[c] || '';
+        if (/wingdings/.test(f)) return {'FC': '\u2713', 'FE': '\u2611', 'FB': 'x', 'FD': 'x', '6C': '\u25cf'}[c] || '';
+        return ''; }
+      function ptext(p) { var t = ''; var rs = p.getElementsByTagNameNS(W, '*'); for (var i = 0; i < rs.length; i++) { var n = rs[i]; if (n.localName === 't') t += n.textContent; else if (n.localName === 'tab') t += ' '; else if (n.localName === 'sym') t += symChar(n); else if (n.localName === 'br') t += '\n'; } return t; }
       function ctext(c) { var ps = c.getElementsByTagNameNS(W, 'p'); var out = []; for (var i = 0; i < ps.length; i++) { var t = ptext(ps[i]).trim(); if (t) out.push(t); } return out.join('\n'); }
       function walkTbl(tbl) {
         for (var i = 0; i < tbl.childNodes.length; i++) {
@@ -66,6 +72,11 @@
           cells.raw = raw;
           var c2 = cells.filter(function (x) { return x !== ''; });
           if (c2.length) { rows.push(cells); text.push(c2.join(' | ')); }
+          // tabel bersarang di dalam sel (mis. Peta CPL-CPMK): baca sebagai baris tersendiri agar posisi kolom tetap
+          for (var k = 0; k < tr.childNodes.length; k++) {
+            var tc2 = tr.childNodes[k]; if (tc2.localName !== 'tc') continue;
+            for (var q = 0; q < tc2.childNodes.length; q++) if (tc2.childNodes[q].localName === 'tbl') walkTbl(tc2.childNodes[q]);
+          }
         }
       }
       for (var i = 0; i < body.childNodes.length; i++) {
@@ -146,7 +157,7 @@
       }
       if (!hdr || (ln.p === hdr.p && ln.y >= hdr.y)) return;
       var ft = ln.its[0].s.trim();
-      if (/^(TM\s*=|Daftar\s+(Pustaka|Referensi)|Rencana\s+Tugas|Catatan\b|PEMETAAN|Pemetaan|Peta\s+CPL|Rekapitulasi|Rekap\b)/i.test(ft)) { stop = true; return; }
+      if (/^(TM\s*=|Total\s+(bobot|nilai|penilaian)|Jumlah\s+(bobot|total|nilai)|Lampiran\b|Daftar\s+(Pustaka|Referensi)|Rencana\s+Tugas|Catatan\b|PEMETAAN|Pemetaan|Peta\s+CPL|Rekapitulasi|Rekap\b)/i.test(ft)) { stop = true; return; }
       if (!cols) {
         var bx = vAt(ln.p, ln.y); if (bx.length < 5) return;
         var at = function (t) { return colOf(bx, t.x + t.w / 2); }, f = function (re) { var t = hdr.its.filter(function (i) { return re.test(i.s.trim()); })[0]; return t ? at(t) : -1; };
@@ -165,7 +176,7 @@
     var sx = (bx[cols.iSub] + bx[cols.iSub + 1]) / 2, subT = {};
     groups.forEach(function (g) { g.lines.forEach(function (ln) { var sk = ln.p + ':' + band(ln.p, ln.y, sx); g.sk = g.sk || []; if (g.sk.indexOf(sk) < 0) g.sk.push(sk); ln.its.forEach(function (t) { if (colOf(bx, t.x) === cols.iSub) (subT[sk] = subT[sk] || []).push(t.s.trim()); }); }); });
     groups.forEach(function (g) {
-      var wk = null; g.lines.forEach(function (ln) { ln.its.forEach(function (t) { if (!wk && colOf(bx, t.x) === cols.iMg && WK.test(t.s.trim().replace(/[\u25cf\u2022\u25aa]+$/, '').trim())) wk = t.s.trim().replace(/[\u25cf\u2022\u25aa]+$/, '').trim(); }); });
+      var wk = null; g.lines.forEach(function (ln) { ln.its.forEach(function (t) { if (!wk && colOf(bx, t.x) === cols.iMg && WK.test(t.s.trim().replace(/[.\u25cf\u2022\u25aa]+$/, '').trim())) wk = t.s.trim().replace(/[.\u25cf\u2022\u25aa]+$/, '').trim(); }); });
       if (wk) { flush(); cur = {wk: wk, c: {}, sks: []}; }
       if (!cur) return;
       g.sk.forEach(function (k) { if (cur.sks.indexOf(k) < 0) { cur.sks.push(k); (cur.c.sub = cur.c.sub || []).push.apply(cur.c.sub, subT[k] || []); } });
@@ -175,9 +186,13 @@
     return out;
   }
   /* ---------------- pengurai RPS ---------------- */
-  var NOT_NAME = /^(koordinator|ka\.?\s*prodi|ketua|kaprodi|tanda\s*tangan|nama\s*terang|dosen\s*pengembang|-|—)/i;
+  var NOT_NAME = /^(koordinator|ka\.?\s*prodi|ketua|kaprodi|tanda\s*tangan|nama\s*terang|dosen\s*pengembang|dosen\s*pengampu|otorisasi|pengesahan|mengetahui|menyetujui|study\s*program|course\s*coordinator|coordinator|head\s+of|lecturers?\b|lecture\s*point|authori[sz]ation|-|—)/i;
   function namaDosen(t) { var nm = []; String(t || '').split(/[\(\[]\s*NIP[^\)\]]*[\)\]]|\n|;|(?:^|\s)\d+\.\s/i).map(function (x) { return x.trim().replace(/^\d+\.\s*/, '').replace(/^[\-,:]+|[\-,]+$/g, '').trim(); }).forEach(function (x) { if (x.length > 3 && !NOT_NAME.test(x) && /[a-z]/i.test(x) && nm.indexOf(x) < 0) nm.push(x); }); return nm.join('; '); }
   function parseRps(d) {
+    // ejaan "CP MK 1" / "CP-MK 1" disamakan menjadi "CPMK 1"
+    var fixCP = function (s) { return typeof s === 'string' ? s.replace(/\bCP[ \t\-\u2013]+MK\b/gi, 'CPMK') : s; };
+    (d.rows || []).forEach(function (r) { for (var z = 0; z < r.length; z++) r[z] = fixCP(r[z]); if (r.raw) for (z = 0; z < r.raw.length; z++) r.raw[z] = fixCP(r.raw[z]); });
+    if (d.text) d.text = fixCP(d.text);
     var rows = d.rows, text = d.text, mk = {}, cpl = [], cpmk = [], items = [], cplSeen = {}, cpmkByN = {};
     // identitas
     for (var i = 0; i < rows.length - 1; i++) {
@@ -217,14 +232,19 @@
     if (mf) mk.fakultas = 'Fakultas ' + titleCase(mf[1]).replace(/\bDan\b/g, 'dan');
     var mp = /PROGRAM\s+STUDI\s+(?:S1\s+|SARJANA\s+)?([A-Za-z][A-Za-z &]+?)(?=\s*(?:\||\n|KODE|No\.|Kode|FAKULTAS|$))/i.exec(text);
     if (mp) mk.prodi = titleCase(mp[1]); else { mp = /([A-Z][A-Z ]+?)\s+STUDY\s+PROGRAM/.exec(text); if (mp) mk.prodi = titleCase(mp[1].replace(/^.*(EDUCATION|FACULTY)\s+/, '') ); }
+    var priOf = function (s) { s = (s || '').trim(); return /^tim\s*(dosen|pengampu|pengajar)|team\s*teaching|teaching\s*team|lecture\s*points?\b.*team/i.test(s) ? 3 : /dosen\s*pengampu|^pengampu|lecturer/i.test(s) ? 2 : /dosen\s*pengembang|koordinator\s*mata\s*kuliah|course\s*coordinator/i.test(s) ? 1 : 0; };
     rows.forEach(function (r, ri) {
-      var j = r.join(' | ');
-      var lab0 = (r[0] || '').trim(), pri = /dosen\s*pengampu|^pengampu|lecturer/i.test(lab0) ? 2 : /dosen\s*pengembang|koordinator\s*mata\s*kuliah|course\s*coordinator/i.test(lab0) ? 1 : 0;
+      var lab0 = (r[0] || '').trim(), pri = priOf(lab0);
       if (pri && pri > (mk._dp || 0)) {
         var cand = r.slice(1).filter(Boolean).map(function (x) { return x.replace(/^:\s*/, ''); }).filter(function (x) { return x && x !== ':'; })[0] || (rows[ri + 1] || []).filter(Boolean)[0];
         var dn = namaDosen(cand); if (dn) { mk.dosen = dn; mk._dp = pri; }
+        else if (rows[ri + 1]) { var rw = r.raw || r, nx = rows[ri + 1].raw || rows[ri + 1]; if (nx.length === rw.length) { dn = namaDosen(nx[rw.indexOf(r[0])] || ''); if (dn) { mk.dosen = dn; mk._dp = pri; } } }
       }
+      // tabel otorisasi: judul di satu baris (Dosen Pengampu | Koordinator | Ketua Prodi), nama di baris bawahnya pada kolom yang sama
+      var rw2 = r.raw || r, nx2 = rows[ri + 1] && (rows[ri + 1].raw || rows[ri + 1]);
+      if (nx2 && nx2.length === rw2.length) rw2.forEach(function (cell, ci) { if (!ci || (cell || '').trim().length > 40) return; var p2 = priOf(cell); if (!p2 || p2 <= (mk._dp || 0)) return; var dn3 = namaDosen(nx2[ci] || ''); if (dn3 && !priOf(nx2[ci])) { mk.dosen = dn3; mk._dp = p2; } });
     });
+    if (d.lines) { var pdn = pdfDosen(d.lines, d.rules); if (pdn) mk.dosen = pdn; }
     // CPL & CPMK
     var lastCm = null;
     rows.forEach(function (r) {
@@ -268,8 +288,12 @@
     });
     // format lama: S/P/KU/KK pada baris Capaian Pembelajaran
     if (!cpl.length) {
+      var inCP = false;
       rows.forEach(function (r) {
-        if (!/(capaian|learning\s*outcome|\bCP\b)/i.test(r[0] || '')) return;
+        // bagian CP bisa berupa sel gabungan: baris lanjutan (Ranah Sikap/Pengetahuan/...) kolom pertamanya kosong
+        var r0 = (r[0] || '').trim();
+        if (/(capaian|learning\s*outcome|\bCP\b)/i.test(r0)) inCP = true; else if (r0) inCP = false;
+        if (!inCP || /Mata\s*Kuliah|CPMK/i.test(r.slice(1, 2).join(' '))) return;
         r.slice(1).forEach(function (cell) {
           var parts = (cell || '').split(/(?=(?:^|\s)(?:S|P|KU|KK)\d{1,2}\s*[:.]?\s+[A-Z])/);
           parts.forEach(function (p) { var m = /^\s*((?:S|P|KU|KK)\d{1,2})\s*[:.]?\s+(.{15,})/s.exec(p); if (m && !cplSeen[m[1]]) { cplSeen[m[1]] = 1; cpl.push({kode: m[1], desk: clean(m[2])}); } });
@@ -299,9 +323,13 @@
     Object.keys(pm).forEach(function (n) { var c = cpmkByN[+n]; if (!c) return; c.cpl = Object.keys(pm[n]); c.cw = pm[n]; });
     // komponen penilaian per minggu
     var wrows = d.lines ? ((d.rules && pdfWeekR(d.lines, d.rules)) || []) : []; if (d.lines && !wrows.length) wrows = pdfWeek(d.lines); var rek = rekapBobot(text), weeks = [];
+    // DOCX: kolom bobot dari baris judul ("Bobot (%)") yang jumlah selnya sama; angka di kolom Referensi bukan bobot
+    var bobCol = {}; if (!wrows.length) rows.forEach(function (r0) { var r = r0.raw || r0; if (r.length < 4 || /^\s*\d/.test(r[0] || '')) return; var bi = -1; r.forEach(function (x, ci) { if (/^\s*(Bobot|Weight)\b/i.test(x || '') && !/sks/i.test(x)) bi = ci; }); if (bi > 0 && bobCol[r.length] == null) bobCol[r.length] = bi; });
     (wrows.length ? wrows : rows).forEach(function (r) {
       var c0 = (r[0] || '').trim().replace(/[\u25cf\u2022\u25aa\s]+$/, ''); var wk = /^(\d{1,2})(?:\s*[-\u2013,&]\s*(\d{1,2}))?$/.exec(c0); if (!wk) return;
-      var last = null; for (var q = r.length - 1; q > 0; q--) { var t = (r[q] || '').trim(); var m = /^(\d+(?:[.,]\d+)?)\s*%$/.exec(t) || (q === r.length - 1 ? /^(\d+(?:[.,]\d+)?)$/.exec(t) : null); if (m) { last = parseFloat(m[1].replace(',', '.')); break; } }
+      var rr = r.raw || r, last = null, bi = wrows.length ? null : bobCol[rr.length];
+      if (bi != null) { var mb = /^(\d+(?:[.,]\d+)?)\s*%?$/.exec((rr[bi] || '').trim()); if (mb) last = parseFloat(mb[1].replace(',', '.')); }
+      else for (var q = r.length - 1; q > 0; q--) { var t = (r[q] || '').trim(); var m = /^(\d+(?:[.,]\d+)?)\s*%$/.exec(t) || (q === r.length - 1 ? /^(\d+(?:[.,]\d+)?)$/.exec(t) : null); if (m) { last = parseFloat(m[1].replace(',', '.')); break; } }
       if (!rek && (last == null || last <= 0 || last > 100)) return;
       var refTxt = r.slice(1, 3).join(' ');
       var refs = [];
@@ -316,7 +344,7 @@
       }
       var cand = r.slice(2);
       var full = cand.filter(function (x) { return /^\s*(Tes|Non[\s-]*tes|Teknik|Bentuk)\s*:/i.test(x); })[0] || cand.filter(function (x) { return /Kriteria\s*:/i.test(x); })[0] || cand.filter(function (x) { return /(kuis|quiz|tugas|laporan|praktikum|presentasi|proyek|project|rancangan|memo|lembar|observasi|sikap|ujian|UTS|UAS|esai|makalah|seminar|kinerja)/i.test(x); })[0] || '';
-      var tek = ''; for (q = 1; q < r.length; q++) { var tt = r[q] || ''; var mt = /(Tes[^.;]*|Non[\s-]*tes[^.;]*|Kuis[^.;]*|Tugas[^.;]*|Laporan[^.;]*|Presentasi[^.;]*|Proyek[^.;]*|Praktikum[^.;]*|UTS|UAS|Ujian[^.;]*)/i.exec(tt); if (mt && q > 1) { tek = mt[1].trim().slice(0, 45); break; } }
+      var tek = ''; for (var q = 1; q < r.length; q++) { var tt = r[q] || ''; var mt = /(Tes[^.;]*|Non[\s-]*tes[^.;]*|Kuis[^.;]*|Tugas[^.;]*|Laporan[^.;]*|Presentasi[^.;]*|Proyek[^.;]*|Praktikum[^.;]*|UTS|UAS|Ujian[^.;]*)/i.exec(tt); if (mt && q > 1) { tek = mt[1].trim().slice(0, 45); break; } }
       if (full) tek = full.split(/\.\s|Kriteria/i)[0].replace(/\s+/g, ' ').trim().slice(0, 50);
       var bk = /Teknik\s*:[^;]*;\s*Bentuk(?:\s+Penilaian)?\s*:\s*([^;]+)/i.exec(wrows.length ? (r[2] || '') : r.slice(2).join(' ')); if (bk) tek = clean(bk[1]).slice(0, 50);
       tek = tek.replace(/\s*Bentuk\s+Penilaian\s*$/i, '');
@@ -379,8 +407,8 @@
       }
       if (!cols) return;
       if (hdr && ln.p === hdr.p && ln.y >= hdr.y) return;
-      var first = ln.its[0], ft = first.s.trim().replace(/[\u25cf\u2022\u25aa]+$/, '').trim();
-      if (/^(TM\s*=|Daftar\s+(Pustaka|Referensi)|Rencana\s+Tugas|Catatan\b|PEMETAAN|Pemetaan|Peta\s+CPL|Rekapitulasi|Rekap\b)/i.test(ft)) { flush(); cols = null; return; }
+      var first = ln.its[0], ft = first.s.trim().replace(/[.\u25cf\u2022\u25aa]+$/, '').trim();
+      if (/^(TM\s*=|Total\s+(bobot|nilai|penilaian)|Jumlah\s+(bobot|total|nilai)|Lampiran\b|Daftar\s+(Pustaka|Referensi)|Rencana\s+Tugas|Catatan\b|PEMETAAN|Pemetaan|Peta\s+CPL|Rekapitulasi|Rekap\b)/i.test(ft)) { flush(); cols = null; return; }
       if (colOf(first.x) === cols.iMg && WK.test(ft)) {
         var nc = {wk: ft, lines: [ln.its.slice(1)]};
         // nomor minggu di tengah sel: baris di atasnya (sejak angka bobot terakhir) milik minggu baru
@@ -409,8 +437,13 @@
         var v = h.v.join(' ').replace(/\s+/g, ' ').trim(); if (!v) return;
         if (/^(kode|code)\b/i.test(h.s.trim()) && !/dokumen/i.test(h.s)) { if (/\d{3,}/.test(v)) mk.kode = v.replace(/\s+/g, ''); }
         else if (/mata\s*kuliah|course|nama/i.test(h.s) && !/rumpun|rumpen|syarat/i.test(h.s)) mk.nama = v;
-        else if (/sks|bobot|credit/i.test(h.s)) { var t = 0, re = /(\d+)\s*\)?\s*(sks|kredit|credits?)/gi, m; while ((m = re.exec(v))) t += +m[1]; if (!t) { (v.match(/\b\d\b/g) || []).slice(0, 3).forEach(function (x) { t += +x; }); } if (t && t <= 12) mk.sks = String(t); }
-        else if (/semester/i.test(h.s)) { var sv = v.split(/[\s\/(]/)[0].toUpperCase(); if (ROM[sv]) mk.semester = ROM[sv]; else if (/^\d{1,2}$/.test(sv)) mk.semester = +sv; }
+        else if (/sks|bobot|credit/i.test(h.s)) {
+          // total berdiri sendiri ("3 sks") diutamakan; rincian "T = 2 sks; P = 1 sks" dijumlahkan hanya bila total tidak ada
+          var t = 0, tot = 0, re = /(\d+)\s*\)?\s*(sks|kredit|credits?)/gi, m;
+          while ((m = re.exec(v))) { if (/[A-Za-z]\s*[=:]\s*$/.test(v.slice(0, m.index))) t += +m[1]; else if (!tot) tot = +m[1]; }
+          t = tot || t; if (!t) { (v.match(/\b\d\b/g) || []).slice(0, 3).forEach(function (x) { t += +x; }); } if (t && t <= 12) mk.sks = String(t);
+        }
+        else if (/semester/i.test(h.s)) { var tk = v.split(/[\s;,\/()]+/).filter(Boolean); for (var q = 0; q < tk.length; q++) { var sv = tk[q].toUpperCase(), nx = (tk[q + 1] || '').toLowerCase(); if (/^(sks|kredit|credits?)$/.test(nx) || (q && /[=:]$/.test(tk[q - 1]))) continue; if (ROM[sv]) { mk.semester = ROM[sv]; break; } if (/^\d{1,2}$/.test(sv)) { mk.semester = +sv; break; } } }
       });
       break;
     }
@@ -418,6 +451,33 @@
   }
   // ---- PDF: kalimat CPL/CPMK. Label bisa di tengah sel (kalimat di atas & bawah label) atau sejajar baris pertama.
   var LBRE = /^(Sub[\s\-\u2013]*CPMK[\s\-\u2013_.]*\d+\s*[.\-]\s*\d+|CPMK[\s\-\u2013_.]*\d+|(?:CPL|PLO)[\s\-\u2013_.]*(?:PRODI[\s\-\u2013]*)?(?:S|P|KU|KK|PP|KS)?[\s\-\u2013_.]*\d+)\s*[:.]?$/i;
+  // PDF: label "Dosen Pengampu" (bisa terpecah dua baris: "Dosen" / "Pengampu"), nama di kolom kanan sampai label berikutnya
+  function pdfDosen(lines, R) {
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i], t = l.its[0]; if (!t) continue; var s = t.s.trim();
+      var one = /^(Nama\s+)?Dosen\s+Pengampu\s*:?$/i.test(s) || /^Lecturers?\s*:?$/i.test(s);
+      var two = /^Dosen\s*:?$/i.test(s) && lines.slice(i + 1, i + 4).some(function (q) { return q.p === l.p && q.its[0] && Math.abs(q.its[0].x - t.x) < 4 && /^Pengampu/i.test(q.its[0].s.trim()); });
+      if (!one && !two) continue;
+      var yEnd = -1e9, yTop = l.y + 14;
+      for (var k0 = i - 1; k0 >= 0; k0--) { var q0 = lines[k0]; if (q0.p !== l.p) break; var g0 = q0.its[0]; if (g0 && Math.abs(g0.x - t.x) < 4) { yTop = Math.min(yTop, q0.y - 3); break; } }
+      for (var k = i + 1; k < lines.length; k++) { var q = lines[k]; if (q.p !== l.p) break; var f0 = q.its[0]; if (f0 && Math.abs(f0.x - t.x) < 4 && !/^Pengampu/i.test(f0.s.trim())) { yEnd = q.y; break; } }
+      // batas sel dari garis tabel (bila ada): garis horizontal terdekat di atas label dan di bawah baris label terakhir
+      var lastL = l; for (var k1 = i + 1; k1 < Math.min(lines.length, i + 4); k1++) { var q1 = lines[k1]; if (q1.p === l.p && q1.its[0] && Math.abs(q1.its[0].x - t.x) < 4 && /^Pengampu/i.test(q1.its[0].s.trim())) lastL = q1; }
+      var rr = R && R[l.p], hs = rr ? rr.H.filter(function (h) { return h.x1 - 2 <= t.x && h.x2 + 2 >= t.x + t.w; }).map(function (h) { return h.y; }) : [];
+      var up = hs.filter(function (y) { return y > l.y; }), dn0 = hs.filter(function (y) { return y < lastL.y; });
+      if (up.length && dn0.length) { yTop = Math.min.apply(null, up) - 1; yEnd = Math.max.apply(null, dn0) - 1; }
+      var parts = [];
+      lines.forEach(function (q) { if (q.p !== l.p || q.y > yTop || q.y <= yEnd + 2) return; q.its.forEach(function (it) { if (it.x > t.x + t.w + 20 && !/https?:|www\./i.test(it.s)) parts.push(it.s.trim()); }); });
+      // tim dosen yang berlanjut ke baris tabel berikutnya (kolom label kosong, isinya nama bergelar)
+      var GELAR = /(^|[\s,])(Dr|Drs|Prof|Ir|S\.\s?(Pd|Si|Kom|T|Sos|Kep|KM)|M\.\s?(Pd|Si|Sc|Kes|Kom|T|Ed|Hum)|Ph\.?\s?D)\b/;
+      if (parts.length) { var after = 0; for (var k2 = i + 1; k2 < lines.length && after < 8; k2++) { var q2 = lines[k2]; if (q2.p !== l.p) { if (q2.p !== l.p + 1) break; } else if (q2.y > yEnd + 2) continue; after++;
+        if (q2.its.some(function (it) { return it.x < t.x + t.w + 20; })) break;
+        var tx2 = q2.its.map(function (it) { return it.s.trim(); }).join(' '); if (!GELAR.test(tx2) || /https?:|www\./i.test(tx2)) break; parts.push(tx2); } }
+      var numbered = parts.some(function (x) { return /^\d+\.\s/.test(x); });
+      var dn = namaDosen(parts.join(numbered ? ' ' : '\n')); if (dn) return dn;
+    }
+    return '';
+  }
   function labKode(s) { s = s.trim(); var sb = /^Sub[\s\-\u2013]*CPMK[\s\-\u2013_.]*(\d+)\s*[.\-]\s*(\d+)/i.exec(s); if (sb) return 'SUB-' + (+sb[1]) + '.' + (+sb[2]); var m = /^CPMK[\s\-\u2013_.]*(\d+)/i.exec(s); return m ? 'CPMK-' + (+m[1]) : cplCode(s); }
   function pdfLabels(lines) {
     var out = {}, pages = {};
@@ -466,16 +526,18 @@
       var cols = hc.map(function (t) { return {k: cplCode(t.s.trim()), c: t.x + t.w / 2}; });
       var labs = [], last = i;
       for (var j = i + 1; j < lines.length; j++) {
-        var l = lines[j]; if (l.p !== ln.p || ln.y - l.y > 260) break;
+        // matriks boleh berlanjut ke halaman berikutnya (judul kolom di halaman sebelumnya)
+        var l = lines[j]; if (l.p > ln.p + 1 || (l.p === ln.p && ln.y - l.y > 260) || j - i > 40) break;
         var cm = l.its.filter(function (t) { return /^CPMK[\s\-\u2013_.]*\d+$/i.test(t.s.trim()); })[0];
-        if (cm) { labs.push({n: +cm.s.replace(/\D/g, ''), y: l.y, x: cm.x + cm.w}); last = j; continue; }
+        if (cm) { labs.push({n: +cm.s.replace(/\D/g, ''), y: l.y, p: l.p, x: cm.x + cm.w}); last = j; continue; }
+        if (l.p !== ln.p && !labs.length) continue;
         if (!l.its.every(function (t) { return MARK.test(t.s.trim()); })) break;
       }
       if (!labs.length) return;
       for (j = i + 1; j <= Math.min(last + 2, lines.length - 1); j++) if (lines[j].its.every(function (t) { return MARK.test(t.s.trim()) || /^CPMK[\s\-\u2013_.]*\d+$/i.test(t.s.trim()); })) lines[j].its.forEach(function (t) {
         var s = t.s.trim(); if (!MARK.test(s)) return;
         var c = t.x + t.w / 2, col = cols.filter(function (q) { return Math.abs(q.c - c) < 32; }).sort(function (a, b) { return Math.abs(a.c - c) - Math.abs(b.c - c); })[0]; if (!col) return;
-        var lb = labs.slice().sort(function (a, b) { return Math.abs(a.y - lines[j].y) - Math.abs(b.y - lines[j].y); })[0]; if (!lb || Math.abs(lb.y - lines[j].y) > 14 || t.x < lb.x) return;
+        var lb = labs.filter(function (a) { return a.p === lines[j].p; }).sort(function (a, b) { return Math.abs(a.y - lines[j].y) - Math.abs(b.y - lines[j].y); })[0]; if (!lb || Math.abs(lb.y - lines[j].y) > 14 || t.x < lb.x) return;
         addMap(map, lb.n, col.k, s);
       });
     });
@@ -486,7 +548,9 @@
     rows.forEach(function (r, i) {
       var raw = r.raw; if (!raw) return;
       var ks = raw.map(function (x) { return isCplOnly(x) ? cplCode(x.trim()) : null; });
-      var nk = ks.filter(Boolean).length; if (!nk || raw.filter(function (x) { return x && x.trim(); }).length !== nk) return;
+      var nk = ks.filter(Boolean).length, lead = (raw[0] || '').trim();
+      var other = raw.filter(function (x, ci) { return x && x.trim() && !ks[ci] && !(ci === 0 && /^(CP\s*-?\s*MK|Kode(\s*CPMK)?|CPL\s*[\/\\-]\s*CPMK|CPMK\s*[\/\\-]\s*CPL)$/i.test(lead)); }).length;
+      if (!nk || other) return;
       for (var j = i + 1; j < rows.length && j < i + 40; j++) {
         var rr = rows[j].raw; if (!rr) break;
         var lab = rr.map(function (x) { return (x || '').trim(); }).filter(Boolean)[0] || '', cm = /^CPMK[\s\-\u2013_.]*(\d+)$/i.exec(lab); if (!cm) break;
@@ -1121,4 +1185,6 @@
     doc.autoTable({startY: doc.lastAutoTable.finalY + 6, margin: {left: 12, right: 165}, head: [['CPL', 'Nilai', 'Rata prodi', 'Status']], body: R.cpls.map(function (c, i) { var v = s.cpl[c.kode]; return [c.kode, v == null ? '-' : fmt(v), fmt(R.rc[i].avg), v == null ? '-' : v >= thr ? 'Tercapai' : 'Belum']; }), headStyles: head, styles: {fontSize: 8.5, halign: 'center'}, didParseCell: stCol(3)});
     stamp(doc); doc.save(pName('pdf', s.nim || s.nama));
   };
+  // pintu uji (hanya bila URL memuat ?uji): dipakai untuk menguji pembacaan banyak RPS sekaligus
+  if (/[?&]uji\b/.test(location.search)) window.__OBE = {docxRows: docxRows, pdfRows: pdfRows, parseRps: parseRps, pdfWeekR: pdfWeekR, pdfWeek: pdfWeek};
 })();
