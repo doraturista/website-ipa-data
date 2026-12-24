@@ -882,6 +882,13 @@
   /* ---------------- tampilan hasil ---------------- */
   var charts = {};
   // angka nilai di setiap titik/batang (dataset pertama)
+  // garis batas tercapai pada diagram batang: selalu melintang penuh (juga bila hanya 1-2 CPL/CPMK)
+  function isThr(d) { return d && (d._thr || /^(Batas|Threshold|Achievement threshold)/i.test(d.label || '')); }
+  if (window.Chart) Chart.register({id: 'thrFull', afterDatasetsDraw: function (ch) {
+    var y = ch.scales.y, a = ch.chartArea; if (!y || !a || ch.config.type === 'radar') return;
+    ch.data.datasets.forEach(function (d, i) { if (!isThr(d) || ch.getDatasetMeta(i).hidden) return; var v = (d.data || [])[0]; if (v == null) return; var py = y.getPixelForValue(v), x = ch.ctx;
+      x.save(); x.beginPath(); x.setLineDash(d.borderDash || [6, 4]); x.lineWidth = d.borderWidth || 2; x.strokeStyle = d.borderColor || '#f2b705'; x.moveTo(a.left, py); x.lineTo(a.right, py); x.stroke(); x.restore(); });
+  }});
   if (window.Chart) Chart.register({id: 'vlab', afterDatasetsDraw: function (ch) {
     var ds = ch.data.datasets[0]; if (!ds || /^(Batas|Threshold)/.test(ds.label || '')) return;
     var meta = ch.getDatasetMeta(0); if (meta.hidden) return;
@@ -897,7 +904,7 @@
   function radar(id, labels, sets) {
     if (charts[id]) charts[id].destroy();
     if (labels.length < 3) {
-      charts[id] = new Chart(document.getElementById(id), {type: 'bar', data: {labels: labels, datasets: sets.map(function (d, i) { return i === 0 ? Object.assign({}, d, {type: 'bar', backgroundColor: d.borderColor, borderRadius: 6, maxBarThickness: 70}) : Object.assign({}, d, {type: 'line', fill: false, pointRadius: 0}); })}, options: {responsive: true, animation: false, scales: {y: {min: 0, max: 100, ticks: {stepSize: 20}}, x: {ticks: {font: {weight: '600'}, color: '#1f5e2a'}}}, plugins: {legend: {position: 'bottom', labels: {boxWidth: 12, font: {size: 11}}}}}});
+      charts[id] = new Chart(document.getElementById(id), {type: 'bar', data: {labels: labels, datasets: sets.map(function (d, i) { return i === 0 ? Object.assign({}, d, {type: 'bar', backgroundColor: d.borderColor, borderRadius: 6, maxBarThickness: 70}) : isThr(d) ? Object.assign({}, d, {type: 'line', fill: false, pointRadius: 0, showLine: false, _thr: 1}) : Object.assign({}, d, {type: 'bar', backgroundColor: '#b9d8a8', borderColor: '#b9d8a8', borderDash: [], borderRadius: 6, maxBarThickness: 70}); })}, options: {responsive: true, animation: false, scales: {y: {min: 0, max: 100, ticks: {stepSize: 20}}, x: {ticks: {font: {weight: '600'}, color: '#1f5e2a'}}}, plugins: {legend: {position: 'bottom', labels: {boxWidth: 12, font: {size: 11}}}}}});
       return;
     }
     charts[id] = new Chart(document.getElementById(id), {type: 'radar', data: {labels: labels, datasets: sets}, options: {responsive: true, animation: false, scales: {r: {min: 0, max: 100, ticks: {stepSize: 20, display: false}, grid: {color: '#dcebd5'}, angleLines: {color: '#dcebd5'}, pointLabels: {font: {size: 12, weight: '600'}, color: '#1f5e2a'}}}, plugins: {legend: {position: 'bottom', labels: {boxWidth: 12, font: {size: 11}}}}}});
@@ -947,7 +954,7 @@
     charts.chMBar = new Chart(document.getElementById('chMBar'), {type: 'bar', data: {labels: lab, datasets: [
       {label: s.nama || s.nim, data: vS, backgroundColor: vS.map(function (v) { return v >= S.thr ? '#2f7a3a' : '#d9534f'; }), borderRadius: 4, maxBarThickness: 38},
       {label: 'Rata-rata kelas', data: vK, backgroundColor: '#b9d8a8', borderRadius: 4, maxBarThickness: 38},
-      {type: 'line', label: 'Batas tercapai (' + S.thr + ')', data: new Array(lab.length).fill(S.thr), borderColor: '#f2b705', borderDash: [6, 4], borderWidth: 2, pointRadius: 0, fill: false}]},
+      {type: 'line', label: 'Batas tercapai (' + S.thr + ')', data: new Array(lab.length).fill(S.thr), borderColor: '#f2b705', borderDash: [6, 4], borderWidth: 2, pointRadius: 0, fill: false, showLine: false, _thr: 1}]},
       options: {responsive: true, aspectRatio: 2.8, animation: false, scales: {y: {min: 0, max: 100, ticks: {stepSize: 20}}, x: {ticks: {font: {weight: '600'}, color: '#1f5e2a'}}}, plugins: {legend: {position: 'bottom', labels: {boxWidth: 12, font: {size: 11}}}}}});
     $('#btnPdfMhs').disabled = false; var ba = $('#btnPdfAll'); if (ba) ba.disabled = false;
   }
@@ -1088,7 +1095,7 @@
     var ch = new Chart(cv, {type: 'bar', data: {labels: lab, datasets: [
       {label: 'Mahasiswa', data: vS, backgroundColor: vS.map(function (v) { return v >= thr ? '#2f7a3a' : '#d9534f'; }), borderRadius: 4, maxBarThickness: 46},
       {label: 'Rata-rata kelas', data: vK, backgroundColor: '#b9d8a8', borderRadius: 4, maxBarThickness: 46},
-      {type: 'line', label: 'Batas tercapai (' + thr + ')', data: new Array(lab.length).fill(thr), borderColor: '#f2b705', borderDash: [8, 5], borderWidth: 2.5, pointRadius: 0, fill: false}]},
+      {type: 'line', label: 'Batas tercapai (' + thr + ')', data: new Array(lab.length).fill(thr), borderColor: '#f2b705', borderDash: [8, 5], borderWidth: 2.5, pointRadius: 0, fill: false, showLine: false, _thr: 1}]},
       options: {responsive: false, animation: false, devicePixelRatio: 1, scales: {y: {min: 0, max: 100, ticks: {stepSize: 20, font: {size: 16}}}, x: {ticks: {font: {size: 17, weight: '600'}, color: '#1f5e2a'}}}, plugins: {legend: {position: 'bottom', labels: {boxWidth: 16, font: {size: 15}}}}}});
     var url = jpg(cv); ch.destroy(); box.remove(); return url;
   }
