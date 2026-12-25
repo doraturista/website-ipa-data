@@ -32,6 +32,9 @@ html body #header #mainNav > li.open > a::after { border-top-color: #fff !import
 /* Logo Zona Integritas di banner beranda: transparan, garis terang tipis & lembut (tidak silau) */
 html body .ipa-zi-badge{background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important}
 html body .ipa-zi-badge img{filter:brightness(1.35) saturate(1.1) drop-shadow(0 0 1px rgba(255,255,255,.7)) drop-shadow(0 0 4px rgba(255,255,255,.25)) !important}
+/* HP & tablet: logo ZI pindah ke pojok kiri atas banner agar tidak menimpa tulisan "Selamat Datang" (permintaan Bu Dora 2026-12-25) */
+@media (max-width:991px){html body .ipa-zi-badge{top:16px !important;left:16px !important;right:auto !important;bottom:auto !important;width:170px !important}}
+@media (max-width:768px){html body .ipa-zi-badge{top:12px !important;left:10px !important;width:118px !important}}
 
 /* Menu Informasi: tampilkan kembali Pengumuman, Berita, Agenda (tautan hasil skrip G ...Berita.dan.Kegiatan&k=...) */
 html body #mainNav ul.dropdown-menu a[href*="Berita.dan.Kegiatan&k="]{display:block !important}
