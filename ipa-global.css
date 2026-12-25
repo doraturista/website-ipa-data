@@ -35,6 +35,9 @@ html body .ipa-zi-badge img{filter:brightness(1.35) saturate(1.1) drop-shadow(0 
 /* HP & tablet: logo ZI pindah ke pojok kiri atas banner agar tidak menimpa tulisan "Selamat Datang" (permintaan Bu Dora 2026-12-25) */
 @media (max-width:991px){html body .ipa-zi-badge{top:16px !important;left:16px !important;right:auto !important;bottom:auto !important;width:170px !important}}
 @media (max-width:768px){html body .ipa-zi-badge{top:12px !important;left:10px !important;width:118px !important}}
+/* HP tegak & mendatar: tulisan "Selamat Datang" di kiri bawah agar tidak tertutup tombol WhatsApp melayang */
+@media (max-width:991px) and (max-height:500px){html body .ipa-hero-ov{left:16px !important;right:auto !important}}
+@media (max-width:480px){html body .ipa-hero-ov{left:12px !important;right:auto !important;bottom:14px !important;gap:10px !important}html body .ipa-hero-ov img{width:56px !important}html body .ipa-hero-ov .hv-w{font-size:18px !important}html body .ipa-hero-ov .hv-p{font-size:15px !important}html body .ipa-hero-ov .hv-f{font-size:12px !important}}
 
 /* Menu Informasi: tampilkan kembali Pengumuman, Berita, Agenda (tautan hasil skrip G ...Berita.dan.Kegiatan&k=...) */
 html body #mainNav ul.dropdown-menu a[href*="Berita.dan.Kegiatan&k="]{display:block !important}
