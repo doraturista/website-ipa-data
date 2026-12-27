@@ -4,7 +4,7 @@
   'use strict';
   if (window.self !== window.top) {
     document.documentElement.classList.add('framed');
-    var lastH = 0, tinggi = function () { var h = 0; [].forEach.call(document.body.children, function (c) { if (c.tagName === 'SCRIPT' || getComputedStyle(c).position === 'fixed') return; var b = c.getBoundingClientRect().bottom + window.scrollY; if (b > h) h = b; }); return Math.ceil(h + 24); };
+    var lastH = 0, tinggi = function () { var h = 0; [].forEach.call(document.body.children, function (c) { if (c.tagName === 'SCRIPT' || getComputedStyle(c).position === 'fixed') return; var b = c.getBoundingClientRect().bottom + window.scrollY; if (b > h) h = b; }); return Math.ceil(h + 16); };
     setInterval(function () { var h = tinggi(); if (Math.abs(h - lastH) > 4) { lastH = h; try { window.parent.postMessage({ipaKalkH: h}, '*'); } catch (e) {} } }, 400);
     // gulir di dalam iframe tidak terlihat (iframe setinggi isinya): minta halaman induk yang menggulir ke posisi bagian ini
     window.__gulir = function (el) { var h = tinggi(); lastH = h; window.scrollTo(0, 0); try { window.parent.postMessage({ipaKalkH: h, ipaKalkScroll: Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY))}, '*'); } catch (e) { el.scrollIntoView({behavior: 'smooth', block: 'start'}); } };
@@ -14,7 +14,7 @@
     var curV = +((/app\.js\?v=(\d+)/.exec([].map.call(document.scripts, function (s) { return s.src; }).join(' ')) || [])[1] || 0);
     fetch('index.html?ts=' + Date.now(), {cache: 'no-store'}).then(function (r) { return r.text(); }).then(function (t) {
       var nv = +((/app\.js\?v=(\d+)/.exec(t) || [])[1] || 0);
-      if (nv > curV && sessionStorage.getItem('obeReload') !== String(nv)) { sessionStorage.setItem('obeReload', String(nv)); location.replace(location.pathname + '?v=' + nv); }
+      if (nv > curV && sessionStorage.getItem('obeReload') !== String(nv)) { sessionStorage.setItem('obeReload', String(nv)); location.replace(location.pathname + '?v=' + nv + (/[?&]lang=en\b/.test(location.search) ? '&lang=en' : '')); }
     }).catch(function () {});
   } catch (e) {}
   var $ = function (s) { return document.querySelector(s); };

@@ -46,3 +46,6 @@ html body #mainNav ul.dropdown-menu li:has(> a[href$="content=Berita.Dan.Kegiata
 li:has(> a[href$="content=News.And.Activities"]){display:none !important}
 /* Agenda dihilangkan dari menu Informasi (isinya digabung ke Berita dan Kegiatan) */
 html body #mainNav ul.dropdown-menu li:has(> a[href*="Kegiatan&k=agenda"]),html body #mainNav ul.dropdown-menu li:has(> a[href*="/page/list/agenda"]){display:none !important}
+
+/* Kalkulator: tinggi iframe mengikuti isi (tanpa ruang kosong di bawah catatan kaki) */
+html body #ipa-kalk iframe{min-height:0 !important}
