@@ -1423,8 +1423,143 @@
     radar('chPM', R.cpls.map(function (c) { return c.kode; }), [ds(s.nama || s.nim, R.cpls.map(function (c) { return s.cpl[c.kode] == null ? null : r1(s.cpl[c.kode]); }), '#1f5e2a', 'rgba(242,183,5,.25)'), ds('Rata-rata prodi', R.rc.map(function (r) { return r1(r.avg); }), '#5f9e3f', null, [4, 3])]);
     $('#btnPPdfMhs').disabled = false;
   }
-  $('#btnPHitung').onclick = function () { if (!P.files.length) return; pCompute(); pRender(); };
-  $$('#pTabs button').forEach(function (b) { b.onclick = function () { $$('#pTabs button').forEach(function (x) { x.classList.toggle('on', x === b); }); ['pk', 'pm', 'px'].forEach(function (t) { $('#' + t).classList.toggle('hide', t !== b.dataset.t); }); if (b.dataset.t === 'pm') pSel(P.sel < 0 ? 0 : P.sel); }; });
+  /* ---------- evaluasi prodi: analisis CPL, evaluasi MK, SWOT & rencana tindak lanjut ---------- */
+  function daftar(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + L(' dan ', ' and ') + a[a.length - 1]; }
+  function pendek(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '...' : s; }
+  function pSusun() {
+    var R = P.res, thr = R.thr, tg = R.target, F = P.files, o = {s: [], w: [], o: [], t: []}, rtl = [];
+    var avgAll = R.rc.reduce(function (a, r) { return a + r.avg; }, 0) / (R.rc.length || 1);
+    var ok = R.rc.filter(function (r) { return r.ok; }), no = R.rc.filter(function (r) { return !r.ok; }).sort(function (a, b) { return a.avg - b.avg; });
+    var srt = R.rc.slice().sort(function (a, b) { return b.avg - a.avg; }), hi = srt[0], lo = srt[srt.length - 1];
+    var mkOf = function (k) { return F.map(function (f, fi) { var m = R.mat[fi + '|' + k]; return m ? {nama: f.mk.nama, v: m.n / m.d} : null; }).filter(Boolean).sort(function (a, b) { return a.v - b.v; }); };
+    // A. analisis ketercapaian CPL
+    var p = [];
+    p.push(L('Analisis CPL dilakukan dengan menggabungkan ' + F.length + ' laporan evaluasi CPL dan CPMK mata kuliah yang memuat ' + R.studs.length + ' mahasiswa. Nilai CPL prodi setiap mahasiswa dihitung sebagai rata-rata tertimbang dari semua mata kuliah pendukungnya (bobot = SKS x bobot CPL di mata kuliah).',
+      'The CPL analysis combines ' + F.length + ' course CPL and CPMK evaluation reports covering ' + R.studs.length + ' students. Each student\'s program CPL score is the weighted average over all supporting courses (weight = credits x CPL weight in the course).'));
+    p.push(L('Rata-rata ketercapaian seluruh CPL adalah ' + fmt(avgAll) + '. Sebanyak ' + ok.length + ' dari ' + R.rc.length + ' CPL tercapai (rata-rata >= ' + thr + ' dan sedikitnya ' + tg + '% mahasiswa tuntas). Capaian tertinggi ada pada ' + hi.kode + ' (' + fmt(hi.avg) + ')' + (R.rc.length > 1 ? ', sedangkan capaian terendah ada pada ' + lo.kode + ' (' + fmt(lo.avg) + ').' : '.'),
+      'The average attainment across all CPL is ' + fmt(avgAll) + '. ' + ok.length + ' of ' + R.rc.length + ' CPL are attained (average >= ' + thr + ' and at least ' + tg + '% of students passing). The highest attainment is ' + hi.kode + ' (' + fmt(hi.avg) + ')' + (R.rc.length > 1 ? ', while the lowest is ' + lo.kode + ' (' + fmt(lo.avg) + ').' : '.')));
+    var bawah = R.rc.filter(function (r) { return r.ok && r.avg < avgAll; });
+    if (no.length) {
+      p.push(L('CPL yang belum tercapai adalah ' + daftar(no.map(function (r) { return r.kode + ' (' + fmt(r.avg) + '; ' + fmt(r.pct) + '% tuntas)'; })) + '. Hal ini menunjukkan masih adanya kelemahan yang perlu diperbaiki pada semester berikutnya, dengan rincian:',
+        'The CPL not yet attained are ' + daftar(no.map(function (r) { return r.kode + ' (' + fmt(r.avg) + '; ' + fmt(r.pct) + '% passing)'; })) + '. This shows weaknesses that need improvement next semester, as follows:'));
+      no.forEach(function (r) {
+        var mk = mkOf(r.kode), t = '\u2022 ' + r.kode + ': ' + L('didukung oleh ' + mk.length + ' mata kuliah', 'supported by ' + mk.length + ' course(s)') + (mk.length ? ' (' + mk.map(function (m) { return m.nama + ' ' + fmt(m.v); }).join('; ') + ')' : '') + '. ';
+        if (mk.length === 1) t += L('Karena hanya satu mata kuliah yang berkontribusi, perlu dievaluasi kembali mata kuliah lain yang dapat mendukung CPL ini.', 'Because only one course contributes, other courses that could support this CPL should be reviewed.');
+        else if (mk.length) t += L('Capaian terendah berasal dari ' + mk[0].nama + ' (' + fmt(mk[0].v) + '), sehingga pembelajaran dan asesmen mata kuliah tersebut perlu diperkuat.', 'The lowest contribution comes from ' + mk[0].nama + ' (' + fmt(mk[0].v) + '), so its learning and assessment should be strengthened.');
+        p.push(t);
+      });
+    } else p.push(L('Seluruh CPL telah tercapai. Meskipun demikian, ' + lo.kode + ' dengan capaian terendah tetap perlu dijaga agar tidak turun pada semester berikutnya.', 'All CPL are attained. Even so, ' + lo.kode + ', the lowest, should be maintained so that it does not decline next semester.'));
+    if (bawah.length) p.push(L('CPL yang sudah tercapai tetapi masih di bawah rata-rata keseluruhan: ' + daftar(bawah.map(function (r) { return r.kode + ' (' + fmt(r.avg) + ')'; })) + '.', 'CPL attained but still below the overall average: ' + daftar(bawah.map(function (r) { return r.kode + ' (' + fmt(r.avg) + ')'; })) + '.'));
+    var satu = R.rc.filter(function (r) { return r.nmk === 1 && r.ok; });
+    if (satu.length) p.push(L(daftar(satu.map(function (r) { return r.kode; })) + ' baru didukung oleh satu mata kuliah dalam data ini, sehingga sebaran CPL di kurikulum perlu dipantau.', daftar(satu.map(function (r) { return r.kode; })) + (satu.length > 1 ? ' are each' : ' is') + ' supported by only one course in this data, so the spread of CPL across the curriculum should be monitored.'));
+    // B. evaluasi per mata kuliah
+    var mkEv = F.map(function (f, fi) {
+      var cpl = R.cpls.map(function (c) { var m = R.mat[fi + '|' + c.kode]; return m ? c.kode + ' ' + fmt(m.n / m.d) : null; }).filter(Boolean), t = '';
+      if (f.cpmk && f.cpmk.length) {
+        var av = f.cpmk.reduce(function (a, c) { return a + c[2]; }, 0) / f.cpmk.length, nk = f.cpmk.filter(function (c) { return !c[4]; }), sr = f.cpmk.slice().sort(function (a, b) { return b[2] - a[2]; });
+        t = L('Rata-rata ketercapaian CPMK pada mata kuliah ini adalah ' + fmt(av) + '. ', 'The average CPMK attainment in this course is ' + fmt(av) + '. ');
+        if (!nk.length) t += L('Seluruh CPMK (' + f.cpmk.length + ') tercapai; capaian tertinggi pada ' + sr[0][0] + ' (' + fmt(sr[0][2]) + ')' + (f.cpmk.length > 1 ? ' dan terendah pada ' + sr[sr.length - 1][0] + ' (' + fmt(sr[sr.length - 1][2]) + ') yang tetap perlu dijaga.' : '.'), 'All ' + f.cpmk.length + ' CPMK are attained; the highest is ' + sr[0][0] + ' (' + fmt(sr[0][2]) + ')' + (f.cpmk.length > 1 ? ' and the lowest ' + sr[sr.length - 1][0] + ' (' + fmt(sr[sr.length - 1][2]) + '), which should be maintained.' : '.'));
+        else t += L('CPMK yang belum tercapai: ' + nk.map(function (c) { return c[0] + ' (' + fmt(c[2]) + '; ' + fmt(c[3]) + '% tuntas), yaitu ' + pendek(c[1], 110); }).join('; ') + '. Diperlukan perbaikan strategi pembelajaran, latihan, dan umpan balik pada CPMK tersebut.', 'CPMK not yet attained: ' + nk.map(function (c) { return c[0] + ' (' + fmt(c[2]) + '; ' + fmt(c[3]) + '% passing), i.e. ' + pendek(c[1], 110); }).join('; ') + '. The learning strategy, practice, and feedback for these CPMK need improvement.');
+      } else t = L('Data CPMK tidak tersedia karena laporan mata kuliah dibuat dengan versi lama; unduh ulang laporannya agar CPMK ikut dianalisis.', 'CPMK data is unavailable because the course report was made with an older version; re-download it so CPMK can be analysed.');
+      if (cpl.length) t += L(' Kontribusi pada CPL: ', ' Contribution to CPL: ') + cpl.join(', ') + '.';
+      return t;
+    });
+    // C. SWOT
+    var mkOk = F.filter(function (f) { return f.cpmk && f.cpmk.length && f.cpmk.every(function (c) { return c[4]; }); }), mkNo = F.filter(function (f) { return f.cpmk && f.cpmk.some(function (c) { return !c[4]; }); }), lama = F.filter(function (f) { return !f.cpmk || !f.cpmk.length; });
+    var belum = R.studs.filter(function (s) { return R.cpls.some(function (c) { return s.cpl[c.kode] != null && s.cpl[c.kode] < thr; }); }).length, n = R.studs.length || 1;
+    var unggul = R.studs.filter(function (s) { var d = R.cpls.filter(function (c) { return s.cpl[c.kode] != null; }); return d.length && d.every(function (c) { return s.cpl[c.kode] >= 80; }); }).length;
+    if (R.rc.length && ok.length === R.rc.length) o.s.push(L('Seluruh CPL yang diukur (' + R.rc.length + ') tercapai di tingkat program studi.', 'All measured CPL (' + R.rc.length + ') are attained at program level.'));
+    srt.filter(function (r) { return r.ok; }).slice(0, 3).forEach(function (r) { o.s.push(L(r.kode + ' tercapai dengan rata-rata ' + fmt(r.avg) + ' dan ' + fmt(r.pct) + '% mahasiswa tuntas.', r.kode + ' is attained with an average of ' + fmt(r.avg) + ' and ' + fmt(r.pct) + '% of students passing.')); });
+    if (avgAll >= thr) o.s.push(L('Rata-rata seluruh CPL ' + fmt(avgAll) + ', di atas batas tercapai (' + thr + ').', 'The average across all CPL is ' + fmt(avgAll) + ', above the threshold (' + thr + ').'));
+    if (mkOk.length) o.s.push(L(mkOk.length + ' dari ' + F.length + ' mata kuliah mencapai seluruh CPMK-nya.', mkOk.length + ' of ' + F.length + ' courses attain all of their CPMK.'));
+    if (!o.s.length) o.s.push(L('Capaian tertinggi ada pada ' + hi.kode + ' (' + fmt(hi.avg) + ').', 'The highest attainment is ' + hi.kode + ' (' + fmt(hi.avg) + ').'));
+    no.forEach(function (r) { o.w.push(L(r.kode + ' belum tercapai: rata-rata ' + fmt(r.avg) + ', ' + fmt(r.pct) + '% mahasiswa tuntas (target ' + tg + '%).', r.kode + ' is not yet attained: average ' + fmt(r.avg) + ', ' + fmt(r.pct) + '% of students passing (target ' + tg + '%).')); });
+    if (!no.length && R.rc.length > 1) o.w.push(L('Capaian terendah ada pada ' + lo.kode + ' (' + fmt(lo.avg) + ').', 'The lowest attainment is ' + lo.kode + ' (' + fmt(lo.avg) + ').'));
+    if (mkNo.length) o.w.push(L('Mata kuliah dengan CPMK belum tercapai: ' + mkNo.map(function (f) { return f.mk.nama; }).join(', ') + '.', 'Courses with unattained CPMK: ' + mkNo.map(function (f) { return f.mk.nama; }).join(', ') + '.'));
+    var tipis = R.rc.filter(function (r) { return r.nmk === 1; });
+    if (tipis.length) o.w.push(L(daftar(tipis.map(function (r) { return r.kode; })) + ' hanya didukung satu mata kuliah sehingga sebaran CPL belum merata.', daftar(tipis.map(function (r) { return r.kode; })) + (tipis.length > 1 ? ' are each supported by only one course, so CPL coverage is uneven.' : ' is supported by only one course, so CPL coverage is uneven.')));
+    if (mkOk.length && (mkNo.length || no.length)) o.o.push(L('Praktik pembelajaran pada mata kuliah yang seluruh CPMK-nya tercapai (' + mkOk.slice(0, 3).map(function (f) { return f.mk.nama; }).join(', ') + ') dapat dibagikan ke mata kuliah lain.', 'Teaching practices in courses that attain all CPMK (' + mkOk.slice(0, 3).map(function (f) { return f.mk.nama; }).join(', ') + ') can be shared with other courses.'));
+    if (unggul) o.o.push(L(unggul + ' mahasiswa mencapai seluruh CPL dengan nilai >= 80 dan dapat dilibatkan sebagai tutor sebaya.', unggul + ' students attain every CPL with scores >= 80 and can serve as peer tutors.'));
+    o.o.push(L('Hasil evaluasi ini dapat menjadi dasar peninjauan kurikulum, distribusi CPL-CPMK, dan RPS pada semester berikutnya.', 'These results can inform the review of the curriculum, CPL-CPMK distribution, and RPS next semester.'));
+    o.o.push(L('Menambahkan laporan mata kuliah lain akan membuat pemetaan capaian CPL prodi lebih utuh.', 'Adding reports from more courses will give a fuller picture of program CPL attainment.'));
+    if (belum) o.t.push(L(belum + ' mahasiswa (' + fmt(belum / n * 100) + '%) belum mencapai batas pada sedikitnya satu CPL; bila tidak ditindaklanjuti dapat menghambat ketercapaian profil lulusan.', belum + ' students (' + fmt(belum / n * 100) + '%) are below the threshold on at least one CPL; without follow-up this may hinder the graduate profile.'));
+    if (tipis.length) o.t.push(L('CPL yang bergantung pada satu mata kuliah rentan turun bila mata kuliah tersebut bermasalah.', 'CPL that depend on a single course are vulnerable if that course has problems.'));
+    if (lama.length) o.t.push(L(lama.length + ' laporan mata kuliah belum memuat data CPMK sehingga analisis CPMK belum lengkap.', lama.length + ' course reports contain no CPMK data, so the CPMK analysis is incomplete.'));
+    if (!o.t.length) o.t.push(L('Belum tampak ancaman berarti dari data nilai; perhatikan faktor luar seperti kehadiran, beban studi, dan kesiapan sarana.', 'No significant threat appears in the grade data; watch external factors such as attendance, study load, and facilities.'));
+    // D. rencana tindak lanjut
+    var sem = L('Semester berikutnya', 'Next semester'), kp = L('Koordinator Prodi / Tim Kurikulum', 'Program Coordinator / Curriculum Team'), tgt = L('Rata-rata >= ' + thr + ' dan >= ' + tg + '% mahasiswa tuntas', 'Average >= ' + thr + ' and >= ' + tg + '% of students passing');
+    no.forEach(function (r) { var mk = mkOf(r.kode); rtl.push([L(r.kode + ' belum tercapai (rata-rata ' + fmt(r.avg) + '; ' + fmt(r.pct) + '% tuntas)', r.kode + ' not yet attained (average ' + fmt(r.avg) + '; ' + fmt(r.pct) + '% passing)'), (mk.length === 1 ? L('Tinjau mata kuliah lain yang dapat mendukung ' + r.kode + ' dan distribusikan ulang CPL; perkuat', 'Review other courses that could support ' + r.kode + ' and redistribute the CPL; strengthen') : L('Perkuat', 'Strengthen')) + L(' pembelajaran dan asesmen di mata kuliah pendukung' + (mk.length ? ' (terutama ' + mk[0].nama + ')' : '') + '.', ' learning and assessment in the supporting courses' + (mk.length ? ' (especially ' + mk[0].nama + ')' : '') + '.'), tgt, sem, kp + L(' dan dosen pengampu', ' and course lecturers')]); });
+    mkNo.forEach(function (f) { var nk = f.cpmk.filter(function (c) { return !c[4]; }).map(function (c) { return c[0]; }); rtl.push([L(f.mk.nama + ': ' + nk.join(', ') + ' belum tercapai', f.mk.nama + ': ' + nk.join(', ') + ' not yet attained'), L('Perbaiki strategi pembelajaran, latihan, dan instrumen penilaian untuk ' + nk.join(', ') + '; perbarui RPS.', 'Improve the learning strategy, practice, and assessment instruments for ' + nk.join(', ') + '; update the RPS.'), L('Seluruh CPMK tercapai', 'All CPMK attained'), sem, L('Dosen pengampu ' + f.mk.nama, 'Lecturer(s) of ' + f.mk.nama)]); });
+    if (belum) rtl.push([L(belum + ' mahasiswa belum mencapai batas pada sedikitnya satu CPL', belum + ' students below the threshold on at least one CPL'), L('Pendampingan akademik oleh dosen PA dan remedial terarah pada CPL yang belum tercapai.', 'Academic mentoring by advisors and targeted remedial work on unattained CPL.'), L('Setiap mahasiswa mencapai nilai >= ' + thr + ' pada setiap CPL', 'Every student scores >= ' + thr + ' on every CPL'), sem, L('Dosen PA / dosen pengampu', 'Academic advisors / lecturers')]);
+    if (!no.length) rtl.push([L('Semua CPL tercapai', 'All CPL attained'), L('Dokumentasikan praktik baik dan pertimbangkan menaikkan target ketuntasan.', 'Document good practices and consider raising the pass target.'), L('Capaian tetap atau lebih tinggi', 'Attainment maintained or higher'), sem, kp]);
+    rtl.push([L('Distribusi CPL dan CPMK antarmata kuliah', 'Distribution of CPL and CPMK across courses'), L('Evaluasi dan tinjau kembali distribusi CPL-CPMK pada setiap mata kuliah agar CPL tersebar merata.', 'Evaluate and review the CPL-CPMK distribution in each course so the CPL are spread evenly.'), L('Matriks CPL-MK hasil revisi', 'Revised CPL-course matrix'), L('Awal semester berikutnya', 'Start of next semester'), kp]);
+    rtl.push([L('Keterlibatan mahasiswa dan mutu pembelajaran', 'Student engagement and teaching quality'), L('Gunakan metode pembelajaran aktif (diskusi, studi kasus, proyek), beri umpan balik yang jelas, dan adakan pelatihan asesmen OBE bagi dosen.', 'Use active learning (discussion, case studies, projects), give clear feedback, and hold OBE assessment training for lecturers.'), L('Pelatihan terlaksana; capaian CPL meningkat', 'Training held; CPL attainment improves'), sem, kp]);
+    rtl.push([L('Pemantauan berkelanjutan', 'Continuous monitoring'), L('Lakukan monitoring dan evaluasi capaian CPL setiap semester bersama survei kepuasan pembelajaran.', 'Monitor and evaluate CPL attainment every semester together with a learning satisfaction survey.'), L('Laporan evaluasi tiap semester', 'Evaluation report each semester'), L('Setiap akhir semester', 'End of every semester'), L('Gugus Kendali Mutu / Koordinator Prodi', 'Quality Assurance Unit / Program Coordinator')]);
+    P.ev = {cpl: p.join('\n'), mk: mkEv, s: o.s.join('\n'), w: o.w.join('\n'), o: o.o.join('\n'), t: o.t.join('\n'), rtl: rtl};
+  }
+  function pRenderEv() {
+    var E = P.ev; if (!E) return;
+    var ta = $('#pev_cpl'); ta.value = E.cpl; ta.oninput = function () { E.cpl = ta.value; };
+    $('#tblPEvMk').innerHTML = '<thead><tr><th class="c">No</th><th>' + esc(L('Mata kuliah', 'Course')) + '</th><th>' + esc(L('Hasil evaluasi', 'Evaluation result')) + '</th></tr></thead><tbody>' + P.files.map(function (f, i) { return '<tr><td class="c">' + (i + 1) + '</td><td><b>' + esc(f.mk.nama) + '</b><div class="small">' + esc([f.mk.kode, f.mk.ta].filter(Boolean).join(' \u00b7 ')) + '</div></td><td><textarea class="t pevmk" data-i="' + i + '" rows="4">' + esc(E.mk[i] || '') + '</textarea></td></tr>'; }).join('') + '</tbody>';
+    $$('#tblPEvMk textarea').forEach(function (t) { t.oninput = function () { E.mk[+t.dataset.i] = t.value; }; });
+    ['s', 'w', 'o', 't'].forEach(function (k) { var t = $('#pev_' + k); t.value = E[k]; t.oninput = function () { E[k] = t.value; }; });
+    $('#tblPRtl').innerHTML = '<thead><tr><th class="c">No</th>' + RTL_H().map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '<th class="noprint"></th></tr></thead><tbody>' +
+      E.rtl.map(function (r, i) { return '<tr><td class="c">' + (i + 1) + '</td>' + r.map(function (c, j) { return '<td><textarea class="t rtl" data-i="' + i + '" data-j="' + j + '" rows="3">' + esc(c) + '</textarea></td>'; }).join('') + '<td class="noprint"><button class="btn o rtlDel" data-i="' + i + '" title="' + esc(L('Hapus baris', 'Delete row')) + '"><i class="fa fa-trash"></i></button></td></tr>'; }).join('') + '</tbody>';
+    $$('#tblPRtl textarea').forEach(function (t) { t.oninput = function () { E.rtl[+t.dataset.i][+t.dataset.j] = t.value; }; });
+    $$('#tblPRtl .rtlDel').forEach(function (b) { b.onclick = function () { E.rtl.splice(+b.dataset.i, 1); pRenderEv(); }; });
+  }
+  // grafik kecil CPMK satu mata kuliah (kanvas tersembunyi)
+  function cpmkImg(f, thr, w, h) {
+    var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    var box = document.createElement('div'); box.style.cssText = 'position:fixed;left:-10000px;top:0;width:' + w + 'px;height:' + h + 'px'; box.appendChild(cv); document.body.appendChild(box);
+    var lab = f.cpmk.map(function (c) { return c[0]; }), val = f.cpmk.map(function (c) { return c[2]; }), ch;
+    if (lab.length >= 3) ch = new Chart(cv, {type: 'radar', data: {labels: lab, datasets: [{label: 'CPMK', data: val, borderColor: '#2f7a3a', backgroundColor: 'rgba(47,122,58,.2)', pointBackgroundColor: '#2f7a3a', borderWidth: 3, pointRadius: 4}, {label: 'thr', data: new Array(lab.length).fill(thr), borderColor: '#f2b705', borderDash: [8, 5], borderWidth: 2.5, pointRadius: 0, fill: false}]}, options: {responsive: false, animation: false, devicePixelRatio: 1, scales: {r: {min: 0, max: 100, ticks: {stepSize: 20, display: false}, grid: {color: '#dcebd5'}, angleLines: {color: '#dcebd5'}, pointLabels: {font: {size: 20, weight: '600'}, color: '#1f5e2a'}}}, plugins: {legend: {display: false}}}});
+    else ch = new Chart(cv, {type: 'bar', data: {labels: lab, datasets: [{data: val, backgroundColor: val.map(function (v) { return v >= thr ? '#2f7a3a' : '#d9534f'; }), borderRadius: 5, maxBarThickness: 70}, {type: 'line', data: new Array(lab.length).fill(thr), borderColor: '#f2b705', borderDash: [8, 5], borderWidth: 2.5, pointRadius: 0, fill: false, _thr: 1}]}, options: {responsive: false, animation: false, devicePixelRatio: 1, scales: {y: {min: 0, max: 100, ticks: {stepSize: 20, font: {size: 16}}}, x: {ticks: {font: {size: 20, weight: '600'}, color: '#1f5e2a'}}}, plugins: {legend: {display: false}}}});
+    var url = jpg(cv); ch.destroy(); box.remove(); return url;
+  }
+  function pPdfEvaluasi(doc) {
+    var E = P.ev, R = P.res; if (!E) return;
+    var prodi = $('#pProdi').value, W = 273, y;
+    var paragraf = function (txt, y0, head) {
+      var yy = y0; doc.setFontSize(9.5); doc.setFont('helvetica', 'normal'); doc.setTextColor(36, 59, 39);
+      String(txt || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (par) {
+        var bul = /^[\u2022\-]\s*/.test(par), ls = doc.splitTextToSize(par.replace(/^[\u2022\-]\s*/, ''), W - (bul ? 6 : 0));
+        ls.forEach(function (ln, k) { if (yy > 196) { doc.addPage(); yy = miniHead(doc, head + L(' (lanjutan)', ' (continued)')); doc.setFontSize(9.5); doc.setFont('helvetica', 'normal'); doc.setTextColor(36, 59, 39); } if (bul && !k) doc.text('\u2022', 14, yy); doc.text(ln, 12 + (bul ? 6 : 0), yy); yy += 4.6; });
+        yy += 1.8;
+      });
+      return yy;
+    };
+    var sub = function (t, yy) { doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(31, 94, 42); doc.text(t, 12, yy); doc.setTextColor(36, 59, 39); doc.setFont('helvetica', 'normal'); return yy + 6; };
+    // A
+    doc.addPage(); var hA = L('Evaluasi Ketercapaian CPL Program Studi', 'Evaluation of Program CPL Attainment');
+    y = miniHead(doc, hA); y = sub(L('A. Analisis ketercapaian CPL', 'A. CPL attainment analysis'), y + 1);
+    var cw = 105, ch0 = 70; addChart(doc, 'chP', 12 + cw / 2, y - 2, cw, ch0);
+    doc.autoTable({startY: y, margin: {left: 12 + cw + 8, right: 12}, head: [['CPL', L('Jml MK', 'Courses'), L('Rata-rata', 'Average'), L('% tuntas', '% passing'), 'Status']], body: R.rc.map(function (r) { return [r.kode, r.nmk, fmt(r.avg), fmt(r.pct) + '%', r.ok ? L('Tercapai', 'Achieved') : L('Belum tercapai', 'Not achieved')]; }), headStyles: head, styles: {fontSize: 8.5, cellPadding: 1.4, halign: 'center'}, didParseCell: stCol(4)});
+    y = Math.max(doc.lastAutoTable.finalY, y + ch0) + 6;
+    y = paragraf(E.cpl, y, hA);
+    // B
+    doc.addPage(); var hB = L('Evaluasi Ketercapaian CPMK per Mata Kuliah', 'Evaluation of CPMK Attainment per Course');
+    y = miniHead(doc, hB); y = sub(L('B. Evaluasi mata kuliah', 'B. Course evaluation'), y + 1);
+    doc.setFontSize(9.5); var intro = doc.splitTextToSize(L('Evaluasi mata kuliah dilakukan untuk menganalisis ketercapaian CPMK setiap mata kuliah di Program Studi ' + prodi + '. Hasilnya menjadi dasar penyusunan rencana perbaikan dan peningkatan kualitas mata kuliah.', 'The course evaluation analyses the CPMK attainment of each course in the ' + prodi + ' study program. The results form the basis for improvement plans for each course.'), W); doc.text(intro, 12, y); y += intro.length * 4.6 + 2;
+    var imgs = P.files.map(function (f) { return f.cpmk && f.cpmk.length ? cpmkImg(f, R.thr, 520, 400) : null; });
+    doc.autoTable({startY: y, head: [['No', L('Mata kuliah', 'Course'), L('Ketercapaian CPMK', 'CPMK attainment'), L('Hasil evaluasi', 'Evaluation result')]], body: P.files.map(function (f, i) { return [i + 1, f.mk.nama + (f.mk.kode ? '\n' + f.mk.kode : '') + (f.mk.ta ? '\n' + f.mk.ta : '') + (f.cpmk && f.cpmk.length ? '\n\n' + f.cpmk.map(function (c) { return c[0] + ': ' + fmt(c[2]); }).join('\n') : ''), imgs[i] ? '' : '-', E.mk[i] || '-']; }), rowPageBreak: 'avoid', headStyles: head, styles: {fontSize: 8.5, cellPadding: 2, valign: 'top'}, columnStyles: {0: {cellWidth: 10, halign: 'center'}, 1: {cellWidth: 58}, 2: {cellWidth: 56, minCellHeight: 46, halign: 'center'}, 3: {cellWidth: 149}},
+      didDrawCell: function (d) { if (d.section === 'body' && d.column.index === 2 && imgs[d.row.index]) { var iw = 52, ih = 40; doc.addImage(imgs[d.row.index], 'JPEG', d.cell.x + (d.cell.width - iw) / 2, d.cell.y + 2.5, iw, ih); } }});
+    doc.setFontSize(7.5); doc.setTextColor(92, 115, 95); doc.text(L('Garis putus-putus kuning pada grafik = batas tercapai (' + R.thr + ').', 'Yellow dashed line in the charts = attainment threshold (' + R.thr + ').'), 12, doc.lastAutoTable.finalY + 4.5); doc.setTextColor(36, 59, 39);
+    // C & D
+    doc.addPage(); y = miniHead(doc, L('Analisis SWOT dan Rencana Tindak Lanjut Program Studi', 'Program SWOT Analysis and Follow-up Plan'));
+    y = sub(L('C. Analisis SWOT', 'C. SWOT analysis'), y + 1);
+    var bul = function (t) { return String(t || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).map(function (x) { return '\u2022 ' + x; }).join('\n') || '-'; };
+    var cs = {0: {cellWidth: 136.5}, 1: {cellWidth: 136.5}}, st = {fontSize: 8.5, cellPadding: 2.2, valign: 'top'};
+    doc.autoTable({startY: y - 2, head: [[L('Kekuatan (Strengths)', 'Strengths'), L('Kelemahan (Weaknesses)', 'Weaknesses')]], body: [[bul(E.s), bul(E.w)]], headStyles: head, styles: st, columnStyles: cs});
+    doc.autoTable({startY: doc.lastAutoTable.finalY + 3, head: [[L('Peluang (Opportunities)', 'Opportunities'), L('Ancaman (Threats)', 'Threats')]], body: [[bul(E.o), bul(E.t)]], headStyles: {fillColor: [242, 183, 5], textColor: [43, 32, 0], fontStyle: 'bold'}, styles: st, columnStyles: cs});
+    var yy = doc.lastAutoTable.finalY + 8; if (yy > 170) { doc.addPage(); yy = miniHead(doc, L('Rencana Tindak Lanjut Program Studi', 'Program Follow-up Plan')) + 1; }
+    yy = sub(L('D. Rencana tindak lanjut', 'D. Follow-up plan'), yy) - 3.5;
+    doc.autoTable({startY: yy, head: [['No'].concat(RTL_H())], body: E.rtl.map(function (r, i) { return [i + 1].concat(r.map(function (c) { return c || '-'; })); }), rowPageBreak: 'avoid', headStyles: head, styles: {fontSize: 8, cellPadding: 1.6, valign: 'top'}, columnStyles: {0: {cellWidth: 9, halign: 'center'}, 1: {cellWidth: 60}, 2: {cellWidth: 92}, 3: {cellWidth: 46}, 4: {cellWidth: 30}, 5: {cellWidth: 36}}});
+  }
+  $('#btnPEvUlang').onclick = function () { if (!P.res) return; pSusun(); pRenderEv(); };
+  $('#btnPRtlAdd').onclick = function () { if (!P.ev) return; P.ev.rtl.push(['', '', '', '', '']); pRenderEv(); };
+  $('#btnPHitung').onclick = function () { if (!P.files.length) return; pCompute(); pSusun(); pRender(); pRenderEv(); };
+  $$('#pTabs button').forEach(function (b) { b.onclick = function () { $$('#pTabs button').forEach(function (x) { x.classList.toggle('on', x === b); }); ['pk', 'pm', 'px', 'pe'].forEach(function (t) { $('#' + t).classList.toggle('hide', t !== b.dataset.t); }); if (b.dataset.t === 'pm') pSel(P.sel < 0 ? 0 : P.sel); }; });
   function pName(ext, extra) { return ((window.OBE_LANG === 'en' ? 'PLO_Attainment_Program_' : 'Capaian_CPL_Prodi_') + ($('#pProdi').value || 'Prodi') + '_' + ($('#pTa').value || '') + (extra ? '_' + extra : '')).replace(/[^\w\-]+/g, '_').replace(/_+/g, '_') + '.' + ext; }
   if ($('#btnPXlsx')) $('#btnPXlsx').onclick = function () {
     var R = P.res, wb = XLSX.utils.book_new();
@@ -1454,6 +1589,7 @@
         return [i + 1, nm, f.cpmk.map(function (c) { return c[0] + ': ' + fmt(c[2]); }).join('; '), fmt(av), f.cpmk.filter(function (c) { return c[4]; }).length + '/' + f.cpmk.length, lo[0] + ' (' + fmt(lo[2]) + ')'];
       }), headStyles: head, styles: {fontSize: 8.5, cellPadding: 1.6, valign: 'top'}, columnStyles: {0: {cellWidth: 10, halign: 'center'}, 1: {cellWidth: 70}, 3: {halign: 'center', cellWidth: 20}, 4: {halign: 'center', cellWidth: 24}, 5: {cellWidth: 36}}});
     if (adaLama) { doc.setFontSize(8); doc.setTextColor(92, 115, 95); doc.text(L('* Unduh ulang laporan PDF mata kuliah tersebut dari menu CPL Mata Kuliah agar data CPMK ikut terbaca.', '* Re-download that course PDF report from the Course CPL menu so its CPMK data can be read.'), 12, doc.lastAutoTable.finalY + 5); }
+    pPdfEvaluasi(doc);
     doc.addPage(); y = miniHead(doc, 'Nilai CPL per Mahasiswa (%)');
     doc.autoTable({startY: y, head: [['No', 'NIM', 'Nama', 'MK'].concat(R.cpls.map(function (c) { return c.kode; }))], body: R.studs.map(function (s, i) { return [i + 1, s.nim, s.nama, s.nmk].concat(R.cpls.map(function (c) { return s.cpl[c.kode] == null ? '-' : fmt(s.cpl[c.kode]); })); }), headStyles: head, styles: {fontSize: 7.5, cellPadding: 1.2, halign: 'center'}, columnStyles: {2: {halign: 'left', cellWidth: 55}, 1: {cellWidth: 26}}, didParseCell: function (d) { if (d.section === 'body' && d.column.index >= 4) { var v = parseFloat(String(d.cell.raw).replace(',', '.')); if (!isNaN(v)) d.cell.styles.fillColor = v >= thr ? [238, 246, 234] : [251, 233, 229]; } }});
     doc.setFontSize(8); doc.text(doc.splitTextToSize(plain(pMetode()), 270), 12, doc.lastAutoTable.finalY + 6);

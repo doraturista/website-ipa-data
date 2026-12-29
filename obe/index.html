@@ -87,7 +87,7 @@ td.c,th.c{text-align:center}td.r,th.r{text-align:right}
 tr.click{cursor:pointer}tr.click:hover td{background:var(--g2)}
 tr.sel td{background:#fff3c4 !important}
 .small{font-size:12.5px;color:var(--mut)}
-.swot{display:grid;grid-template-columns:1fr 1fr;gap:12px}.swot .sw{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:#fff}.swot .sw h4{margin:0 0 6px;font-size:14px;color:var(--g8)}.swot .sw.o h4,.swot .sw.a h4{color:#8a6400}.swot textarea{width:100%;box-sizing:border-box}#tblRtl textarea{width:100%;min-width:120px;box-sizing:border-box}@media(max-width:700px){.swot{grid-template-columns:1fr}}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:12px}.swot .sw{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:#fff}.swot .sw h4{margin:0 0 6px;font-size:14px;color:var(--g8)}.swot .sw.o h4,.swot .sw.a h4{color:#8a6400}.swot textarea{width:100%;box-sizing:border-box}#tblRtl textarea,#tblPRtl textarea,#tblPEvMk textarea{width:100%;min-width:120px;box-sizing:border-box}@media(max-width:700px){.swot{grid-template-columns:1fr}}
 footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:12.5px}
 .spin{display:inline-block;width:16px;height:16px;border:3px solid var(--g2);border-top-color:var(--g7);border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -256,7 +256,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
       <div class="row noprint"><button class="btn y" id="btnPPdf"><i class="fa fa-file-pdf-o"></i> Unduh laporan PDF</button></div>
     </div>
     <div class="stats" id="pStats"></div>
-    <div class="tabs noprint" id="pTabs"><button class="on" data-t="pk">Keseluruhan</button><button data-t="pm">Per mahasiswa</button><button data-t="px">Matriks MK &times; CPL</button></div>
+    <div class="tabs noprint" id="pTabs"><button class="on" data-t="pk">Keseluruhan</button><button data-t="pm">Per mahasiswa</button><button data-t="px">Matriks MK &times; CPL</button><button data-t="pe">Evaluasi &amp; tindak lanjut</button></div>
     <div id="pk">
       <div class="charts"><div class="chartbox"><h4>Capaian CPL prodi (rata-rata)</h4><canvas id="chP"></canvas></div><div class="chartbox"><h4>Persentase mahasiswa tuntas per CPL</h4><canvas id="chPPct"></canvas></div></div>
       <h3>Capaian setiap CPL</h3><div class="tw"><table id="tblP"></table></div>
@@ -267,6 +267,23 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
       <h3>Nilai CPL per mahasiswa (%)</h3><div class="tw" style="max-height:560px"><table id="tblPM"></table></div>
     </div>
     <div id="px" class="hide"><h3>Rata-rata kelas tiap mata kuliah pada setiap CPL (%)</h3><div class="tw"><table id="tblPX"></table></div><div class="note g" id="pMetode"></div></div>
+    <div id="pe" class="hide">
+      <div class="row noprint" style="justify-content:space-between"><p class="small" style="margin:0">Draf evaluasi prodi disusun otomatis dari gabungan laporan mata kuliah. Silakan sunting sesuai kondisi prodi (satu poin per baris); isinya ikut tercetak di laporan PDF.</p><button class="btn o" id="btnPEvUlang"><i class="fa fa-refresh"></i> Susun ulang otomatis</button></div>
+      <h3>A. Analisis ketercapaian CPL</h3>
+      <textarea class="t" id="pev_cpl" rows="9" style="width:100%;box-sizing:border-box"></textarea>
+      <h3>B. Evaluasi ketercapaian CPMK per mata kuliah</h3>
+      <div class="tw"><table id="tblPEvMk"></table></div>
+      <h3>C. Analisis SWOT</h3>
+      <div class="swot">
+        <div class="sw s"><h4>Kekuatan (Strengths)</h4><textarea class="t" id="pev_s" rows="6"></textarea></div>
+        <div class="sw w"><h4>Kelemahan (Weaknesses)</h4><textarea class="t" id="pev_w" rows="6"></textarea></div>
+        <div class="sw o"><h4>Peluang (Opportunities)</h4><textarea class="t" id="pev_o" rows="6"></textarea></div>
+        <div class="sw a"><h4>Ancaman (Threats)</h4><textarea class="t" id="pev_t" rows="6"></textarea></div>
+      </div>
+      <h3>D. Rencana tindak lanjut</h3>
+      <div class="tw"><table id="tblPRtl"></table></div>
+      <p class="noprint" style="margin-top:8px"><button class="btn o" id="btnPRtlAdd"><i class="fa fa-plus"></i> Tambah baris</button></p>
+    </div>
   </section>
   </div>
 </main>
@@ -278,7 +295,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-<script src="i18n.js?v=50"></script>
-<script src="app.js?v=57"></script>
+<script src="i18n.js?v=51"></script>
+<script src="app.js?v=58"></script>
 </body>
 </html>
