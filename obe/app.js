@@ -953,7 +953,7 @@
     });
     function agg(key, list) { return list.map(function (x) { var vals = studs.map(function (s) { return s[key][x.kode]; }).filter(function (v) { return v != null; }); var avg = vals.reduce(function (a, b) { return a + b; }, 0) / (vals.length || 1); var pass = vals.filter(function (v) { return v >= thr; }).length; return {kode: x.kode, desk: x.desk, avg: avg, pass: pass, pct: vals.length ? pass / vals.length * 100 : 0, n: vals.length}; }); }
     var pendCpmk = S.cpmk.filter(function (m) { return cpmkPlan[m.kode] && !(W[m.kode] > 0); }).map(function (m) { return m.kode; });
-    S.res = {pend: pend.map(function (c) { return c.name + ' ' + c.bobot + '%'; }), pendCpmk: pendCpmk, cols: cols, tot: tot, W: W, cplW: cplW, cpmkA: cpmkA, cplA: cplA, studs: studs, rCpmk: agg('cpmk', cpmkA), rCpl: agg('cpl', cplA), naAvg: studs.reduce(function (a, s) { return a + s.na; }, 0) / (studs.length || 1)};
+    S.res = {pend: pend.map(function (c) { return c.name + ' ' + c.bobot + '%'; }), pendCpmk: pendCpmk, cols: cols, tot: tot, W: W, cplW: cplW, cpmkA: cpmkA, cplA: cplA, studs: studs, rCpmk: agg('cpmk', cpmkA), rCpl: agg('cpl', cplA), naAvg: studs.reduce(function (a, s) { return a + s.na; }, 0) / (studs.length || 1), colAvg: cols.map(function (c) { var t = 0; G.students.forEach(function (s) { var v = s.v[c.ci]; t += v == null ? 0 : Math.max(0, Math.min(1, v / scale)) * 100; }); return {name: c.name, avg: G.students.length ? t / G.students.length : 0}; })};
   }
   function status(r) { return r.avg >= S.thr && r.pct >= S.target; }
 
@@ -1106,9 +1106,77 @@
   function chartImg(id) { var c = document.getElementById(id); return c ? c.toDataURL('image/png', 1) : null; }
   var head = {fillColor: [47, 122, 58], textColor: 255, fontStyle: 'bold'};
   var stCol = function (idx) { return function (d) { if (d.section === 'body' && d.column.index === idx) d.cell.styles.textColor = /^(Tercapai|Achieved)/.test(d.cell.raw) ? [31, 94, 42] : [180, 64, 46]; }; };
+
+  /* ---------------- evaluasi: analisis SWOT & rencana tindak lanjut ---------------- */
+  var ENL = window.OBE_LANG === 'en';
+  function L(a, b) { return ENL ? (window.OBE_T || String)(b) : a; }
+  function susunEvaluasi() {
+    var R = S.res, thr = S.thr, tg = S.target, o = {s: [], w: [], o: [], t: []}, rtl = [];
+    var all = R.rCpl.map(function (r) { return Object.assign({j: 'CPL'}, r); }).concat(R.rCpmk.map(function (r) { return Object.assign({j: 'CPMK'}, r); }));
+    var ok = all.filter(status).sort(function (a, b) { return b.avg - a.avg; }), no = all.filter(function (r) { return !status(r); }).sort(function (a, b) { return a.avg - b.avg; });
+    var n = R.studs.length || 1, okCpl = R.rCpl.filter(status).length;
+    var naSd = Math.sqrt(R.studs.reduce(function (a, s) { return a + Math.pow(s.na - R.naAvg, 2); }, 0) / n);
+    var belum = R.studs.filter(function (s) { return R.cplA.some(function (l) { return !(s.cpl[l.kode] >= thr); }); }).length;
+    var unggul = R.studs.filter(function (s) { return R.cplA.length && R.cplA.every(function (l) { return s.cpl[l.kode] >= 80; }); }).length;
+    var kosong = R.studs.filter(function (s) { return s.miss > R.pend.length; }).length;
+    var cols = (R.colAvg || []).slice().sort(function (a, b) { return a.avg - b.avg; }), low = cols.length > 1 ? cols[0] : null;
+    // Kekuatan
+    if (R.rCpl.length && okCpl === R.rCpl.length) o.s.push(L('Seluruh CPL yang dibebankan pada mata kuliah ini (' + R.rCpl.length + ') tercapai di tingkat kelas.', 'All CPL assigned to this course (' + R.rCpl.length + ') are attained at class level.'));
+    ok.slice(0, 3).forEach(function (r) { o.s.push(L(r.kode + ' tercapai dengan rata-rata ' + fmt(r.avg) + ' dan ' + fmt(r.pct) + '% mahasiswa tuntas.', r.kode + ' is attained with an average of ' + fmt(r.avg) + ' and ' + fmt(r.pct) + '% of students passing.')); });
+    if (R.naAvg >= thr) o.s.push(L('Rata-rata nilai akhir kelas ' + fmt(R.naAvg) + ', di atas batas tercapai (' + thr + ').', 'The class final-grade average is ' + fmt(R.naAvg) + ', above the attainment threshold (' + thr + ').'));
+    if (!o.s.length && all.length) { var hi = all.slice().sort(function (a, b) { return b.avg - a.avg; })[0]; o.s.push(L('Capaian tertinggi ada pada ' + hi.kode + ' (rata-rata ' + fmt(hi.avg) + ').', 'The highest attainment is in ' + hi.kode + ' (average ' + fmt(hi.avg) + ').')); }
+    // Kelemahan
+    no.forEach(function (r) { o.w.push(L(r.kode + ' belum tercapai: rata-rata ' + fmt(r.avg) + ', ' + fmt(r.pct) + '% mahasiswa tuntas (target ' + tg + '%).', r.kode + ' is not yet attained: average ' + fmt(r.avg) + ', ' + fmt(r.pct) + '% of students passing (target ' + tg + '%).')); });
+    if (!no.length && all.length) { var lo = all.slice().sort(function (a, b) { return a.avg - b.avg; })[0]; o.w.push(L('Semua CPL dan CPMK tercapai; capaian terendah ada pada ' + lo.kode + ' (rata-rata ' + fmt(lo.avg) + ') dan perlu dijaga.', 'All CPL and CPMK are attained; the lowest is ' + lo.kode + ' (average ' + fmt(lo.avg) + ') and needs attention.')); }
+    if (low) o.w.push(L('Komponen penilaian dengan rata-rata terendah: ' + low.name + ' (' + fmt(low.avg) + ').', 'Assessment component with the lowest average: ' + low.name + ' (' + fmt(low.avg) + ').'));
+    if (R.pend.length) o.w.push(L('Komponen ' + R.pend.join(', ') + ' belum dinilai sehingga dihitung 0.', 'Component(s) ' + R.pend.join(', ') + ' have not been graded and are counted as 0.'));
+    // Peluang
+    if (unggul) o.o.push(L(unggul + ' mahasiswa mencapai seluruh CPL dengan nilai >= 80 dan dapat dilibatkan sebagai tutor sebaya.', unggul + ' students attain every CPL with scores >= 80 and can serve as peer tutors.'));
+    var okM = ok.filter(function (r) { return r.j === 'CPMK'; }), noM = no.filter(function (r) { return r.j === 'CPMK'; });
+    if (okM.length && noM.length) o.o.push(L('Strategi pembelajaran yang berhasil pada ' + okM[0].kode + ' dapat diterapkan untuk memperkuat ' + noM.map(function (r) { return r.kode; }).join(', ') + '.', 'The successful learning strategy for ' + okM[0].kode + ' can be applied to strengthen ' + noM.map(function (r) { return r.kode; }).join(', ') + '.'));
+    o.o.push(L('Hasil evaluasi ini dapat menjadi dasar penyempurnaan RPS, instrumen penilaian, dan rubrik pada semester berikutnya.', 'These results can inform improvements to the RPS, assessment instruments, and rubrics next semester.'));
+    o.o.push(L('Capaian CPL mata kuliah ini dapat digabung ke capaian CPL prodi (menu CPL Prodi) untuk pemantauan kurikulum.', 'This course CPL attainment can be combined into the program CPL attainment (Program CPL menu) for curriculum monitoring.'));
+    // Ancaman
+    if (belum) o.t.push(L(belum + ' mahasiswa (' + fmt(belum / n * 100) + '%) belum mencapai batas pada sedikitnya satu CPL; bila tidak ditindaklanjuti dapat menurunkan capaian CPL prodi.', belum + ' students (' + fmt(belum / n * 100) + '%) have not reached the threshold on at least one CPL; without follow-up this may lower program CPL attainment.'));
+    if (naSd >= 15) o.t.push(L('Sebaran nilai akhir lebar (simpangan baku ' + fmt(naSd) + '), menandakan kesenjangan kemampuan antarmahasiswa.', 'Final grades are widely spread (standard deviation ' + fmt(naSd) + '), indicating ability gaps between students.'));
+    if (kosong) o.t.push(L(kosong + ' mahasiswa memiliki nilai kosong yang dihitung 0.', kosong + ' students have missing grades counted as 0.'));
+    if (!o.t.length) o.t.push(L('Belum tampak ancaman berarti dari data nilai; perhatikan faktor luar seperti kehadiran, beban studi, dan kesiapan sarana.', 'No significant threat appears in the grade data; watch external factors such as attendance, study load, and facilities.'));
+    // Rencana tindak lanjut
+    var sem = L('Semester berikutnya', 'Next semester'), pj = L('Dosen pengampu', 'Course lecturer(s)'), tgt = L('Rata-rata >= ' + thr + ' dan >= ' + tg + '% mahasiswa tuntas', 'Average >= ' + thr + ' and >= ' + tg + '% of students passing');
+    no.forEach(function (r) {
+      var temuan = L(r.kode + ' belum tercapai (rata-rata ' + fmt(r.avg) + '; ' + fmt(r.pct) + '% tuntas)', r.kode + ' not yet attained (average ' + fmt(r.avg) + '; ' + fmt(r.pct) + '% passing)');
+      if (r.j === 'CPMK') rtl.push([temuan, L('Tinjau materi dan strategi pembelajaran untuk ' + r.kode + '; tambah latihan dan umpan balik formatif; periksa kesesuaian soal/rubrik dengan Sub-CPMK.', 'Review the content and learning strategy for ' + r.kode + '; add practice and formative feedback; check that test items/rubrics match the Sub-CPMK.'), tgt, sem, pj]);
+      else { var dk = R.cpmkA.filter(function (m) { return m.cpl.indexOf(r.kode) >= 0; }).map(function (m) { return m.kode; }).join(', '); rtl.push([temuan, L('Perkuat CPMK pendukung' + (dk ? ' (' + dk + ')' : '') + ' dan selaraskan bobot penilaiannya.', 'Strengthen the supporting CPMK' + (dk ? ' (' + dk + ')' : '') + ' and align their assessment weights.'), tgt, sem, L('Dosen pengampu / tim mata kuliah', 'Course lecturer(s) / course team')]); }
+    });
+    if (belum) rtl.push([L(belum + ' mahasiswa belum mencapai batas pada sedikitnya satu CPL', belum + ' students below the threshold on at least one CPL'), L('Berikan remedial, tugas perbaikan, atau pendampingan terarah sesuai CPL yang belum tercapai.', 'Provide remedial work, improvement tasks, or targeted mentoring for the unattained CPL.'), L('Setiap mahasiswa mencapai nilai >= ' + thr + ' pada setiap CPL', 'Every student scores >= ' + thr + ' on every CPL'), L('Sebelum nilai akhir ditetapkan', 'Before final grades are set'), pj]);
+    if (low && low.avg < thr) rtl.push([L('Rata-rata komponen ' + low.name + ' rendah (' + fmt(low.avg) + ')', 'Low average on ' + low.name + ' (' + fmt(low.avg) + ')'), L('Analisis butir soal/rubrik ' + low.name + '; sesuaikan tingkat kesulitan dan berikan latihan serupa sebelumnya.', 'Analyse the ' + low.name + ' items/rubric; adjust difficulty and provide similar practice beforehand.'), L('Rata-rata komponen >= ' + thr, 'Component average >= ' + thr), sem, pj]);
+    if (!no.length) rtl.push([L('Semua CPL dan CPMK tercapai', 'All CPL and CPMK attained'), L('Dokumentasikan praktik baik dan pertimbangkan menaikkan target ketuntasan.', 'Document good practices and consider raising the pass target.'), L('Capaian tetap atau lebih tinggi', 'Attainment maintained or higher'), sem, pj]);
+    rtl.push([L('Hasil evaluasi mata kuliah', 'Course evaluation results'), L('Perbarui RPS, instrumen, dan rubrik penilaian berdasarkan temuan di atas; laporkan ke program studi.', 'Update the RPS, instruments, and rubrics based on the findings above; report to the study program.'), L('RPS hasil revisi tersedia', 'Revised RPS available'), L('Awal semester berikutnya', 'Start of next semester'), L('Dosen pengampu / tim mata kuliah', 'Course lecturer(s) / course team')]);
+    S.ev = {s: o.s.join('\n'), w: o.w.join('\n'), o: o.o.join('\n'), t: o.t.join('\n'), rtl: rtl};
+  }
+  var RTL_H = function () { return [L('Temuan', 'Finding'), L('Rencana tindakan', 'Action plan'), L('Target / indikator', 'Target / indicator'), L('Waktu', 'Timeline'), L('Penanggung jawab', 'Person in charge')]; };
+  function renderEvaluasi() {
+    var E = S.ev; if (!E) return;
+    ['s', 'w', 'o', 't'].forEach(function (k) { var t = $('#ev_' + k); t.value = E[k]; t.oninput = function () { E[k] = t.value; }; });
+    $('#tblRtl').innerHTML = '<thead><tr><th class="c">No</th>' + RTL_H().map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '<th class="noprint"></th></tr></thead><tbody>' +
+      E.rtl.map(function (r, i) { return '<tr><td class="c">' + (i + 1) + '</td>' + r.map(function (c, j) { return '<td><textarea class="t rtl" data-i="' + i + '" data-j="' + j + '" rows="3">' + esc(c) + '</textarea></td>'; }).join('') + '<td class="noprint"><button class="btn o rtlDel" data-i="' + i + '" title="' + esc(L('Hapus baris', 'Delete row')) + '"><i class="fa fa-trash"></i></button></td></tr>'; }).join('') + '</tbody>';
+    $$('#tblRtl textarea').forEach(function (t) { t.oninput = function () { E.rtl[+t.dataset.i][+t.dataset.j] = t.value; }; });
+    $$('#tblRtl .rtlDel').forEach(function (b) { b.onclick = function () { E.rtl.splice(+b.dataset.i, 1); renderEvaluasi(); }; });
+  }
+  function pdfEvaluasi(doc) {
+    var E = S.ev; if (!E) return;
+    doc.addPage(); var y = miniHead(doc, L('Evaluasi: Analisis SWOT dan Rencana Tindak Lanjut - ', 'Evaluation: SWOT Analysis and Follow-up Plan - ') + (S.mk.nama || ''));
+    var bul = function (t) { return String(t || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).map(function (x) { return '\u2022 ' + x; }).join('\n') || '-'; };
+    var cs = {0: {cellWidth: 136.5}, 1: {cellWidth: 136.5}}, st = {fontSize: 8.5, cellPadding: 2.2, valign: 'top'};
+    doc.autoTable({startY: y, head: [[L('Kekuatan (Strengths)', 'Strengths'), L('Kelemahan (Weaknesses)', 'Weaknesses')]], body: [[bul(E.s), bul(E.w)]], headStyles: head, styles: st, columnStyles: cs});
+    doc.autoTable({startY: doc.lastAutoTable.finalY + 3, head: [[L('Peluang (Opportunities)', 'Opportunities'), L('Ancaman (Threats)', 'Threats')]], body: [[bul(E.o), bul(E.t)]], headStyles: {fillColor: [242, 183, 5], textColor: [43, 32, 0], fontStyle: 'bold'}, styles: st, columnStyles: cs});
+    var yy = doc.lastAutoTable.finalY + 8; if (yy > 175) { doc.addPage(); yy = miniHead(doc, L('Rencana Tindak Lanjut - ', 'Follow-up Plan - ') + (S.mk.nama || '')); }
+    else { doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.setTextColor(31, 94, 42); doc.text(L('Rencana Tindak Lanjut', 'Follow-up Plan'), 12, yy); doc.setTextColor(36, 59, 39); doc.setFont('helvetica', 'normal'); yy += 2.5; }
+    doc.autoTable({startY: yy, head: [['No'].concat(RTL_H())], body: E.rtl.map(function (r, i) { return [i + 1].concat(r.map(function (c) { return c || '-'; })); }), headStyles: head, styles: {fontSize: 8, cellPadding: 1.6, valign: 'top'}, columnStyles: {0: {cellWidth: 9, halign: 'center'}, 1: {cellWidth: 62}, 2: {cellWidth: 92}, 3: {cellWidth: 48}, 4: {cellWidth: 30}, 5: {cellWidth: 32}}});
+  }
   function pdfKelas() {
     var R = S.res, thr = S.thr, doc = pdfDoc();
-    var y = kop(doc, S.mk.prodi, S.mk.fakultas, 'LAPORAN CAPAIAN CPL DAN CPMK MATA KULIAH', [S.mk.nama, S.mk.ta].filter(Boolean).join(' - '));
+    var y = kop(doc, S.mk.prodi, S.mk.fakultas, 'LAPORAN EVALUASI CPL DAN CPMK MATA KULIAH', [S.mk.nama, S.mk.ta].filter(Boolean).join(' - '));
     doc.autoTable({startY: y, theme: 'plain', margin: {left: 12, right: 150}, styles: {fontSize: 9, cellPadding: 1}, columnStyles: {0: {fontStyle: 'bold', cellWidth: 40}}, body: identRows()});
     var yId = doc.lastAutoTable.finalY;
     doc.autoTable({startY: y, margin: {left: 158, right: 12}, head: [['Mahasiswa', 'Rata-rata NA', 'CPMK tercapai', 'CPL tercapai']], body: [[R.studs.length, fmt(R.naAvg), R.rCpmk.filter(status).length + '/' + R.rCpmk.length, R.rCpl.filter(status).length + '/' + R.rCpl.length]], headStyles: head, styles: {fontSize: 10, halign: 'center'}});
@@ -1122,6 +1190,7 @@
     var cplWn = {}; var sw = R.cplA.reduce(function (x, l) { return x + R.cplW[l.kode]; }, 0); R.cplA.forEach(function (l) { cplWn[l.kode] = R.cplW[l.kode] / (sw || 1) * 100; });
     doc.autoTable({startY: y, head: [['CPL', 'Deskripsi', 'Bobot', 'CPMK', 'Rata-rata', 'Mhs >= ' + thr, '% tuntas', 'Status']], body: rows(R.rCpl, cplWn), headStyles: head, styles: {fontSize: 8, cellPadding: 1.5, valign: 'top'}, columnStyles: cs, didParseCell: stCol(7)});
     doc.autoTable({startY: doc.lastAutoTable.finalY + 5, head: [['CPMK', 'Deskripsi', 'Bobot', 'CPL', 'Rata-rata', 'Mhs >= ' + thr, '% tuntas', 'Status']], body: rows(R.rCpmk, R.W), headStyles: head, styles: {fontSize: 8, cellPadding: 1.5, valign: 'top'}, columnStyles: cs, didParseCell: stCol(7)});
+    pdfEvaluasi(doc);
     doc.addPage(); y = miniHead(doc, 'Capaian per Mahasiswa (%) - ' + (S.mk.nama || ''));
     var ph = ['No', 'NIM', 'Nama', 'NA'].concat(R.cpmkA.map(function (m) { return m.kode; }), R.cplA.map(function (l) { return l.kode; }), ['CPL tercapai']);
     var pb = R.studs.map(function (st, i) { return [i + 1, st.nim, st.nama, fmt(st.na)].concat(R.cpmkA.map(function (m) { return fmt(st.cpmk[m.kode]); }), R.cplA.map(function (l) { return fmt(st.cpl[l.kode]); }), [R.cplA.filter(function (l) { return st.cpl[l.kode] >= thr; }).length + '/' + R.cplA.length]); });
@@ -1238,9 +1307,11 @@
   $('#target').oninput = function () { S.target = parseFloat(this.value) || 0; saveMk(); };
   $('#btnTemplate').onclick = template;
   $('#btnToNilai').onclick = function () { if (!S.cpmk.length) { alertBox('Tambahkan minimal satu CPMK.'); return; } go(3); if (S.grade) { S.grade.cols = S.grade.cols.map(function (c) { var n = matchCol(c.name, c.ci); return n.src ? n : c; }); renderCols(); } };
-  $('#btnHitung').onclick = function () { try { compute(); renderHasil(); go(4); } catch (e) { msg('#nilaiMsg', esc(e.message), 'r'); } };
+  $('#btnHitung').onclick = function () { try { compute(); susunEvaluasi(); renderHasil(); renderEvaluasi(); go(4); } catch (e) { msg('#nilaiMsg', esc(e.message), 'r'); } };
+  $('#btnEvalUlang').onclick = function () { if (S.res) { susunEvaluasi(); renderEvaluasi(); } };
+  $('#btnRtlAdd').onclick = function () { if (!S.ev) return; S.ev.rtl.push(['', '', '', '', '']); renderEvaluasi(); };
   $('#btnPdf').onclick = pdfKelas; $('#btnPdfMhs').onclick = pdfMhs; $('#btnPdfAll').onclick = pdfAll;
-  $$('#tabs button').forEach(function (b) { b.onclick = function () { $$('#tabs button').forEach(function (x) { x.classList.toggle('on', x === b); }); ['kelas', 'mhs', 'bobot'].forEach(function (t) { $('#t' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hide', t !== b.dataset.t); }); if (b.dataset.t === 'mhs') selMhs(S.sel < 0 ? 0 : S.sel); }; });
+  $$('#tabs button').forEach(function (b) { b.onclick = function () { $$('#tabs button').forEach(function (x) { x.classList.toggle('on', x === b); }); ['kelas', 'mhs', 'bobot', 'eval'].forEach(function (t) { $('#t' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hide', t !== b.dataset.t); }); if (b.dataset.t === 'mhs') selMhs(S.sel < 0 ? 0 : S.sel); }; });
   function alertBox(t) { msg('#rpsMsg', esc(t), 'r'); }
 
   /* =============== MENU CPL PRODI =============== */
