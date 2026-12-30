@@ -1,4 +1,4 @@
-/* Terjemahan bahasa Inggris untuk Kalkulator Capaian CPL & CPMK.
+/* Terjemahan bahasa Inggris untuk Kalkulator CPL dan CPMK.
    Aktif bila URL memuat ?lang=en (dipakai di halaman EN website prodi).
    Menerjemahkan teks halaman, label grafik, dan laporan PDF; data pengguna (RPS, nilai) tidak diubah. */
 (function () {
@@ -16,8 +16,8 @@
 
   /* teks utuh (satu simpul teks / satu sel / satu label) */
   var D = {
-    'Kalkulator Capaian CPL & CPMK': 'CPL & CPMK Attainment Calculator',
-    'Kalkulator Capaian CPL & CPMK - Prodi Pendidikan IPA FKIP Unmul': 'CPL & CPMK Attainment Calculator - Science Education Study Program, FKIP Unmul',
+    'Kalkulator CPL dan CPMK': 'CPL and CPMK Calculator',
+    'Kalkulator CPL dan CPMK - Prodi Pendidikan IPA FKIP Unmul': 'CPL and CPMK Calculator - Science Education Study Program, FKIP Unmul',
     'Program Studi Pendidikan IPA · FKIP Universitas Mulawarman': 'Science Education Study Program · FKIP Universitas Mulawarman',
     'Website Prodi': 'Program Website',
     'CPL Mata Kuliah': 'Course CPL',
@@ -112,7 +112,7 @@
     'CPL diukur': 'CPL measured',
     'rata-rata CPL diukur': 'average of measured CPL',
     'Belum diukur': 'Not measured',
-    'B. Evaluasi ketercapaian CPMK per mata kuliah': 'B. Evaluation of CPMK attainment per course',
+    'B. Evaluasi CPMK per mata kuliah': 'B. CPMK evaluation per course',
     'C. Analisis SWOT': 'C. SWOT analysis',
     'D. Rencana tindak lanjut': 'D. Follow-up plan',
     'Draf disusun otomatis dari hasil capaian. Silakan sunting sesuai kondisi kelas (satu poin per baris); isinya ikut tercetak di laporan PDF.': 'The draft is generated automatically from the attainment results. Edit it to fit your class (one point per line); it is printed in the PDF report.',
@@ -126,7 +126,7 @@
     '1.4 Dasar acuan': '1.4 References',
     '1.3 Ruang lingkup, BAB II Metode evaluasi, dan BAB III Hasil evaluasi disusun otomatis dari data dan rumus perhitungan.': '1.3 Scope, Chapter II Evaluation method, and Chapter III Results are generated automatically from the data and formulas.',
     'BAB IV Analisis dan evaluasi: 4.1 Analisis ketercapaian CPL': 'Chapter IV Analysis and evaluation: 4.1 CPL attainment analysis',
-    '4.2 Evaluasi ketercapaian CPMK per mata kuliah': '4.2 CPMK attainment per course',
+    '4.2 Evaluasi CPMK per mata kuliah': '4.2 CPMK evaluation per course',
     '4.3 Analisis SWOT': '4.3 SWOT analysis',
     'BAB V Penutup: 5.1 Simpulan': 'Chapter V Closing: 5.1 Conclusions',
     '5.2 Rencana tindak lanjut': '5.2 Follow-up plan',
@@ -137,20 +137,20 @@
     'Ancaman (Threats)': 'Threats',
     'Rencana tindak lanjut': 'Follow-up plan',
     'Tambah baris': 'Add row',
-    'Capaian CPL (rata-rata kelas)': 'CPL attainment (class average)',
-    'Capaian CPMK (rata-rata kelas)': 'CPMK attainment (class average)',
-    'Capaian CPL': 'CPL attainment',
-    'Capaian CPMK': 'CPMK attainment',
+    'Nilai CPL (rata-rata kelas)': 'CPL score (class average)',
+    'Nilai CPMK (rata-rata kelas)': 'CPMK score (class average)',
+    'Nilai CPL': 'CPL scores',
+    'Nilai CPMK': 'CPMK scores',
     'Klik baris mahasiswa untuk melihat jaring laba-laba dan diagram batangnya dibandingkan rata-rata kelas.': "Click a student's row to see their radar and bar charts compared with the class average.",
     'PDF mahasiswa terpilih': 'PDF for selected student',
     'PDF semua mahasiswa': 'PDF for all students',
     'CPL mahasiswa': 'Student CPL',
     'CPMK mahasiswa': 'Student CPMK',
     'Batang hijau = tercapai, merah = belum tercapai; batang hijau muda = rata-rata kelas.': 'Green bar = achieved, red = not achieved; light green bar = class average.',
-    'Nilai capaian per mahasiswa (%)': 'Attainment scores per student (%)',
+    'Nilai CPL dan CPMK per mahasiswa (%)': 'CPL and CPMK scores per student (%)',
     'Bobot CPMK dan CPL': 'CPMK and CPL weights',
     'Metode perhitungan': 'Calculation method',
-    'Capaian CPL Program Studi': 'Study Program CPL Attainment',
+    'CPL Program Studi': 'Study Program CPL',
     'Unggah file': 'Upload the',
     'laporan PDF kelas': 'class PDF reports',
     'hasil menu': 'produced by the',
@@ -162,14 +162,14 @@
     'mis. Angkatan 2025, Ganjil 2026/2027': 'e.g. Cohort 2025, Odd 2026/2027',
     'Batas tercapai': 'Achievement threshold',
     'Target ketuntasan (% mhs)': 'Mastery target (% students)',
-    'Hitung capaian CPL prodi': 'Calculate program CPL attainment',
+    'Hitung CPL prodi': 'Calculate program CPL',
     'Kosongkan daftar': 'Clear list',
-    'Hasil capaian CPL prodi': 'Program CPL attainment results',
+    'Hasil CPL prodi': 'Program CPL results',
     'Keseluruhan': 'Overall',
     'Matriks MK × CPL': 'Course × CPL matrix',
-    'Capaian CPL prodi (rata-rata)': 'Program CPL attainment (average)',
+    'Nilai CPL prodi (rata-rata)': 'Program CPL score (average)',
     'Persentase mahasiswa tuntas per CPL': 'Percentage of students mastering each CPL',
-    'Capaian setiap CPL': 'Attainment of each CPL',
+    'Nilai setiap CPL': 'Score of each CPL',
     'Klik baris mahasiswa untuk melihat jaring laba-labanya.': "Click a student's row to see their radar chart.",
     'Nilai CPL per mahasiswa (%)': 'CPL scores per student (%)',
     'Rata-rata kelas tiap mata kuliah pada setiap CPL (%)': 'Class average of each course on each CPL (%)',
@@ -236,10 +236,10 @@
     'FAKULTAS KEGURUAN DAN ILMU PENDIDIKAN': 'FACULTY OF TEACHER TRAINING AND EDUCATION',
     'PROGRAM STUDI PENDIDIKAN IPA': 'SCIENCE EDUCATION STUDY PROGRAM',
     'LAPORAN EVALUASI CPL DAN CPMK MATA KULIAH': 'COURSE CPL AND CPMK EVALUATION REPORT',
-    'CAPAIAN CPL DAN CPMK MAHASISWA': 'STUDENT CPL AND CPMK ATTAINMENT',
+    'NILAI CPL DAN CPMK MAHASISWA': 'STUDENT CPL AND CPMK SCORES',
     'LAPORAN CAPAIAN CPL PROGRAM STUDI': 'STUDY PROGRAM CPL ATTAINMENT REPORT',
     'LAPORAN EVALUASI CPL DAN CPMK PROGRAM STUDI': 'STUDY PROGRAM CPL AND CPMK EVALUATION REPORT',
-    'CAPAIAN CPL PROGRAM STUDI - MAHASISWA': 'STUDY PROGRAM CPL ATTAINMENT - STUDENT',
+    'NILAI CPL PROGRAM STUDI - MAHASISWA': 'STUDY PROGRAM CPL SCORES - STUDENT',
     'SKS / Semester': 'Credits / Semester',
     'Skema penilaian': 'Assessment scheme',
     'Bobot dari RPS': 'Weights from the RPS',
@@ -251,12 +251,12 @@
     'Diagram batang CPL dan CPMK': 'CPL and CPMK bar chart',
     'Mata kuliah digabung': 'Courses combined',
     'Target ketuntasan': 'Mastery target',
-    'Rata-rata capaian CPL': 'Average CPL attainment',
+    'Rata-rata nilai CPL': 'Average CPL score',
     'Capaian setiap CPL Program Studi': 'Attainment of each study program CPL',
     'Mata kuliah dinilai': 'Courses assessed',
     'CPL mahasiswa vs rata-rata prodi': 'Student CPL vs program average',
     'Nilai CPL per Mahasiswa (%)': 'CPL scores per student (%)',
-    'Laporan capaian CPL & CPMK': 'CPL & CPMK attainment report'
+    'Laporan evaluasi CPL dan CPMK': 'CPL and CPMK evaluation report'
   };
   var DN = {}; Object.keys(D).forEach(function (k) { DN[k.replace(/\s+/g, ' ')] = D[k]; });
 
@@ -348,16 +348,16 @@
     /* PDF */
     [/^PROGRAM STUDI (.+)$/, '$1 STUDY PROGRAM'],
     ['|  Laman:', '|  Website:'],
-    [/^Capaian CPL dan CPMK - /, 'CPL and CPMK attainment - '],
-    [/^Capaian per Mahasiswa \(%\) - /, 'Attainment per student (%) - '],
+    [/^Evaluasi CPL dan CPMK - /, 'CPL and CPMK evaluation - '],
+    [/^Nilai CPL dan CPMK per Mahasiswa \(%\) - /, 'CPL and CPMK scores per student (%) - '],
     [/^Diagram Batang CPL dan CPMK per Mahasiswa - /, 'CPL and CPMK bar charts per student - '],
-    [/^Capaian CPL & CPMK /, 'CPL & CPMK attainment '],
+    [/^Evaluasi CPL dan CPMK /, 'CPL and CPMK evaluation '],
     [/^Mhs >= ([\d.,]+)$/, 'Students >= $1'],
     [/\|  NA ([^|]*)\|  CPL tercapai /, '|  Final $1|  CPL achieved '],
     [/^(\d+) dari (\d+)$/, '$1 of $2'],
     [/^Tercapai bila nilai >= ([\d.,]+); kelas tercapai bila rata-rata >= ([\d.,]+) dan >= ([\d.,]+)% mahasiswa tuntas$/, 'Achieved when the score >= $1; the class achieves it when the average >= $2 and >= $3% of students reach mastery'],
-    [/^Dibuat (\d+) (\S+) (\d{4}) dengan Kalkulator Capaian CPL & CPMK - Prodi Pendidikan IPA FKIP Unmul/, function (m, d, b, y) { return 'Generated on ' + (BULAN[b] || b) + ' ' + d + ', ' + y + ' with the CPL & CPMK Attainment Calculator - Science Education Study Program, FKIP Unmul'; }],
-    ['(Fasilitas > Kalkulator Capaian CPL & CPMK)', '(Facilities > CPL & CPMK Attainment Calculator)'],
+    [/^Dibuat (\d+) (\S+) (\d{4}) dengan Kalkulator CPL dan CPMK - Prodi Pendidikan IPA FKIP Unmul/, function (m, d, b, y) { return 'Generated on ' + (BULAN[b] || b) + ' ' + d + ', ' + y + ' with the CPL and CPMK Calculator - Science Education Study Program, FKIP Unmul'; }],
+    ['(Fasilitas > Kalkulator CPL dan CPMK)', '(Facilities > CPL and CPMK Calculator)'],
     [/^Hal\. (\d+)\/(\d+)$/, 'Page $1/$2']
   ].map(function (p) { return [typeof p[0] === 'string' ? new RegExp(p[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g') : p[0], p[1]]; });
 
